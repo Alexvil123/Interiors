@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 86" role="img"><title>Galaxy Interiors</title><g transform="scale(.67)">  <path d="M103 42 65 10 13 50v67h67" fill="none" stroke="#fdd224" stroke-width="4" stroke-linejoin="round"/>
+  <g fill="none" stroke="#fdd224" stroke-linecap="round" transform="rotate(-29 63 81)">
+    <path d="M55 54C32 54 16 66 16 81c0 16 21 27 47 27s47-12 47-28c0-12-11-22-29-25" stroke-width="3.4"/>
+    <path d="M51 65c-14 2-24 9-24 17 0 10 16 17 36 17s36-8 36-18c0-8-9-14-22-16" stroke-width="2.3"/>
+    <ellipse cx="64" cy="83" rx="5" ry="2.6" fill="#fdd224" stroke="none"/>
+  </g>
+  <path fill="#789bce" d="M63 29q1 14 14 17-13 2-15 16-2-14-15-16 14-3 16-17Zm-14 24q1 4 5 5-4 1-5 5-1-4-5-5 4-1 5-5Z"/>
+  <g fill="#789bce"><circle cx="112" cy="50" r="2.2"/><circle cx="119" cy="68" r="2.2"/><circle cx="117" cy="88" r="2.3"/><circle cx="106" cy="105" r="2.4"/><circle cx="88" cy="116" r="2.6"/></g>
+</g><text font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#fdd224" x="94" y="43" font-size="32" letter-spacing="2">GALAXY</text><text font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#fdd224" x="96" y="65" font-size="14" letter-spacing="4">INTERIORS</text></svg>
