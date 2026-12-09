@@ -1,2 +1,8 @@
 header nav a[href="/"].text-xl{display:block;width:178px;height:56px;padding:0;color:transparent;font-size:0;background:#12171f url('/assets/images/galaxy-header.svg') center/auto 90% no-repeat}header nav button[aria-controls="site-menu"]{background:#12171f;color:white;padding:10px 14px}header #site-menu ul{background:#12171f;padding:14px 18px}header #site-menu a{padding:4px 0}footer .footer-reveal[href="/"]{display:block;width:190px;height:122px;font-size:0;background:url('/assets/images/galaxy-logo-light.svg') left center/contain no-repeat}@media(max-width:600px){header nav a[href="/"].text-xl{width:152px;height:48px}}
 #marquee-transition{display:none!important}
+
+/* The header is a solid bar now. Full-screen scenes that stick or pin to the
+   top of the window start their content below it: the transparent top border
+   shows only the scene's own background, hidden behind the header. */
+main>section:first-child,main .sticky.top-0.z-40,.about-stage,.rs-stage,.ap-stage,.marquee-stage{border-top:var(--navigation-height,62px) solid transparent}
+
