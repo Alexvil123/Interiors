@@ -6,7 +6,7 @@ const submenus={"Projects": [["The City Loft", "city-loft"], ["The Garden Apartm
 function Navigation(){
   const path=window.location.pathname.replace(/\/+$/,"")+"/";
   return jsxs("nav",{className:"galaxy-nav","aria-label":"Main navigation",children:[
-    jsx("a",{className:"galaxy-brand",href:"/","aria-label":"Galaxy Interiors home",children:jsx("img",{src:"/assets/images/galaxy-header-light.svg",alt:"Galaxy Interiors"})}),
+    jsx("a",{className:"galaxy-brand",href:"/","aria-label":"Galaxy Interiors home",children:jsx("img",{src:"/assets/images/galaxy-header.svg",alt:"Galaxy Interiors"})}),
     jsx("div",{className:"galaxy-links",children:links.map(([label,href])=>{
       const link=jsx("a",{href,"aria-current":href===path?"page":undefined,children:label},href);
       if(!submenus[label]) return link;

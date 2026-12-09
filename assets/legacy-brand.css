@@ -1,4 +1,4 @@
-header nav a[href="/"].text-xl{display:block;width:178px;height:56px;padding:0;color:transparent;font-size:0;background:#12171f url('/assets/images/galaxy-header.svg') center/auto 90% no-repeat}header nav button[aria-controls="site-menu"]{background:#12171f;color:white;padding:10px 14px}header #site-menu ul{background:#12171f;padding:14px 18px}header #site-menu a{padding:4px 0}footer .footer-reveal[href="/"]{display:block;width:190px;height:122px;font-size:0;background:url('/assets/images/galaxy-logo-light.svg') left center/contain no-repeat}@media(max-width:600px){header nav a[href="/"].text-xl{width:152px;height:48px}}
+header nav a[href="/"].text-xl{display:block;width:178px;height:56px;padding:0;color:transparent;font-size:0;background:#12171f url('/assets/images/galaxy-header.svg') center/auto 90% no-repeat}header nav button[aria-controls="site-menu"]{background:#12171f;color:white;padding:10px 14px}header #site-menu ul{background:#12171f;padding:14px 18px}header #site-menu a{padding:4px 0}footer .footer-reveal[href="/"]{display:block;width:190px;height:122px;font-size:0;background:url('/assets/images/galaxy-logo.svg') left center/contain no-repeat}@media(max-width:600px){header nav a[href="/"].text-xl{width:152px;height:48px}}
 #marquee-transition{display:none!important}
 
 /* The header is a solid bar now. Full-screen scenes that stick or pin to the
@@ -6,3 +6,21 @@ header nav a[href="/"].text-xl{display:block;width:178px;height:56px;padding:0;c
    shows only the scene's own background, hidden behind the header. */
 main>section:first-child,main .sticky.top-0.z-40,.about-stage,.rs-stage,.ap-stage,.marquee-stage{border-top:var(--navigation-height,62px) solid transparent}
 
+
+/* ---------- Logo palette on the home page: navy #12171f with gold #fdd224 ---------- */
+body{background:#12171f}
+[class*="bg-[#EDE6D6]"],.ap-transition,.ap-transition-wash,.ap-stage{background-color:#12171f!important}
+[class*="text-[#2A2725]"]{color:#ece8df!important}
+[class*="text-[#2A2725]/70"]{color:#ece8dfb3!important}
+[class*="text-[#2A2725]/65"]{color:#ece8dfa6!important}
+[class*="text-[#2A2725]/55"],.marquee-prompt{color:#ece8df8c!important}
+[class*="bg-[#2A2725]"]{background-color:#ffffff2e!important}
+.about-rule{background-color:#fdd224!important}
+[class*="border-[#2A2725]"]{border-color:#ffffff26!important}
+[class*="outline-[#2A2725]"]{outline-color:#fdd224!important}
+[class*="z-[200]"][class*="bg-[#2A2725]"]{background-color:#12171f!important}
+[class*="text-[#EDE6D6]"]{color:#fdd224!important}
+[class*="bg-[#EDE6D6]/10"]{background-color:#fdd2241f!important}
+.h-full.origin-left[class*="bg-[#EDE6D6]"]{background-color:#fdd224!important}
+button.rounded-full[class*="bg-[#EDE6D6]"]{background-color:#fdd224!important;color:#12171f!important}
+span.rounded-full.bg-white[class*="text-[#2A2725]"]{background-color:#fdd224!important;color:#12171f!important}

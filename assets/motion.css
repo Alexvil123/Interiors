@@ -114,3 +114,27 @@ a:hover>.m-roll>span+span,a:focus-visible>.m-roll>span+span,button:hover>.m-roll
   .indexlinks,.timeline nav{gap:0 18px}
   .studio-footer nav a,.indexlinks a,.timeline nav a{display:inline-block;padding:9px 0}
 }
+
+/* ---------- Logo palette: navy #12171f with gold #fdd224 ---------- */
+:root{--paper:#12171f;--ink:#ece8df;--line:#ffffff24;--gold:#fdd224;--card:#1a212c;--deep:#0d1117;--muted:#a9adb6}
+body{background:var(--paper);color:var(--ink)}
+.ed .kicker,.ed h1 i,.ed h2 i,.ed h3 i{color:var(--gold)}
+.ed :is(a,summary,button):focus-visible{outline-color:var(--gold)}
+.case:nth-of-type(odd) .casebody,.dark,.closing,.split,.faq,.services .split{background:var(--card);color:var(--ink)}
+.studio-footer{background:var(--deep);color:var(--ink)}
+.studio-footer nav a:hover,.indexlinks a:hover,.timeline nav a:hover{color:var(--gold)}
+.principles article{border-top-color:var(--line)}
+.worksheet small,.mast>p:not(.kicker),.casebody p,.stage p{color:var(--muted)}
+.worksheet small{color:var(--muted)}
+input,select,textarea{color:var(--ink);border-bottom-color:#ffffff40}
+input::placeholder,textarea::placeholder{color:#ffffff59}
+select option{background:var(--paper);color:var(--ink)}
+.worksheet input,.worksheet select,.worksheet textarea{background-image:linear-gradient(var(--gold),var(--gold))}
+.worksheet button.action{background:var(--gold);color:var(--paper)}
+.worksheet button.action:hover{background:#ffe066;color:var(--paper)}
+#m-loader,#m-curtain{background:var(--paper)}
+#m-loader,#m-curtain span{color:var(--gold)}
+#m-loader .m-bar{background:#fdd22433}
+.m-marquee span b,.timeline nav a.m-active,.stage.m-current h3{color:var(--gold)}
+.m-prog i{background:var(--gold)}
+.m-foot-tag{border-bottom-color:var(--line)}
