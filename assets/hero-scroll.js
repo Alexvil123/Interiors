@@ -1,5 +1,5 @@
 /* Galaxy Interiors: scroll-driven walkthrough in the home hero.
-   A 30-second camera move (360 frames at 12 fps) plays as the visitor scrolls.
+   A 30-second camera move (350 frames at 12 fps): entrance, then living room plays as the visitor scrolls.
    The hero stays on screen for an extra stretch of scroll while the frames
    play, then the next section rises over it as before. */
 (() => {
@@ -7,9 +7,18 @@
   const wrap = hero && hero.querySelector(".hero-image-wrap");
   if (!wrap || wrap.querySelector(".gx-hero-canvas")) return;
 
-  const COUNT = 360;
+  // Play order of the frame files. The clip opens on the entrance with the
+  // camera pulling back (f000-f024), then fades through black (f025-f034).
+  // The entrance plays reversed so the visitor walks in, and BLEND empty slots
+  // crossfade it straight into the living room (f035 onwards).
+  const BLEND = 8;
+  const FILES = [];
+  for (let n = 24; n >= 0; n--) FILES.push(n);
+  for (let k = 0; k < BLEND; k++) FILES.push(null);
+  for (let n = 35; n < 360; n++) FILES.push(n);
+  const COUNT = FILES.length;
   const SCROLL_SCREENS = 6; // extra screen heights of scroll the walkthrough takes
-  const src = i => `/assets/hero-walkthrough/f${String(i).padStart(3, "0")}.webp`;
+  const src = i => `/assets/hero-walkthrough/f${String(FILES[i]).padStart(3, "0")}.webp`;
 
   const root = document.documentElement;
   root.style.setProperty("--gx-hero-scroll", `${SCROLL_SCREENS * 100}svh`);
@@ -33,7 +42,8 @@
   const finest = innerWidth < 768 ? 2 : 1;
   for (const step of [24, 8, 4, 2, 1]) {
     if (step < finest) break;
-    for (let i = 0; i < COUNT; i += step) if (!seen.has(i)) { seen.add(i); order.push(i); }
+    for (let i = 0; i < COUNT; i += step) if (!seen.has(i) && FILES[i] !== null) { seen.add(i); order.push(i); }
+    if (FILES[COUNT - 1] !== null && !seen.has(COUNT - 1)) { seen.add(COUNT - 1); order.push(COUNT - 1); }
   }
   let cursor = 0;
   const loadNext = () => {

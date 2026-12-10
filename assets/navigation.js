@@ -315,6 +315,26 @@
       + '<div class="gx-cta-actions"><a class="gx-cta-main" href="/contact/#brief">Prepare your project brief</a>'
       + '<a class="gx-cta-link" href="/projects/">View our projects</a></div></div>';
     before.before(band);
+    // "Behind the TV wall": a rule and a line of copy under the heading, so
+    // the screen before the apartment slider is not left empty.
+    const tvHeading = document.querySelector(".ap-transition-heading");
+    if (tvHeading && !document.querySelector(".gx-tv-sub")) {
+      const sub = make("div", "gx-tv-sub");
+      sub.innerHTML = '<span class="gx-tv-line" aria-hidden="true"></span>'
+        + '<p class="gx-tv-text">Stone, walnut and soft linen, carried from the living area into two bedrooms and the kitchen.</p>'
+        + '<p class="gx-tv-meta">Living area <span>·</span> Bedrooms <span>·</span> Kitchen</p>';
+      tvHeading.after(sub);
+    }
+    // Slide cards: the large slide number and a rule fill the middle of the card.
+    stage.querySelectorAll(".rs-text").forEach(card => {
+      const title = card.querySelector("h2");
+      if (!title || card.querySelector(".gx-rs-mid")) return;
+      const num = card.querySelector(".rs-counter span")?.textContent.trim() || "";
+      const mid = make("div", "gx-rs-mid");
+      mid.setAttribute("aria-hidden", "true");
+      mid.innerHTML = `<span class="gx-rs-num font-serif">${num}</span><span class="gx-rs-rule"></span>`;
+      title.after(mid);
+    });
     // 360° walkthrough before the footer (pano.js) and the scroll-driven
     // walkthrough in the hero (hero-scroll.js).
     for (const file of ["/assets/pano.js", "/assets/hero-scroll.js", "/assets/ap-steps.js"]) {

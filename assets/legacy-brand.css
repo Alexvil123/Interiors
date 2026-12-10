@@ -145,3 +145,19 @@ html.gx-hero-video main>section:nth-child(2){margin-top:var(--gx-hero-scroll,260
 @media(prefers-reduced-motion:reduce){.gx-walk-hint span::after{animation:none}}
 /* 360 section without its heading: even spacing above and below. */
 .gx-pano{padding-top:clamp(60px,8vw,110px)}
+/* "Behind the TV wall": rule and copy under the heading fill the screen. */
+.gx-tv-sub{display:flex;flex-direction:column;align-items:center;gap:18px;margin-top:clamp(22px,3vw,40px);max-width:34rem;text-align:center}
+.gx-tv-line{display:block;width:56px;height:1px;background:#fdd224}
+.gx-tv-text{margin:0;font-size:clamp(15px,1.25vw,19px);line-height:1.5;color:#f5f0e7d9}
+.gx-tv-meta{margin:0;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#beb8ac}
+.gx-tv-meta span{color:#fdd224;margin:0 .5em}
+/* Footer: a darker frame so the menu reads over the photo. */
+main>footer .footer-frame{background:linear-gradient(90deg,#12171f73 0%,#12171f99 45%,#12171fd1 70%,#12171fe0 100%)!important;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+main>footer .footer-frame a,main>footer .footer-frame p{text-shadow:0 1px 10px #12171fb3}
+/* About heading: wider gap between the inline image and the first word. */
+.about-slot-inline{margin-right:.7em!important}
+/* Slide cards: large number and rule in the empty middle. */
+.gx-rs-mid{display:flex;align-items:center;gap:18px;pointer-events:none}
+.gx-rs-num{font-size:clamp(64px,9vw,150px);line-height:.8;letter-spacing:-.04em;opacity:.16}
+.gx-rs-rule{flex:1;height:1px;background:currentColor;opacity:.22}
+@media(max-width:1023px){.gx-rs-mid{display:none}}
