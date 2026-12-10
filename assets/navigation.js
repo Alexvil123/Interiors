@@ -18,7 +18,6 @@
   if (!nav) return;
   const root = document.documentElement;
   const desktop = matchMedia("(min-width: 901px)");
-  const hoverPointer = matchMedia("(hover: hover) and (pointer: fine)");
 
   // ---------- Content for each menu ----------
   const MENUS = {
@@ -39,6 +38,12 @@
     }
   };
   const ITEMS = {
+    "/services/living-room-interiors/": "TV walls, fitted storage, partitions and layered lighting.",
+    "/services/bedroom-interiors/": "Headboards, bedside units, dressing and study corners.",
+    "/services/dining-room-interiors/": "Crockery units, wall treatments and dining lights.",
+    "/services/pooja-room-and-units/": "Compact niches, wall-mounted units and dedicated rooms.",
+    "/services/kids-room-interiors/": "Study, play, sleeping and storage planned for growth.",
+    "/services/home-office-interiors/": "Desks, shelving and practical workstation lighting.",
     "/projects/city-loft/": "A tall, open living room brought down to conversation scale.",
     "/projects/garden-apartment/": "A living room designed around the view to the courtyard.",
     "/projects/private-suite/": "A bedroom study in quiet proportion and warm wood.",
@@ -158,19 +163,7 @@
       if (isOpen(details)) closeMenu(details); else openMenu(details);
     });
 
-    // Hover intent on desktop with a mouse
-    const group = details.closest(".nav-group") || details;
-    let openTimer, leaveTimer;
-    group.addEventListener("mouseenter", () => {
-      if (!desktop.matches || !hoverPointer.matches) return;
-      clearTimeout(leaveTimer);
-      openTimer = setTimeout(() => openMenu(details), groups.some(isOpen) ? 0 : 110);
-    });
-    group.addEventListener("mouseleave", () => {
-      if (!desktop.matches || !hoverPointer.matches) return;
-      clearTimeout(openTimer);
-      leaveTimer = setTimeout(() => closeMenu(details), 240);
-    });
+
   }
 
   backdrop.addEventListener("click", () => { closeAll(); closeMobile(); });
@@ -239,6 +232,10 @@
   document.addEventListener("click", event => active?.click(event));
   document.addEventListener("focusin", event => active?.focusin(event));
   addEventListener("scroll", () => active?.scroll(), {passive: true});
+  // Deepen the header and add its shadow once the page has scrolled.
+  const markScrolled = () => root.classList.toggle("nav-scrolled", scrollY > 8);
+  addEventListener("scroll", markScrolled, {passive: true});
+  markScrolled();
   desktop.addEventListener("change", () => active?.reset());
   document.addEventListener("keydown", event => { if (event.key === "Escape") active?.escape(); });
 
@@ -252,8 +249,89 @@
     if (active?.nav.isConnected) root.classList.add("nav-js");
   };
   const hydrated = element => element && Object.keys(element).some(key => key.startsWith("__reactFiber"));
+  // ---------- Home page: soft fade and galaxy stars ----------
+  // Where the mist used to be (hero to About, cards to Residence 02), the next
+  // section now rises out of a soft dark fade with a few twinkling stars in
+  // the logo's yellow and Orbit Blue. They drift up gently as the page scrolls.
+  function decorateHome() {
+    const hosts = [
+      document.querySelector(".about-stage")?.closest("section"),
+      document.querySelector(".ap-transition")
+    ].filter(host => host && !host.querySelector(":scope > .gx-fade"));
+    if (!hosts.length) return;
+    const STAR = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0q1 8 10 10-9 2-10 10-1-8-10-10 9-2 10-10Z" fill="currentColor"/></svg>';
+    let seed = 7;
+    const rand = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    const layers = [];
+    for (const host of hosts) {
+      host.classList.add("gx-host");
+      const fade = make("div", "gx-fade");
+      fade.setAttribute("aria-hidden", "true");
+      const stars = make("div", "gx-stars");
+      stars.setAttribute("aria-hidden", "true");
+      for (let i = 0; i < 14; i++) {
+        const star = make("span", "gx-star" + (rand() < .45 ? " gx-spark" : ""));
+        if (star.classList.contains("gx-spark")) star.innerHTML = STAR;
+        star.style.cssText = `left:${(4 + rand() * 92).toFixed(1)}%;top:${(8 + rand() * 80).toFixed(1)}%;--s:${(star.classList.contains("gx-spark") ? 8 + rand() * 9 : 2 + rand() * 3).toFixed(1)}px;--d:${(2.8 + rand() * 3.4).toFixed(2)}s;--w:${(rand() * -6).toFixed(2)}s;--depth:${(0.4 + rand() * 0.9).toFixed(2)}`;
+        if (rand() < .4) star.classList.add("gx-blue");
+        stars.append(star);
+      }
+      host.prepend(fade, stars);
+      layers.push([host, stars]);
+    }
+    // Nothing shows while the page sits at the top: the fade and stars come in
+    // only as the visitor scrolls towards the next section.
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let ticking = false;
+    const drift = () => {
+      ticking = false;
+      for (const [host, stars] of layers) {
+        const top = host.getBoundingClientRect().top;
+        const start = Math.max(0, top + scrollY - innerHeight);
+        const shown = Math.min(1, Math.max(0, (scrollY - start) / (innerHeight * 0.35)));
+        host.style.setProperty("--gx-o", shown.toFixed(3));
+        if (still || top > innerHeight * 1.6 || top < -innerHeight * 1.2) continue;
+        stars.style.setProperty("--p", ((innerHeight - top) / innerHeight).toFixed(3));
+      }
+    };
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(drift); } }, {passive: true});
+    drift();
+  }
+
+  // ---------- Home page: calmer gold card and a mid-page call to action ----------
+  function refineHome() {
+    const stage = document.querySelector(".rs-stage");
+    if (!stage) return;
+    // A consultation band between the studio gallery and the residences, so
+    // visitors can start a brief without scrolling to the footer.
+    const before = stage.closest("section");
+    if (!before || document.querySelector(".gx-cta")) return;
+    const band = make("section", "gx-cta");
+    band.setAttribute("aria-label", "Prepare your project brief");
+    band.innerHTML = '<div class="gx-cta-inner">'
+      + '<p class="gx-cta-kicker">Begin your project</p>'
+      + '<h2 class="gx-cta-title font-serif">A home designed around <em>how you live.</em></h2>'
+      + '<p class="gx-cta-text">Tell us about your rooms, routines and timeline. Prepare a brief you can download and share with the studio.</p>'
+      + '<div class="gx-cta-actions"><a class="gx-cta-main" href="/contact/#brief">Prepare your project brief</a>'
+      + '<a class="gx-cta-link" href="/projects/">View our projects</a></div></div>';
+    before.before(band);
+    // 360° walkthrough before the footer (pano.js) and the scroll-driven
+    // walkthrough in the hero (hero-scroll.js).
+    for (const file of ["/assets/pano.js", "/assets/hero-scroll.js", "/assets/ap-steps.js"]) {
+      if (document.querySelector(`script[src="${file}"]`)) continue;
+      const script = document.createElement("script");
+      script.src = file;
+      script.defer = true;
+      document.body.append(script);
+    }
+    // Pinned scenes measured the page before the band existed.
+    requestAnimationFrame(() => dispatchEvent(new Event("resize")));
+  }
+
   const watch = () => {
     upgrade();
+    decorateHome();
+    refineHome();
     new MutationObserver(upgrade).observe(document.body, {childList: true});
     new MutationObserver(() => {
       if (active?.nav.isConnected && !root.classList.contains("nav-js")) root.classList.add("nav-js");

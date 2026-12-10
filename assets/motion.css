@@ -116,7 +116,7 @@ a:hover>.m-roll>span+span,a:focus-visible>.m-roll>span+span,button:hover>.m-roll
 }
 
 /* ---------- Logo palette: navy #12171f with gold #fdd224 ---------- */
-:root{--paper:#12171f;--ink:#ece8df;--line:#ffffff24;--gold:#fdd224;--card:#1a212c;--deep:#0d1117;--muted:#a9adb6}
+:root{--paper:#12171f;--ink:#f5f0e7;--line:#ffffff24;--gold:#fdd224;--card:#1b2430;--blue:#527db4;--deep:#12171f;--muted:#beb8ac}
 body{background:var(--paper);color:var(--ink)}
 .ed .kicker,.ed h1 i,.ed h2 i,.ed h3 i{color:var(--gold)}
 .ed :is(a,summary,button):focus-visible{outline-color:var(--gold)}
@@ -135,6 +135,10 @@ select option{background:var(--paper);color:var(--ink)}
 #m-loader,#m-curtain{background:var(--paper)}
 #m-loader,#m-curtain span{color:var(--gold)}
 #m-loader .m-bar{background:#fdd22433}
-.m-marquee span b,.timeline nav a.m-active,.stage.m-current h3{color:var(--gold)}
-.m-prog i{background:var(--gold)}
+.timeline nav a.m-active,.stage.m-current h3{color:var(--gold)}
+.m-marquee span b{color:var(--blue)}
+.m-prog i{background:var(--blue)}
 .m-foot-tag{border-bottom-color:var(--line)}
+/* Body copy, captions and form hints in Muted Ivory; headlines stay Warm Ivory */
+.ed p:not(.kicker),.ed figcaption,.ed dd,.ed li{color:var(--muted)}
+.ed dt,.worksheet label,.worksheet legend{color:var(--ink)}

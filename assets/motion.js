@@ -159,10 +159,10 @@
   // ---------- Page-specific words for the marquee ----------
   const path = location.pathname;
   const marqueeWords =
-    path.startsWith("/projects/city-loft") ? ["The City Loft", "Rust velvet", "Steel and oak", "A room within a room"] :
+    path.startsWith("/projects/city-loft") ? ["The City Apartment", "Rust velvet", "Steel and oak", "A room within a room"] :
     path.startsWith("/projects/garden-apartment") ? ["The Garden Apartment", "Ivory linen", "Courtyard light", "Let the window lead"] :
     path.startsWith("/projects/private-suite") ? ["The Private Suite", "Mulberry", "Rosewood", "A softer end to the day"] :
-    path.startsWith("/projects") ? ["The City Loft", "The Garden Apartment", "The Private Suite"] :
+    path.startsWith("/projects") ? ["The City Apartment", "The Garden Apartment", "The Private Suite"] :
     path.startsWith("/services/kitchen") ? ["Kitchen design", "Limestone", "Green cabinetry", "Made for cooking"] :
     path.startsWith("/services/wardrobes") ? ["Wardrobes", "Joinery", "Walnut", "Bronze glass"] :
     path.startsWith("/services/bathrooms") ? ["Bathrooms", "Lighting", "Stone", "Warm metal"] :

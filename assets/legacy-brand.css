@@ -1,4 +1,4 @@
-header nav a[href="/"].text-xl{display:block;width:178px;height:56px;padding:0;color:transparent;font-size:0;background:#12171f url('/assets/images/galaxy-header.svg') center/auto 90% no-repeat}header nav button[aria-controls="site-menu"]{background:#12171f;color:white;padding:10px 14px}header #site-menu ul{background:#12171f;padding:14px 18px}header #site-menu a{padding:4px 0}footer .footer-reveal[href="/"]{display:block;width:190px;height:122px;font-size:0;background:url('/assets/images/galaxy-logo.svg') left center/contain no-repeat}@media(max-width:600px){header nav a[href="/"].text-xl{width:152px;height:48px}}
+header nav a[href="/"].text-xl{display:block;width:178px;height:56px;padding:0;color:transparent;font-size:0;background:#12171f url('/assets/images/galaxy-header.svg') center/auto 90% no-repeat}header nav button[aria-controls="site-menu"]{background:#12171f;color:white;padding:10px 14px}header #site-menu ul{background:#12171f;padding:14px 18px}header #site-menu a{padding:4px 0}footer .footer-reveal[href="/"]{display:block;width:190px;height:66px;font-size:0;background:url('/assets/images/galaxy-header.svg') left center/contain no-repeat}@media(max-width:600px){header nav a[href="/"].text-xl{width:152px;height:48px}}
 #marquee-transition{display:none!important}
 
 /* The header is a solid bar now. Full-screen scenes that stick or pin to the
@@ -10,17 +10,138 @@ main>section:first-child,main .sticky.top-0.z-40,.about-stage,.rs-stage,.ap-stag
 /* ---------- Logo palette on the home page: navy #12171f with gold #fdd224 ---------- */
 body{background:#12171f}
 [class*="bg-[#EDE6D6]"],.ap-transition,.ap-transition-wash,.ap-stage{background-color:#12171f!important}
-[class*="text-[#2A2725]"]{color:#ece8df!important}
-[class*="text-[#2A2725]/70"]{color:#ece8dfb3!important}
-[class*="text-[#2A2725]/65"]{color:#ece8dfa6!important}
-[class*="text-[#2A2725]/55"],.marquee-prompt{color:#ece8df8c!important}
+[class*="text-[#2A2725]"]{color:#f5f0e7!important}
+[class*="text-[#2A2725]/70"]{color:#beb8ac!important}
+[class*="text-[#2A2725]/65"]{color:#beb8ac!important}
+[class*="text-[#2A2725]/55"],.marquee-prompt{color:#f5f0e78c!important}
 [class*="bg-[#2A2725]"]{background-color:#ffffff2e!important}
 .about-rule{background-color:#fdd224!important}
 [class*="border-[#2A2725]"]{border-color:#ffffff26!important}
 [class*="outline-[#2A2725]"]{outline-color:#fdd224!important}
 [class*="z-[200]"][class*="bg-[#2A2725]"]{background-color:#12171f!important}
 [class*="text-[#EDE6D6]"]{color:#fdd224!important}
-[class*="bg-[#EDE6D6]/10"]{background-color:#fdd2241f!important}
+[class*="bg-[#EDE6D6]/10"]{background-color:#527db433!important}
 .h-full.origin-left[class*="bg-[#EDE6D6]"]{background-color:#fdd224!important}
 button.rounded-full[class*="bg-[#EDE6D6]"]{background-color:#fdd224!important;color:#12171f!important}
 span.rounded-full.bg-white[class*="text-[#2A2725]"]{background-color:#fdd224!important;color:#12171f!important}
+
+/* Mist clouds on the home page are turned off: before the about scene and
+   before the Residence 02 scene. */
+img.about-cloud,img.ap-transition-cloud{display:none!important}
+
+/* Soft dark fade and galaxy stars where the next section rises over the
+   previous one (added by navigation.js). */
+.gx-host{position:relative}
+.gx-fade{position:absolute;left:0;right:0;bottom:100%;height:48vh;z-index:30;pointer-events:none;background:linear-gradient(to bottom,#12171f00 0%,#12171f40 35%,#12171fb3 70%,#12171f 100%)}
+.gx-stars{position:absolute;left:0;right:0;bottom:calc(100% - 14vh);height:56vh;z-index:31;pointer-events:none}
+.gx-star{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s) / -2);border-radius:50%;background:#fdd224;color:#fdd224;box-shadow:0 0 calc(var(--s) * 2.5) #fdd22499;opacity:0;transform:translate3d(0,calc(var(--p,0) * var(--depth) * -90px),0);animation:gx-twinkle var(--d) ease-in-out var(--w) infinite}
+.gx-star.gx-blue{background:#527db4;color:#527db4;box-shadow:0 0 calc(var(--s) * 2.5) #527db4aa}
+.gx-star.gx-spark{border-radius:0;background:none;box-shadow:none;filter:drop-shadow(0 0 5px currentColor)}
+.gx-star svg{display:block;width:100%;height:100%}
+@keyframes gx-twinkle{0%,100%{opacity:.08}50%{opacity:.95}}
+@media(prefers-reduced-motion:reduce){.gx-star{animation:none;opacity:.6;transform:none}}
+
+/* Before Residence 02 the previous scene ends on the yellow card: keep the
+   fade short so the yellow stays clean, and float the stars in the dark. */
+.ap-transition>.gx-fade{height:16vh}
+.ap-transition>.gx-stars{bottom:calc(100% - 42vh);height:50vh}
+/* Fade and stars appear only once the page scrolls (navigation.js sets --gx-o). */
+.gx-fade,.gx-stars{opacity:var(--gx-o,0);transition:opacity .25s linear}
+
+/* Shorter "Behind the teak screen" transition: less empty dark space. */
+.ap-transition{--h-d:112vh!important;--h-m:68vh!important}
+
+
+/* Mid-page consultation band (added by navigation.js). */
+.gx-cta{position:relative;z-index:20;background:#12171f;padding:clamp(72px,12vw,150px) clamp(20px,6vw,96px)}
+.gx-cta-inner{max-width:880px;margin:0 auto;padding:clamp(40px,6vw,72px) clamp(24px,5vw,72px);border:1px solid #fdd22438;border-radius:20px;background:#1b2430;text-align:center}
+.gx-cta-kicker{margin:0 0 18px;color:#fdd224;font:600 12px/1.2 "Familjen Grotesk",Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.gx-cta-title{margin:0 auto;max-width:16ch;color:#f5f0e7;font-size:clamp(2.2rem,5vw,4.2rem);font-weight:400;line-height:1}
+.gx-cta-title em{color:#fdd224}
+.gx-cta-text{margin:22px auto 0;max-width:46ch;color:#beb8ac;font:400 clamp(15px,1.3vw,17px)/1.6 "Familjen Grotesk",Arial,sans-serif}
+.gx-cta-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 30px;margin-top:34px}
+.gx-cta-main{display:inline-block;padding:17px 34px;border-radius:4px;background:#fdd224;color:#12171f;font:600 15px/1 "Familjen Grotesk",Arial,sans-serif;letter-spacing:.04em;text-decoration:none;transition:background .3s}
+.gx-cta-main:hover{background:#ffe066}
+.gx-cta-link{padding:12px 0;color:#f5f0e7;font:500 15px/1 "Familjen Grotesk",Arial,sans-serif;text-decoration:none;border-bottom:1px solid #fdd22466;transition:border-color .3s,color .3s}
+.gx-cta-link:hover{color:#fdd224;border-color:#fdd224}
+
+.footer-brief-cta{display:inline-flex;align-items:center;gap:16px;margin-top:26px;padding:16px 24px;background:#fdd224;color:#12171f;font:600 15px/1.3 Arial,sans-serif;border:1px solid #fdd224;border-radius:4px;text-decoration:none;transition:background .2s,transform .2s}.footer-brief-cta:hover{background:#ffe066;transform:translateY(-2px)}.footer-brief-cta:focus-visible{outline:2px solid #fff;outline-offset:5px}@media(max-width:600px){.footer-brief-cta{padding:14px 18px;font-size:14px}}
+
+/* 360° walkthrough (assets/pano.js). */
+.gx-pano{position:relative;z-index:30;background:#12171f;padding:clamp(80px,11vw,140px) clamp(16px,4vw,64px) clamp(60px,8vw,110px)}
+.gx-pano-head{max-width:760px;margin:0 auto clamp(32px,4vw,52px);text-align:center}
+.gx-pano-title{margin:0;color:#f5f0e7;font-size:clamp(2.3rem,5.4vw,4.6rem);font-weight:400;line-height:1}
+.gx-pano-title em{color:#fdd224}
+.gx-pano-text{margin:20px auto 0;max-width:44ch;color:#beb8ac;font:400 clamp(15px,1.3vw,17px)/1.6 "Familjen Grotesk",Arial,sans-serif}
+.gx-pano-view{position:relative;max-width:1440px;height:min(76vh,780px);min-height:420px;margin:0 auto;overflow:hidden;border:1px solid #fdd22433;border-radius:22px;background:#0a0d12 center/cover no-repeat;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none;box-shadow:0 40px 80px -40px #000}
+.gx-pano-view:focus-visible{box-shadow:0 0 0 3px #fdd224}
+.gx-pano-view.is-dragging{cursor:grabbing;touch-action:none}
+.gx-pano-canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity 1.2s ease}
+.gx-pano-view.is-ready .gx-pano-canvas{opacity:1}
+.gx-pano-view.gx-pano-static .gx-pano-canvas{display:none}
+.gx-pano-view::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,#0000 55%,#12171f73 100%),linear-gradient(to top,#12171fb3,#0000 28%)}
+.gx-pano-loading{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;transition:opacity .6s}
+.gx-pano-loading span{width:42px;height:42px;border:2px solid #fdd22433;border-top-color:#fdd224;border-radius:50%;animation:gx-spin 1s linear infinite}
+.gx-pano-view.is-ready .gx-pano-loading{opacity:0}
+@keyframes gx-spin{to{transform:rotate(360deg)}}
+.gx-pano-spots{position:absolute;inset:0;z-index:2;pointer-events:none}
+.gx-pano-spot{position:absolute;left:-17px;top:-17px;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;pointer-events:auto;will-change:transform}
+.gx-pano-spot::before{content:"";position:absolute;inset:9px;border-radius:50%;background:#fdd224;box-shadow:0 0 0 4px #12171f8c,0 4px 14px #0009;transition:transform .3s}
+.gx-pano-spot::after{content:"";position:absolute;inset:0;border:1.5px solid #fdd224;border-radius:50%;opacity:.8;animation:gx-ping 2.4s ease-out infinite}
+.gx-pano-spot:hover::before,.gx-pano-spot.is-open::before{transform:scale(1.25)}
+.gx-pano-spot:focus-visible{outline:2px solid #f5f0e7;outline-offset:3px}
+@keyframes gx-ping{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+.gx-pano-card{position:absolute;z-index:3;left:clamp(14px,2.4vw,32px);bottom:clamp(74px,8vw,96px);width:min(340px,calc(100% - 28px));padding:20px 22px;border:1px solid #fdd2244d;border-radius:14px;background:#12171fe6;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:gx-card .35s cubic-bezier(.16,1,.3,1)}
+.gx-pano-card[hidden]{display:none}
+.gx-pano-card-title{margin:0 0 6px;color:#fdd224;font:600 16px/1.3 "Familjen Grotesk",Arial,sans-serif}
+.gx-pano-card-text{margin:0;color:#f5f0e7;font:400 14.5px/1.55 "Familjen Grotesk",Arial,sans-serif}
+@keyframes gx-card{from{opacity:0;transform:translateY(10px)}}
+.gx-pano-hint{position:absolute;z-index:2;left:50%;top:50%;display:flex;align-items:center;gap:12px;padding:13px 20px;border:1px solid #f5f0e740;border-radius:40px;background:#12171fb3;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#f5f0e7;font:500 14px/1 "Familjen Grotesk",Arial,sans-serif;letter-spacing:.04em;transform:translate(-50%,-50%);pointer-events:none;transition:opacity .5s}
+.gx-pano-hint.is-gone,.gx-pano-view:not(.is-ready) .gx-pano-hint{opacity:0}
+.gx-pano-hand{width:22px;height:2px;border-radius:2px;background:#fdd224;position:relative;animation:gx-swipe 2s ease-in-out infinite}
+.gx-pano-hand::before,.gx-pano-hand::after{content:"";position:absolute;top:-3px;width:6px;height:6px;border-top:2px solid #fdd224}
+.gx-pano-hand::before{left:-1px;border-left:2px solid #fdd224;transform:rotate(-45deg)}
+.gx-pano-hand::after{right:-1px;border-right:2px solid #fdd224;transform:rotate(45deg)}
+@keyframes gx-swipe{0%,100%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
+.gx-pano-label{position:absolute;z-index:2;left:clamp(16px,2.4vw,32px);bottom:clamp(18px,2.4vw,28px);margin:0;color:#f5f0e7;font:500 13px/1 "Familjen Grotesk",Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;pointer-events:none}
+.gx-pano-label span{color:#fdd224}
+@media(max-width:640px){
+  .gx-pano-view{height:68vh;min-height:380px;border-radius:16px}
+  .gx-pano-label{bottom:auto;top:16px}
+  .gx-pano-card{bottom:72px}
+  }
+@media(prefers-reduced-motion:reduce){.gx-pano-spot::after,.gx-pano-hand{animation:none}}
+
+/* Footer: warm interior photo under a dark brand overlay, and no forced
+   full-screen height, so the content sits together without empty space. */
+main>footer{min-height:0!important;height:auto!important;background:linear-gradient(180deg,#12171f99 0%,#12171f8c 30%,#12171fd9 70%,#12171f 100%),url('/assets/images/footer-living.jpg') center 35%/cover no-repeat #12171f!important}
+main>footer .footer-frame{background:#12171f33;border-color:#fdd22433!important}
+@media(min-width:1024px){main>footer .footer-rule{margin-top:36px!important;margin-bottom:36px!important}main>footer{padding-top:clamp(40px,6vw,90px)!important;padding-bottom:clamp(24px,3vw,40px)!important}}
+
+/* Scroll-driven walkthrough in the home hero (hero-scroll.js). The hero stays
+   pinned for an extra stretch of scroll while the frames play. */
+html.gx-hero-video main>section:nth-child(2){margin-top:var(--gx-hero-scroll,260svh)}
+.gx-hero-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s ease}
+.gx-hero-canvas.is-ready{opacity:1}
+.gx-hero-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#12171fb3 0%,#12171f4d 42%,#12171f00 70%),linear-gradient(0deg,#12171fd9 0%,#12171f00 42%),linear-gradient(180deg,#12171f80 0%,#12171f00 22%)}
+
+/* Walkthrough captions, progress rail and scroll hint (hero-scroll.js). */
+.gx-walk{position:absolute;inset:0;z-index:15;pointer-events:none;color:#f5f0e7}
+.gx-walk-scene{position:absolute;left:clamp(24px,6vw,96px);bottom:clamp(90px,15vh,160px);max-width:min(560px,80vw);opacity:0;visibility:hidden;will-change:opacity,transform}
+.gx-walk-kicker{display:flex;align-items:center;gap:12px;margin:0 0 16px;color:#fdd224;font:600 12px/1 "Familjen Grotesk",Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.gx-walk-kicker span{display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid #fdd22499;border-radius:50%;letter-spacing:0}
+.gx-walk-title{margin:0;font-size:clamp(2.6rem,5.6vw,5.4rem);font-weight:400;line-height:.98;text-shadow:0 6px 40px #12171f99}
+.gx-walk-text{margin:18px 0 0;max-width:40ch;color:#f5f0e7e6;font:400 clamp(15px,1.25vw,18px)/1.55 "Familjen Grotesk",Arial,sans-serif;text-shadow:0 2px 18px #12171fcc}
+.gx-walk-rail{position:absolute;right:clamp(18px,3vw,48px);top:50%;display:flex;flex-direction:column;align-items:center;gap:14px;transform:translateY(-50%);opacity:0;font:600 11px/1 "Familjen Grotesk",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.gx-walk-count{color:#fdd224;letter-spacing:.08em}
+.gx-walk-track{position:relative;width:2px;height:min(34vh,280px);background:#f5f0e733;overflow:hidden;border-radius:2px}
+.gx-walk-track i{position:absolute;inset:0;background:#fdd224;transform:scaleY(0);transform-origin:top}
+.gx-walk-label{writing-mode:vertical-rl;color:#f5f0e7b3}
+.gx-walk-hint{position:absolute;right:clamp(18px,3vw,48px);bottom:clamp(24px,5vh,48px);display:flex;align-items:center;gap:12px;margin:0;color:#f5f0e7d9;font:500 12px/1 "Familjen Grotesk",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.gx-walk-hint span{position:relative;width:1px;height:36px;background:#f5f0e74d;overflow:hidden}
+.gx-walk-hint span::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:#fdd224;animation:gx-drip 1.8s ease-in-out infinite}
+@keyframes gx-drip{to{top:100%}}
+@media(max-width:640px){.gx-walk-scene{bottom:110px;right:24px}.gx-walk-rail{display:none}.gx-walk-hint{left:24px;right:auto}}
+@media(prefers-reduced-motion:reduce){.gx-walk-hint span::after{animation:none}}
+/* 360 section without its heading: even spacing above and below. */
+.gx-pano{padding-top:clamp(60px,8vw,110px)}

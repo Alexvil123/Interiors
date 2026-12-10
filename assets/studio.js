@@ -10,7 +10,9 @@ if (brief) {
   const query = new URLSearchParams(location.search);
   for (const [parameter, field] of [["scope", "Scope"], ["reference", "Reference"]]) {
     const select = brief.elements.namedItem(field);
-    const choice = query.get(parameter);
+    const aliases = {"Whole-home interiors":"Full Home Interiors","Kitchen design":"Modular Kitchen","Wardrobes and joinery":"Wardrobes & Storage","Bathrooms and lighting":"Full Home Interiors"};
+    const requested = query.get(parameter);
+    const choice = aliases[requested] || requested;
     if (Array.from(select.options).some(option => option.value === choice)) select.value = choice;
   }
 }
