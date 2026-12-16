@@ -161,3 +161,14 @@ main>footer .footer-frame a,main>footer .footer-frame p{text-shadow:0 1px 10px #
 .gx-rs-num{font-size:clamp(64px,9vw,150px);line-height:.8;letter-spacing:-.04em;opacity:.16}
 .gx-rs-rule{flex:1;height:1px;background:currentColor;opacity:.22}
 @media(max-width:1023px){.gx-rs-mid{display:none}}
+
+/* Scroll entrance scoped to the project brief panel. */
+.gx-cta-reveal .gx-cta-inner{opacity:0;transform:translateY(44px);transition:opacity .9s ease,transform 1.1s cubic-bezier(.22,1,.36,1)}
+.gx-cta-reveal .gx-cta-inner> *{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .9s cubic-bezier(.22,1,.36,1)}
+.gx-cta-reveal.is-revealed .gx-cta-inner,.gx-cta-reveal.is-revealed .gx-cta-inner> *{opacity:1;transform:translateY(0)}
+.gx-cta-reveal.is-revealed .gx-cta-kicker{transition-delay:.12s}
+.gx-cta-reveal.is-revealed .gx-cta-title{transition-delay:.22s}
+.gx-cta-reveal.is-revealed .gx-cta-text{transition-delay:.34s}
+.gx-cta-reveal.is-revealed .gx-cta-actions{transition-delay:.46s}
+@media(max-width:600px){.gx-cta-reveal .gx-cta-inner{transform:translateY(28px)}.gx-cta-reveal.is-revealed .gx-cta-inner{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.gx-cta-reveal .gx-cta-inner,.gx-cta-reveal .gx-cta-inner> *{opacity:1;transform:none;transition:none}}

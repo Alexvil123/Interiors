@@ -22,6 +22,8 @@
       <div class="gx-pano-card" role="status" hidden><p class="gx-pano-card-title"></p><p class="gx-pano-card-text"></p></div>
       <div class="gx-pano-hint" aria-hidden="true"><span class="gx-pano-hand"></span>Drag to explore</div>
       <p class="gx-pano-label">Living &amp; dining <span>· 360°</span></p>
+      <p class="gx-pano-keyboard">Drag to look around · Arrow keys to move · + / − to zoom</p>
+      <div class="gx-pano-controls"><button type="button" class="gx-pano-toggle" aria-pressed="false">Pause rotation</button><button type="button" class="gx-pano-reset">Reset view</button></div>
       <div class="gx-pano-loading" aria-hidden="true"><span></span></div>
     </div>`;
   footer.before(section);
@@ -78,6 +80,15 @@
   const state = {yaw: 0, pitch: -0.05, fov: 78, vYaw: 0, vPitch: 0, ready: false, auto: true, idleAt: 0, visible: false};
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (still) state.auto = false;
+  const toggleRotation = section.querySelector('.gx-pano-toggle');
+  const updateRotation = () => {
+    toggleRotation.textContent = state.auto ? 'Pause rotation' : 'Resume rotation';
+    toggleRotation.setAttribute('aria-pressed', String(!state.auto));
+  };
+  toggleRotation.addEventListener('click',()=>{state.auto=!state.auto;state.idleAt=0;state.vYaw=state.vPitch=0;updateRotation();});
+  section.querySelector('.gx-pano-reset').addEventListener('click',()=>{state.yaw=0;state.pitch=-.05;state.fov=78;state.vYaw=state.vPitch=0;});
+  updateRotation();
+  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',event=>{if(event.matches){state.auto=false;updateRotation();}});
   const PITCH_MAX = 1.2;
 
   // Hotspot buttons.

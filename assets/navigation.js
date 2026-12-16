@@ -23,12 +23,12 @@
   const MENUS = {
     "/projects/": {
       heading: "Selected interiors",
-      text: "Three residential design studies in scale, light and material.",
+      text: "Residential design concepts exploring layout, daylight and fitted storage.",
       all: "View all projects"
     },
     "/services/": {
-      heading: "Design, down to the drawer",
-      text: "From a complete home to a single fitted room, choose the scope that fits.",
+      heading: "Every space. A considered approach.",
+      text: "Residential, commercial, renovation and execution. Start with the service your space needs.",
       all: "View all services"
     },
     "/process/": {
@@ -44,13 +44,13 @@
     "/services/pooja-room-and-units/": "Compact niches, wall-mounted units and dedicated rooms.",
     "/services/kids-room-interiors/": "Study, play, sleeping and storage planned for growth.",
     "/services/home-office-interiors/": "Desks, shelving and practical workstation lighting.",
-    "/projects/city-loft/": "A tall, open living room brought down to conversation scale.",
-    "/projects/garden-apartment/": "A living room designed around the view to the courtyard.",
+    "/projects/city-loft/": "A city apartment planned around seating, storage and daylight.",
+    "/projects/garden-apartment/": "Daylight, balcony views and fitted living-room storage.",
     "/projects/private-suite/": "A bedroom study in quiet proportion and warm wood.",
     "/services/whole-home-interiors/": "One coordinated plan, from the front door to the last bedroom.",
     "/services/kitchen-design/": "Planned around your ingredients, appliances and routines.",
     "/services/wardrobes-and-joinery/": "Fitted storage drawn around what you own.",
-    "/services/bathrooms-and-lighting/": "Stone, water and light, resolved at close range.",
+    "/services/bathroom-interiors/": "Wet and dry zones, vanity storage and practical lighting.",
     "/process/discovery-and-brief/": "Turn a collection of wishes into a clear brief.",
     "/process/layout-and-concept/": "Compare arrangements before choosing a direction.",
     "/process/detailed-design/": "Drawings, finishes and lighting, resolved in detail.",
@@ -71,6 +71,26 @@
   function enhance(nav) {
   const links = nav.querySelector(".galaxy-links");
   if (!links || nav.dataset.enhanced) return;
+  // React supplies the original home header; expand it only after hydration.
+  const servicePanel = Array.from(nav.querySelectorAll(".nav-disclosure")).find(group => group.querySelector("summary")?.textContent.trim() === "Services")?.querySelector(".nav-panel");
+  if (servicePanel && !servicePanel.querySelector(".mega")) {
+    const additions = [
+      ["/services/office-interiors/", "Office & Workspace Interiors"],
+      ["/services/retail-showroom-interiors/", "Retail & Showroom Interiors"],
+      ["/services/restaurant-cafe-interiors/", "Restaurant & Café Interiors"],
+      ["/services/home-renovation/", "Home Renovation"],
+      ["/services/bathroom-interiors/", "Bathroom Interiors"],
+      ["/services/design-and-3d-visualisation/", "Design & 3D Visualisation"],
+      ["/services/turnkey-interiors/", "Turnkey Interior Execution"],
+      ["/planning/project-planning/", "Budget & Project Planning"],
+      ["/planning/materials-and-finishes/", "Materials & Finishes"],
+      ["/planning/warranty-and-aftercare/", "Warranty & Aftercare"]
+    ];
+    for (const [href, label] of additions) {
+      if (Array.from(servicePanel.querySelectorAll("a")).some(a => pathOf(a.href) === href)) continue;
+      const anchor = make("a", "", label); anchor.href = href; servicePanel.append(anchor);
+    }
+  }
   nav.dataset.enhanced = "true";
   root.classList.add("nav-js");
   // Let the menus scroll natively where the page uses Lenis smooth scrolling.
@@ -114,10 +134,24 @@
     overview.textContent = info.all;
     const brief = make("a", "", "Start your project brief");
     brief.href = "/contact/#brief";
-    mega.append(column(summary.textContent.trim(), anchors.slice(1)), column("Explore", [overview, brief]));
+    if (pathOf(overview.href) === "/services/") {
+      mega.classList.add("mega-services");
+      const commercial = new Set(["office-interiors", "retail-showroom-interiors", "restaurant-cafe-interiors"]);
+      const execution = new Set(["home-renovation", "bathroom-interiors", "design-and-3d-visualisation", "turnkey-interiors"]);
+      const buckets = [[], [], [], []];
+      for (const anchor of anchors.slice(1)) {
+        const path = pathOf(anchor.href);
+        const slug = path.split("/").filter(Boolean).pop();
+        const group = path.startsWith("/planning/") ? 3 : commercial.has(slug) ? 1 : execution.has(slug) ? 2 : 0;
+        buckets[group].push(anchor);
+      }
+      mega.append(column("Residential interiors", buckets[0]), column("Commercial interiors", buckets[1]), column("Renovation & execution", buckets[2]), column("Plan your project", [...buckets[3], overview, brief]));
+    } else {
+      mega.append(column(summary.textContent.trim(), anchors.slice(1)), column("Explore", [overview, brief]));
+    }
     const note = make("div", "mega-note");
     note.append(make("p", "mega-note-title", info.heading), make("p", "", info.text));
-    mega.append(note);
+    if (!mega.classList.contains("mega-services")) mega.append(note);
     panel.replaceChildren(mega);
   }
 
@@ -181,7 +215,7 @@
   links.before(toggle);
 
   const note = make("p", "nav-menu-note");
-  note.innerHTML = "<b>Galaxy Interiors</b>Residential interiors in timber, stone and linen.";
+  note.innerHTML = "<b>Galaxy Interiors</b>Residential · Commercial · Renovation";
   links.append(note);
   Array.from(links.children).forEach((child, index) => child.style.setProperty("--i", index));
 
@@ -250,7 +284,7 @@
   };
   const hydrated = element => element && Object.keys(element).some(key => key.startsWith("__reactFiber"));
   // ---------- Home page: soft fade and galaxy stars ----------
-  // Where the mist used to be (hero to About, cards to Residence 02), the next
+  // Where the mist used to be (hero to About, cards to the residential collection), the next
   // section now rises out of a soft dark fade with a few twinkling stars in
   // the logo's yellow and Orbit Blue. They drift up gently as the page scrolls.
   function decorateHome() {
@@ -315,6 +349,19 @@
       + '<div class="gx-cta-actions"><a class="gx-cta-main" href="/contact/#brief">Prepare your project brief</a>'
       + '<a class="gx-cta-link" href="/projects/">View our projects</a></div></div>';
     before.before(band);
+    // Reveal only this CTA; leave the existing scroll timelines untouched.
+    if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      band.classList.add("gx-cta-reveal");
+      const reveal = () => {
+        band.classList.add("is-revealed");
+        observer.disconnect();
+      };
+      const observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) reveal();
+      }, {threshold: 0, rootMargin: "0px 0px -12% 0px"});
+      observer.observe(band.querySelector(".gx-cta-inner"));
+      band.addEventListener("focusin", reveal, {once: true});
+    }
     // "Behind the TV wall": a rule and a line of copy under the heading, so
     // the screen before the apartment slider is not left empty.
     const tvHeading = document.querySelector(".ap-transition-heading");
@@ -337,7 +384,7 @@
     });
     // 360° walkthrough before the footer (pano.js) and the scroll-driven
     // walkthrough in the hero (hero-scroll.js).
-    for (const file of ["/assets/pano.js", "/assets/hero-scroll.js", "/assets/ap-steps.js"]) {
+    for (const file of ["/assets/pano.js", "/assets/hero-scroll.js?v=content-cleanup-1", "/assets/ap-steps.js"]) {
       if (document.querySelector(`script[src="${file}"]`)) continue;
       const script = document.createElement("script");
       script.src = file;

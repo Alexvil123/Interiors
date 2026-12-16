@@ -108,6 +108,10 @@ html.menu-open .galaxy-nav::before,html.mega-open .galaxy-nav::before{background
 }
 @media (min-width:901px){.nav-menu-note{display:none}}
 
+/* Service families remain grouped on desktop and in the mobile drawer. */
+@media(min-width:901px){.mega.mega-services{grid-template-columns:1.1fr 1fr 1.05fr 1fr;gap:clamp(20px,3vw,50px);max-width:1560px;padding-top:32px;padding-bottom:36px}.mega-services .mega-head{font-size:16px}.mega-services .mega-list a{font-size:15px;padding-block:7px}}
+@media(max-width:900px){.nav-js .mega-services .mega-head{display:block;margin:0!important;padding:22px 24px 8px 36px;color:var(--nav-accent);font-size:12px;letter-spacing:.1em;text-transform:uppercase}.nav-js .mega-services .mega-col+.mega-col .mega-list a{color:var(--nav-text);font-weight:400}.nav-js .mega-services .mega-list a{padding-block:12px}}
+
 @media (prefers-reduced-motion:reduce){
   .galaxy-nav *,.galaxy-nav *::before,.galaxy-nav *::after{animation:none!important;transition:none!important}
   .galaxy-links{transition:none!important}

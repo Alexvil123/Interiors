@@ -1,0 +1,55 @@
+/* Additional service layouts; the existing motion layer supplies page transitions. */
+.expansion,.expansion-room-scope,.expansion-links{--exp-line:#ffffff26}
+.expansion .concept-caption{font-size:11px!important;letter-spacing:.12em;text-transform:uppercase;opacity:.76;margin-top:18px!important}
+.expansion .cinema h1{font-size:clamp(3.3rem,6.6vw,7.8rem);max-width:18ch}
+.expansion .manifest .action{margin-top:26px}
+.expansion-scope{display:grid;grid-template-columns:1.1fr 1fr;gap:7vw;align-items:start}
+.expansion-scope h2{font-size:clamp(2.6rem,4.8vw,5.5rem);margin-bottom:24px}
+.expansion-scope ul,.expansion-checklist{list-style:none;margin:0;padding:0}
+.expansion-scope li,.expansion-checklist li{padding:17px 0;border-bottom:1px solid var(--exp-line);font-size:clamp(16px,1.5vw,20px);line-height:1.5}
+.expansion-scope li::before,.expansion-checklist li::before{content:"—";color:#fdd224;margin-right:14px}
+.expansion .category-chapters article{grid-template-columns:.38fr 1fr;gap:7vw;padding-block:60px}
+.expansion .category-chapters h2{max-width:22ch;margin-bottom:26px}
+.expansion .category-chapters .kicker{padding-top:8px;color:#fdd224}
+.expansion .principles{margin-top:45px}
+.expansion .principles h3{font-size:clamp(1.7rem,2.4vw,2.9rem);line-height:1.1;letter-spacing:-.025em}
+.expansion-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:35px;margin-top:42px}
+.expansion-steps article{border-top:1px solid var(--exp-line);padding-top:22px}
+.expansion-steps span{display:block;color:#fdd224;font:13px/1.5 "Familjen Grotesk",Arial,sans-serif;letter-spacing:.14em;margin-bottom:28px}
+.expansion-steps h3{font-size:clamp(1.9rem,2.6vw,3rem);margin-bottom:18px}
+.expansion-guide-links{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:32px 0}
+.expansion-guide-links a{padding:22px 0;border-block:1px solid var(--exp-line);text-decoration:none;font:500 17px/1.5 "Familjen Grotesk",Arial,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.expansion-guide-links a:after{content:"↗";color:#fdd224}
+.expansion-guide-links a:hover{color:#fdd224}
+.expansion-room-scope h2{margin-bottom:25px}
+.expansion-room-scope>p:not(.kicker){margin-top:25px}
+.expansion-section-head{display:grid;grid-template-columns:.5fr 1fr;gap:4vw;margin-bottom:45px}
+.expansion-section-head h2{max-width:20ch}
+.expansion-catalog{scroll-margin-top:110px;border-top:1px solid var(--exp-line)}
+.expansion-catalog .category-catalog{gap:36px 64px}
+.expansion-catalog .category-catalog article{padding-block:28px}
+.expansion-catalog .category-catalog h3{font-size:clamp(2rem,3.3vw,3.7rem);margin-bottom:22px}
+.expansion-catalog .category-catalog .action{font-size:15px;margin-top:22px}
+.expansion-note{font-size:14px;opacity:.7;line-height:1.7}
+.planning .category-mast h1{font-size:clamp(3.2rem,7vw,8rem)}
+.planning .category-mast>p:not(.kicker){max-width:55ch;margin-top:24px}
+.planning .indexlinks{margin-top:32px;border-color:#ffffff30;gap:18px 28px;font-size:15px}
+.planning .category-mast{background:#1b2430}
+.expansion-table{overflow-x:auto;margin-top:36px;overscroll-behavior-x:contain}
+.expansion-table:focus-visible{outline:2px solid #fdd224;outline-offset:6px}
+.expansion-table table{border-collapse:collapse;width:100%;min-width:580px;text-align:left;font-size:16px;line-height:1.6}
+.expansion-table caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.expansion-table th,.expansion-table td{vertical-align:top;border-bottom:1px solid #ffffff26;padding:22px 25px 22px 0}
+.expansion-table thead th{color:#fdd224;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.expansion-table tbody th{font-weight:500;width:25%;color:#f5f0e7}
+.expansion-table td{color:#beb8ac;width:37.5%}
+.expansion-detail{padding-top:35px;padding-bottom:clamp(60px,7vw,110px)}
+@media(max-width:780px){
+ .expansion-scope,.expansion .category-chapters article,.expansion-section-head{grid-template-columns:1fr;gap:24px}
+ .expansion .category-chapters article{padding-block:38px}
+ .expansion-steps,.expansion-guide-links{grid-template-columns:1fr;gap:16px}
+ .expansion-steps article{padding-block:20px}
+ .expansion-steps span{margin-bottom:15px}
+ .expansion-guide-links a{padding-block:18px}
+ .expansion .cinema h1{font-size:clamp(2.8rem,10vw,4.5rem)}
+}

@@ -3,9 +3,16 @@
    The hero stays on screen for an extra stretch of scroll while the frames
    play, then the next section rises over it as before. */
 (() => {
+ const run = () => {
   const hero = document.querySelector("main > section:first-child");
   const wrap = hero && hero.querySelector(".hero-image-wrap");
   if (!wrap || wrap.querySelector(".gx-hero-canvas")) return;
+  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  if (motionPreference.matches) {
+    document.documentElement.classList.add('gx-reduced-home');
+    return;
+  }
+  const mobile = innerWidth < 768;
 
   // Play order of the frame files. The clip opens on the entrance with the
   // camera pulling back (f000-f024), then fades through black (f025-f034).
@@ -13,9 +20,12 @@
   // crossfade it straight into the living room (f035 onwards).
   const BLEND = 8;
   const FILES = [];
-  for (let n = 24; n >= 0; n--) FILES.push(n);
-  for (let k = 0; k < BLEND; k++) FILES.push(null);
-  for (let n = 35; n < 360; n++) FILES.push(n);
+  if (!mobile) {
+    for (let n = 24; n >= 0; n--) FILES.push(n);
+    for (let k = 0; k < BLEND; k++) FILES.push(null);
+  }
+  // On a phone, start inside the living room instead of cropping the entrance ceiling.
+  for (let n = mobile ? 80 : 35; n < 360; n++) FILES.push(n);
   const COUNT = FILES.length;
   const SCROLL_SCREENS = 6; // extra screen heights of scroll the walkthrough takes
   const src = i => `/assets/hero-walkthrough/f${String(FILES[i]).padStart(3, "0")}.webp`;
@@ -31,36 +41,44 @@
   shade.className = "gx-hero-shade";
   wrap.append(canvas, shade);
   const ctx = canvas.getContext("2d");
-
-  // Load frame 0 first, then a coarse pass, then fill in, so scrolling works
-  // early and gets smoother as more frames arrive.
-  const frames = new Array(COUNT);
-  const order = [];
-  const seen = new Set();
-  // Phones load every second frame (6 fps, half the data); the scroll still
-  // covers the full 30 seconds.
-  const finest = innerWidth < 768 ? 2 : 1;
-  for (const step of [24, 8, 4, 2, 1]) {
-    if (step < finest) break;
-    for (let i = 0; i < COUNT; i += step) if (!seen.has(i) && FILES[i] !== null) { seen.add(i); order.push(i); }
-    if (FILES[COUNT - 1] !== null && !seen.has(COUNT - 1)) { seen.add(COUNT - 1); order.push(COUNT - 1); }
+  if (!ctx) {
+    canvas.remove();shade.remove();root.classList.remove('gx-hero-video');
+    root.style.removeProperty('--gx-hero-scroll');return;
   }
-  let cursor = 0;
-  const loadNext = () => {
-    if (cursor >= order.length) return;
-    const i = order[cursor++];
-    const img = new Image();
-    img.decoding = "async";
-    img.onload = () => {
-      frames[i] = img;
-      if (i === 0) { needsDraw = true; canvas.classList.add("is-ready"); }
-      else if (Math.abs(i - shown) < 6) needsDraw = true;
-      loadNext();
-    };
-    img.onerror = loadNext;
-    img.src = src(i);
+
+  // Request a small coarse scaffold, then only the current scroll window.
+  // Bound decoded images as well as requests; never retain the entire movie.
+  let cancelled = false;
+  const frames = new Array(COUNT);
+  const anchors = new Set([0, COUNT - 1]);
+  for (let i=0;i<COUNT;i+=48) if(FILES[i]!==null) anchors.add(i);
+  const pending = new Set(), failed = new Set();
+  const maxFrames = mobile ? 24 : 72;
+  const radius = mobile ? 18 : 30;
+  let queue = [], loading = 0, requested = -1, wanted = 0;
+  const trim = () => {
+    const loaded=frames.map((image,i)=>image?i:-1).filter(i=>i>=0&&!anchors.has(i));
+    loaded.sort((a,b)=>Math.abs(a-wanted)-Math.abs(b-wanted));
+    for(const i of loaded.slice(maxFrames-anchors.size))frames[i]=null;
   };
-  for (let k = 0; k < 6; k++) loadNext();
+  const pump = () => {
+    if(cancelled)return;
+    while(loading<4&&queue.length){
+      const i=queue.shift();
+      if(frames[i]||pending.has(i)||failed.has(i)||FILES[i]===null)continue;
+      pending.add(i);loading++;
+      const img=new Image();img.decoding='async';
+      const done=ok=>{pending.delete(i);loading--;if(ok){frames[i]=img;needsDraw=true;canvas.classList.add('is-ready');trim();}else failed.add(i);pump();};
+      img.onload=()=>done(true);img.onerror=()=>done(false);img.src=src(i);
+    }
+  };
+  const requestWindow = pos => {
+    const center=Math.round(pos);if(center===requested)return;
+    requested=wanted=center;const window=[];
+    for(let d=0;d<=radius;d+=mobile?2:1){if(center+d<COUNT)window.push(center+d);if(d&&center-d>=0)window.push(center-d);}
+    const scaffold=[...anchors].sort((a,b)=>Math.abs(a-center)-Math.abs(b-center));
+    queue=[...new Set([center,...scaffold.slice(0,2),...window,...scaffold])];trim();pump();
+  };
 
   const nearest = i => {
     if (frames[i]) return frames[i];
@@ -107,15 +125,15 @@
   // Scene captions timed to the camera move (share of the 30 seconds).
   const SCENES = [
     {from: .15, to: .39, title: "The living room", text: "Sculpted sofas, a marble table and daylight from the terrace."},
-    {from: .43, to: .62, title: "The feature wall", text: "A stone TV wall, lit shelving and fluted panels in quiet tones."},
-    {from: .66, to: .83, title: "The gallery corridor", text: "Cove lighting leads the eye from one room to the next."},
-    {from: .87, to: 1.01, title: "The kitchen", text: "A dark island under a single line of light."}
+    {from: .43, to: .62, title: "A connected home", text: "Open routes connect the seating, display shelving and gallery corridor."},
+    {from: .66, to: .83, title: "A closer look", text: "Soft upholstery, stone surfaces and considered lighting bring the details together."},
+    {from: .87, to: 1.01, title: "A considered finish", text: "A connected material story, from the gathering spaces to the working areas."}
   ];
   const layer = document.createElement("div");
   layer.className = "gx-walk";
   layer.innerHTML = SCENES.map((scene, k) => `
     <div class="gx-walk-scene">
-      <p class="gx-walk-kicker"><span>${String(k + 1).padStart(2, "0")}</span> Inside the residence</p>
+      <p class="gx-walk-kicker"><span>${String(k + 1).padStart(2, "0")}</span> Inside the apartment</p>
       <h2 class="gx-walk-title font-serif">${scene.title}</h2>
       <p class="gx-walk-text">${scene.text}</p>
     </div>`).join("") + `
@@ -152,10 +170,14 @@
   };
 
   const tick = () => {
+    if(cancelled)return;
     requestAnimationFrame(tick);
-    if (hero.getBoundingClientRect().bottom < -50 && shown >= 0) return;
+    if (document.hidden || (hero.getBoundingClientRect().bottom < -50 && shown >= 0)) return;
     size();
     const goal = target();
+    requestWindow(goal);
+    // A sharp editorial opening on phones blends into the same camera sequence.
+    if (mobile) canvas.style.opacity = String(Math.min(1, goal / (COUNT - 1) * 20));
     current += (goal - current) * 0.12;
     if (Math.abs(goal - current) < 0.05) current = goal;
     if (Math.abs(current - shown) > 0.004 || needsDraw) { draw(current); shown = current; needsDraw = false; }
@@ -165,4 +187,12 @@
   requestAnimationFrame(tick);
   // Pinned scenes further down measured the page before the hero grew.
   requestAnimationFrame(() => dispatchEvent(new Event("resize")));
+  return () => {cancelled=true;queue=[];canvas.remove();shade.remove();layer.remove();};
+ };
+ let phone=innerWidth<768;
+ let stop=run();
+ addEventListener('resize',()=>{
+   const next=innerWidth<768;
+   if(next!==phone){phone=next;stop?.();stop=run();}
+ });
 })();

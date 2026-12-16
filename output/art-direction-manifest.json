@@ -1,0 +1,194 @@
+[
+  {
+    "page": "/projects/",
+    "hero": "cover",
+    "gallery": "directory",
+    "accent": "#bca375"
+  },
+  {
+    "page": "/projects/city-loft/",
+    "hero": "cover",
+    "gallery": "folio",
+    "accent": "#cb9270"
+  },
+  {
+    "page": "/projects/garden-apartment/",
+    "hero": "portrait",
+    "gallery": "folio",
+    "accent": "#9ba98a"
+  },
+  {
+    "page": "/projects/private-suite/",
+    "hero": "cover",
+    "gallery": "folio",
+    "accent": "#b59c88"
+  },
+  {
+    "page": "/services/",
+    "hero": "split",
+    "gallery": "directory",
+    "accent": "#e4bc56"
+  },
+  {
+    "page": "/services/living-room-interiors/",
+    "hero": "cover",
+    "gallery": "editorial",
+    "accent": "#bc8b68"
+  },
+  {
+    "page": "/services/kitchen-design/",
+    "hero": "split",
+    "gallery": "atelier",
+    "accent": "#6c93ac"
+  },
+  {
+    "page": "/services/bedroom-interiors/",
+    "hero": "portrait",
+    "gallery": "editorial",
+    "accent": "#bc9298"
+  },
+  {
+    "page": "/services/wardrobes-and-joinery/",
+    "hero": "portrait",
+    "gallery": "atelier",
+    "accent": "#ad9a75"
+  },
+  {
+    "page": "/services/dining-room-interiors/",
+    "hero": "cover",
+    "gallery": "salon",
+    "accent": "#bd795d"
+  },
+  {
+    "page": "/services/pooja-room-and-units/",
+    "hero": "arch",
+    "gallery": "sanctuary",
+    "accent": "#d4b16c"
+  },
+  {
+    "page": "/services/kids-room-interiors/",
+    "hero": "split",
+    "gallery": "play",
+    "accent": "#d58e70"
+  },
+  {
+    "page": "/services/home-office-interiors/",
+    "hero": "split",
+    "gallery": "atelier",
+    "accent": "#87a393"
+  },
+  {
+    "page": "/services/whole-home-interiors/",
+    "hero": "cover",
+    "gallery": "folio",
+    "accent": "#c4ad87"
+  },
+  {
+    "page": "/services/office-interiors/",
+    "hero": "split",
+    "gallery": "commerce",
+    "accent": "#8aa1bd"
+  },
+  {
+    "page": "/services/retail-showroom-interiors/",
+    "hero": "portrait",
+    "gallery": "commerce",
+    "accent": "#9eae8d"
+  },
+  {
+    "page": "/services/restaurant-cafe-interiors/",
+    "hero": "cover",
+    "gallery": "hospitality",
+    "accent": "#b7746e"
+  },
+  {
+    "page": "/services/home-renovation/",
+    "hero": "split",
+    "gallery": "editorial",
+    "accent": "#be9978"
+  },
+  {
+    "page": "/services/bathroom-interiors/",
+    "hero": "portrait",
+    "gallery": "sanctuary",
+    "accent": "#91aaa0"
+  },
+  {
+    "page": "/services/design-and-3d-visualisation/",
+    "hero": "split",
+    "gallery": "atelier",
+    "accent": "#89a8c5"
+  },
+  {
+    "page": "/services/turnkey-interiors/",
+    "hero": "split",
+    "gallery": "sequence",
+    "accent": "#c8ac79"
+  },
+  {
+    "page": "/process/",
+    "hero": "split",
+    "gallery": "sequence",
+    "accent": "#b4b0a1"
+  },
+  {
+    "page": "/process/discovery-and-brief/",
+    "hero": "portrait",
+    "gallery": "sequence",
+    "accent": "#b5ad96"
+  },
+  {
+    "page": "/process/layout-and-concept/",
+    "hero": "split",
+    "gallery": "sequence",
+    "accent": "#9bada2"
+  },
+  {
+    "page": "/process/detailed-design/",
+    "hero": "portrait",
+    "gallery": "sequence",
+    "accent": "#bda381"
+  },
+  {
+    "page": "/process/site-and-installation/",
+    "hero": "split",
+    "gallery": "sequence",
+    "accent": "#b7a28a"
+  },
+  {
+    "page": "/process/final-walkthrough/",
+    "hero": "cover",
+    "gallery": "sequence",
+    "accent": "#a9b5a3"
+  },
+  {
+    "page": "/planning/project-planning/",
+    "hero": "guide",
+    "gallery": "notebook",
+    "accent": "#c9a56e"
+  },
+  {
+    "page": "/planning/materials-and-finishes/",
+    "hero": "guide",
+    "gallery": "notebook",
+    "accent": "#a3ad92"
+  },
+  {
+    "page": "/planning/warranty-and-aftercare/",
+    "hero": "guide",
+    "gallery": "notebook",
+    "accent": "#91a5ae"
+  },
+  {
+    "page": "/about/",
+    "hero": "cover",
+    "gallery": "none",
+    "accent": "#baa883"
+  },
+  {
+    "page": "/contact/",
+    "hero": "contact",
+    "gallery": "none",
+    "accent": "#d6b66b"
+  }
+]

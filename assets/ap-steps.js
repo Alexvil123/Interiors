@@ -5,6 +5,7 @@
    gesture inside the section glides to the next or previous slide and
    waits for the gesture to end before the next step. */
 (() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   // Rest points, in % of the screen height from the top of the pin:
   // intro, then slides 1-3 (the slide index is (i - 130) / 70).
   const STOPS = [125, 200, 270, 340];

@@ -159,14 +159,14 @@
   // ---------- Page-specific words for the marquee ----------
   const path = location.pathname;
   const marqueeWords =
-    path.startsWith("/projects/city-loft") ? ["The City Apartment", "Rust velvet", "Steel and oak", "A room within a room"] :
-    path.startsWith("/projects/garden-apartment") ? ["The Garden Apartment", "Ivory linen", "Courtyard light", "Let the window lead"] :
-    path.startsWith("/projects/private-suite") ? ["The Private Suite", "Mulberry", "Rosewood", "A softer end to the day"] :
+    path.startsWith("/projects/city-loft") ? ["The City Apartment", "Fitted storage", "Marble-look finishes", "Everyday living"] :
+    path.startsWith("/projects/garden-apartment") ? ["The Garden Apartment", "Daylight", "Balcony views", "Timber and upholstery"] :
+    path.startsWith("/projects/private-suite") ? ["The Private Suite", "Soft upholstery", "Fitted wardrobes", "Restful lighting"] :
     path.startsWith("/projects") ? ["The City Apartment", "The Garden Apartment", "The Private Suite"] :
-    path.startsWith("/services/kitchen") ? ["Kitchen design", "Limestone", "Green cabinetry", "Made for cooking"] :
+    path.startsWith("/services/kitchen") ? ["Modular kitchen", "Storage planning", "Worktop lighting", "Made for cooking"] :
     path.startsWith("/services/wardrobes") ? ["Wardrobes", "Joinery", "Walnut", "Bronze glass"] :
     path.startsWith("/services/bathrooms") ? ["Bathrooms", "Lighting", "Stone", "Warm metal"] :
-    path.startsWith("/services/whole-home") ? ["Whole-home interiors", "One coherent plan", "Front door to bedroom"] :
+    path.startsWith("/services/whole-home") ? ["Full home interiors", "Connected spaces", "Coordinated details"] :
     path.startsWith("/services") ? ["Whole homes", "Kitchens", "Wardrobes", "Bathrooms", "Lighting"] :
     path.startsWith("/process") ? ["Listen", "Arrange", "Resolve", "Coordinate", "Settle in"] :
     path.startsWith("/about") ? ["Stone", "Timber", "Textiles", "Light"] :
@@ -383,8 +383,7 @@
 
     main.querySelectorAll("details.service, details.fold").forEach(animateDetails);
     processTimeline();
-    buildMarquee();
-    buildFooterTag();
+    // Footer marquee and oversized tagline removed across the static pages.
     smoothScroll();
 
     addEventListener("scroll", updateParallax, {passive: true});

@@ -1,0 +1,1232 @@
+[
+  {
+    "page": "/projects/",
+    "demos": [
+      {
+        "title": "The City Apartment",
+        "image": "/assets/images/page-projects-loft.jpg",
+        "description": "A practical living space where the television wall, everyday seating and balcony route work together. The emphasis is on fitted storage without making the apartment feel crowded.",
+        "materials": "Walnut · Pale stone · Textured upholstery",
+        "details": [
+          "Keep the main route outside the seating group.",
+          "Plan cable access and equipment ventilation within the TV unit."
+        ],
+        "alt": "The City Apartment — Walnut · Pale stone · Textured upholstery; illustrative selected interiors. study",
+        "brief": "/contact/?reference=Selected+interiors.+%E2%80%94+The+City+Apartment#brief"
+      },
+      {
+        "title": "The Garden Apartment",
+        "image": "/assets/images/page-projects-salon.jpg",
+        "description": "A daylight-led concept with a clear view towards the balcony. A restrained furniture layout and softer window treatments let the room change naturally through the day.",
+        "materials": "Light timber · Woven fabric · Muted green",
+        "details": [
+          "Keep tall storage away from the brightest window.",
+          "Test curtain stacking space alongside the furniture plan."
+        ],
+        "alt": "The Garden Apartment — Light timber · Woven fabric · Muted green; illustrative selected interiors. study",
+        "brief": "/contact/?reference=Selected+interiors.+%E2%80%94+The+Garden+Apartment#brief"
+      },
+      {
+        "title": "The Private Suite",
+        "image": "/assets/images/page-projects-suite.jpg",
+        "description": "A quieter bedroom concept connecting the bed, dressing area and fitted storage. Layered light supports reading, dressing and winding down without relying on one overhead fitting.",
+        "materials": "Walnut · Cream upholstery · Brushed brass",
+        "details": [
+          "Coordinate bedside switches with the actual mattress height.",
+          "Check wardrobe door swings against the bed and dressing chair."
+        ],
+        "alt": "The Private Suite — Walnut · Cream upholstery · Brushed brass; illustrative selected interiors. study",
+        "brief": "/contact/?reference=Selected+interiors.+%E2%80%94+The+Private+Suite#brief"
+      }
+    ]
+  },
+  {
+    "page": "/projects/city-loft/",
+    "demos": [
+      {
+        "title": "The gathering space",
+        "image": "/assets/images/page-projects-city-loft-loft.jpg",
+        "description": "A marble-look television wall anchors the seating while floating joinery gives everyday items a home. Furniture stays clear of the route to the balcony.",
+        "materials": "Stone-look panel · Walnut · Linen",
+        "details": [
+          "Allow equipment to breathe inside the console.",
+          "Measure screen height from the seated eye line."
+        ],
+        "alt": "The gathering space — Stone-look panel · Walnut · Linen; illustrative the city apartment study",
+        "brief": "/contact/?reference=The+City+Apartment+%E2%80%94+The+gathering+space#brief"
+      },
+      {
+        "title": "A focused work corner",
+        "image": "/assets/images/page-projects-city-loft-library.jpg",
+        "description": "A fitted desk and bookshelves create a work zone without dedicating a whole room to the office. Task lighting keeps the desktop useful after daylight fades.",
+        "materials": "Oak joinery · Matte cabinetry · Fabric chair",
+        "details": [
+          "Provide sockets above or within easy reach of the worktop.",
+          "Leave legroom beneath the desk instead of filling every bay with drawers."
+        ],
+        "alt": "A focused work corner — Oak joinery · Matte cabinetry · Fabric chair; illustrative the city apartment study",
+        "brief": "/contact/?reference=The+City+Apartment+%E2%80%94+A+focused+work+corner#brief"
+      },
+      {
+        "title": "Dinner within reach",
+        "image": "/assets/images/page-projects-city-loft-dining.jpg",
+        "description": "A compact table and nearby crockery storage reduce movement between serving and dining. Glass-front cupboards bring display into the room without taking over the walls.",
+        "materials": "Timber table · Glass · Warm accent lighting",
+        "details": [
+          "Check chair pull-out space with all seats occupied.",
+          "Separate frequently used crockery from display objects."
+        ],
+        "alt": "Dinner within reach — Timber table · Glass · Warm accent lighting; illustrative the city apartment study",
+        "brief": "/contact/?reference=The+City+Apartment+%E2%80%94+Dinner+within+reach#brief"
+      }
+    ]
+  },
+  {
+    "page": "/projects/garden-apartment/",
+    "demos": [
+      {
+        "title": "A room facing the garden",
+        "image": "/assets/images/luxury-salon.jpg",
+        "description": "Low seating and a restrained wall composition allow the outside view to stay central. The palette complements greenery without turning the entire interior green.",
+        "materials": "Natural timber · Pale upholstery · Soft curtains",
+        "details": [
+          "Keep the window approach open.",
+          "Balance daytime glare with a separate evening lighting layer."
+        ],
+        "alt": "A room facing the garden — Natural timber · Pale upholstery · Soft curtains; illustrative the garden apartment study",
+        "brief": "/contact/?reference=The+Garden+Apartment+%E2%80%94+A+room+facing+the+garden#brief"
+      },
+      {
+        "title": "Storage that settles into the room",
+        "image": "/assets/images/page-projects-garden-apartment-studio-living.jpg",
+        "description": "A fitted living-room composition combines closed storage with a few open display areas. Repeated timber tones connect the joinery with the loose furniture.",
+        "materials": "Walnut · Neutral stone · Woven upholstery",
+        "details": [
+          "Use closed cupboards for cables and everyday clutter.",
+          "Limit open shelving to objects worth displaying."
+        ],
+        "alt": "Storage that settles into the room — Walnut · Neutral stone · Woven upholstery; illustrative the garden apartment study",
+        "brief": "/contact/?reference=The+Garden+Apartment+%E2%80%94+Storage+that+settles+into+the+room#brief"
+      },
+      {
+        "title": "A small place to pause",
+        "image": "/assets/images/page-projects-garden-apartment-nook.jpg",
+        "description": "A compact nook uses a comfortable seat and focused light to create a different pace within the apartment. It needs less floor area than a second formal seating group.",
+        "materials": "Textured fabric · Warm wood · Bronze accents",
+        "details": [
+          "Check reading-light position from the seated posture.",
+          "Choose a side table that does not narrow the walking route."
+        ],
+        "alt": "A small place to pause — Textured fabric · Warm wood · Bronze accents; illustrative the garden apartment study",
+        "brief": "/contact/?reference=The+Garden+Apartment+%E2%80%94+A+small+place+to+pause#brief"
+      }
+    ]
+  },
+  {
+    "page": "/projects/private-suite/",
+    "demos": [
+      {
+        "title": "A composed bedside",
+        "image": "/assets/images/page-projects-private-suite-suite.jpg",
+        "description": "The headboard gives the bed and bedside furniture a common frame. Warm light stays within reach, while pale curtains soften the edge of the room.",
+        "materials": "Cream upholstery · Walnut · Brass",
+        "details": [
+          "Confirm bed width before setting out wall panels.",
+          "Keep charging and switching reachable from both sides."
+        ],
+        "alt": "A composed bedside — Cream upholstery · Walnut · Brass; illustrative the private suite study",
+        "brief": "/contact/?reference=The+Private+Suite+%E2%80%94+A+composed+bedside#brief"
+      },
+      {
+        "title": "A considered dressing sequence",
+        "image": "/assets/images/page-projects-private-suite-wardrobe.jpg",
+        "description": "Fitted storage separates hanging, folded clothing and accessories. The dressing area uses a clear mirror position and a chair that can tuck away after use.",
+        "materials": "Timber interiors · Glass · Muted metal",
+        "details": [
+          "Draw the wardrobe internals around actual clothing.",
+          "Check full drawer extension against the opposite furniture."
+        ],
+        "alt": "A considered dressing sequence — Timber interiors · Glass · Muted metal; illustrative the private suite study",
+        "brief": "/contact/?reference=The+Private+Suite+%E2%80%94+A+considered+dressing+sequence#brief"
+      },
+      {
+        "title": "A softer morning palette",
+        "image": "/assets/images/page-projects-private-suite-studio-bedroom.jpg",
+        "description": "A restrained bedroom palette gives the eye fewer competing surfaces. The room combines comfortable bedding, fitted cabinetry and a practical ceiling fan.",
+        "materials": "Soft upholstery · Greige joinery · Cotton",
+        "details": [
+          "Test the fabric colour in daylight and warm light.",
+          "Coordinate curtain tracks, fan clearance and ceiling details."
+        ],
+        "alt": "A softer morning palette — Soft upholstery · Greige joinery · Cotton; illustrative the private suite study",
+        "brief": "/contact/?reference=The+Private+Suite+%E2%80%94+A+softer+morning+palette#brief"
+      }
+    ]
+  },
+  {
+    "page": "/services/",
+    "demos": [
+      {
+        "title": "A connected full home",
+        "image": "/assets/images/demo-services-residential.jpg",
+        "description": "Living, dining and kitchen spaces share a material direction while keeping their own practical roles. Storage and lighting are coordinated from the first layout.",
+        "materials": "Walnut · Cream upholstery · Navy cabinetry",
+        "details": [
+          "Agree the room-by-room priorities before selecting finishes.",
+          "Coordinate shared flooring, ceilings and electrical routes."
+        ],
+        "alt": "A connected full home — Walnut · Cream upholstery · Navy cabinetry; illustrative spaces for living. places for possibility. study",
+        "brief": "/contact/?reference=Spaces+for+living.+Places+for+possibility.+%E2%80%94+A+connected+full+home#brief"
+      },
+      {
+        "title": "A welcoming place of business",
+        "image": "/assets/images/demo-services-commercial.jpg",
+        "description": "A compact reception balances first impressions with circulation and daily operation. The waiting area and meeting room form part of one legible visitor journey.",
+        "materials": "Oak · Warm limestone · Rust upholstery",
+        "details": [
+          "Separate visitor movement from back-of-house access.",
+          "Confirm lighting, data and service requirements with the business brief."
+        ],
+        "alt": "A welcoming place of business — Oak · Warm limestone · Rust upholstery; illustrative spaces for living. places for possibility. study",
+        "brief": "/contact/?reference=Spaces+for+living.+Places+for+possibility.+%E2%80%94+A+welcoming+place+of+business#brief"
+      },
+      {
+        "title": "Storage designed from the inside",
+        "image": "/assets/images/page-services-wardrobe.jpg",
+        "description": "A fitted wardrobe begins with what it needs to hold. Door rhythm, drawer access and internal lighting then shape a calm elevation.",
+        "materials": "Timber interiors · Matte doors · Integrated light",
+        "details": [
+          "Measure hanging lengths and shelf contents.",
+          "Check maintenance access before fixing decorative panels."
+        ],
+        "alt": "Storage designed from the inside — Timber interiors · Matte doors · Integrated light; illustrative spaces for living. places for possibility. study",
+        "brief": "/contact/?reference=Spaces+for+living.+Places+for+possibility.+%E2%80%94+Storage+designed+from+the+inside#brief"
+      }
+    ]
+  },
+  {
+    "page": "/services/living-room-interiors/",
+    "demos": [
+      {
+        "title": "The layered media wall",
+        "image": "/assets/images/category-living-room.jpg",
+        "description": "A television wall combines storage, display and focused lighting. Its proportions should follow the room and seating distance rather than the size of a material sample.",
+        "materials": "Stone-look surface · Timber fluting · Soft upholstery",
+        "details": [
+          "Reserve accessible cable routes.",
+          "Balance open display with useful closed storage."
+        ],
+        "alt": "The layered media wall — Stone-look surface · Timber fluting · Soft upholstery; illustrative living room interiors study",
+        "brief": "/contact/?reference=Living+Room+Interiors+%E2%80%94+The+layered+media+wall&scope=Living+Room+Interiors#brief"
+      },
+      {
+        "title": "Light oak, everyday calm",
+        "image": "/assets/images/demo-living-oak.jpg",
+        "description": "An ivory and oak composition keeps a compact room light. A warm accent chair adds colour while the floating console leaves more floor visible.",
+        "materials": "Oak · Ivory plaster · Rust fabric",
+        "details": [
+          "Keep the balcony route clear of the coffee table.",
+          "Choose a console depth around the actual devices."
+        ],
+        "alt": "Light oak, everyday calm — Oak · Ivory plaster · Rust fabric; illustrative living room interiors study",
+        "brief": "/contact/?reference=Living+Room+Interiors+%E2%80%94+Light+oak%2C+everyday+calm&scope=Living+Room+Interiors#brief"
+      },
+      {
+        "title": "Graphite with warm walnut",
+        "image": "/assets/images/demo-living-graphite.jpg",
+        "description": "Dark ribbed cabinetry gives the television wall definition. Walnut and olive upholstery soften the contrast, with shelves lit as accents rather than the main room light.",
+        "materials": "Graphite joinery · Walnut · Olive upholstery",
+        "details": [
+          "Include a separate reading-light circuit.",
+          "Use a matte finish around the screen to reduce reflections."
+        ],
+        "alt": "Graphite with warm walnut — Graphite joinery · Walnut · Olive upholstery; illustrative living room interiors study",
+        "brief": "/contact/?reference=Living+Room+Interiors+%E2%80%94+Graphite+with+warm+walnut&scope=Living+Room+Interiors#brief"
+      }
+    ]
+  },
+  {
+    "page": "/services/kitchen-design/",
+    "demos": [
+      {
+        "title": "An island with a clear role",
+        "image": "/assets/images/page-services-kitchen-design-island.jpg",
+        "description": "The island creates a preparation or gathering surface only when surrounding routes remain comfortable. Appliance doors and stools need to be included in the clearance drawing.",
+        "materials": "Quartz · Timber · Matte cabinetry",
+        "details": [
+          "Measure with dishwasher and oven doors open.",
+          "Agree whether the island is for prep, cooking or seating."
+        ],
+        "alt": "An island with a clear role — Quartz · Timber · Matte cabinetry; illustrative modular kitchen study",
+        "brief": "/contact/?reference=Modular+Kitchen+%E2%80%94+An+island+with+a+clear+role&scope=Modular+Kitchen#brief"
+      },
+      {
+        "title": "Cabinetry around the meal",
+        "image": "/assets/images/page-services-kitchen-design-studio-kitchen.jpg",
+        "description": "A fitted kitchen should support washing, preparing, cooking and serving in a sensible sequence. Upper cabinets and task lights are coordinated around this work.",
+        "materials": "Painted shutters · Stone counter · Practical hardware",
+        "details": [
+          "Locate everyday utensils near the cooking zone.",
+          "Keep the main preparation area evenly lit."
+        ],
+        "alt": "Cabinetry around the meal — Painted shutters · Stone counter · Practical hardware; illustrative modular kitchen study",
+        "brief": "/contact/?reference=Modular+Kitchen+%E2%80%94+Cabinetry+around+the+meal&scope=Modular+Kitchen#brief"
+      },
+      {
+        "title": "The junction and hardware study",
+        "image": "/assets/images/page-services-kitchen-design-process-details.jpg",
+        "description": "Small decisions at an edge, hinge or panel meeting affect how a kitchen feels after installation. Review the actual construction alongside the selected finish.",
+        "materials": "Joinery samples · Metal hardware · Counter edge",
+        "details": [
+          "Approve shutter-edge and handle details together.",
+          "Confirm cleaning and replacement access for moving parts."
+        ],
+        "alt": "The junction and hardware study — Joinery samples · Metal hardware · Counter edge; illustrative modular kitchen study",
+        "brief": "/contact/?reference=Modular+Kitchen+%E2%80%94+The+junction+and+hardware+study&scope=Modular+Kitchen#brief"
+      }
+    ]
+  },
+  {
+    "page": "/services/bedroom-interiors/",
+    "demos": [
+      {
+        "title": "The coordinated bedroom",
+        "image": "/assets/images/category-bedroom.jpg",
+        "description": "A headboard, bedside units and fitted wardrobes share one visual direction. Storage stays useful without making the sleeping area feel like a wall of cupboards.",
+        "materials": "Upholstery · Greige cabinetry · Warm timber",
+        "details": [
+          "Set out wardrobe doors against the bed footprint.",
+          "Separate reading, dressing and ambient light."
+        ],
+        "alt": "The coordinated bedroom — Upholstery · Greige cabinetry · Warm timber; illustrative bedroom interiors study",
+        "brief": "/contact/?reference=Bedroom+Interiors+%E2%80%94+The+coordinated+bedroom&scope=Bedroom+Interiors#brief"
+      },
+      {
+        "title": "Terracotta and pale oak",
+        "image": "/assets/images/demo-bedroom-terracotta.jpg",
+        "description": "A warm upholstered headboard becomes the focal point while pale joinery keeps the perimeter quieter. Cotton bedding and blackout curtains support daily comfort.",
+        "materials": "Terracotta fabric · Pale oak · Warm white",
+        "details": [
+          "Coordinate headboard height with bedside lamps.",
+          "Check curtain clearance around wardrobe corners."
+        ],
+        "alt": "Terracotta and pale oak — Terracotta fabric · Pale oak · Warm white; illustrative bedroom interiors study",
+        "brief": "/contact/?reference=Bedroom+Interiors+%E2%80%94+Terracotta+and+pale+oak&scope=Bedroom+Interiors#brief"
+      },
+      {
+        "title": "Smoky blue with a dressing desk",
+        "image": "/assets/images/demo-bedroom-blue.jpg",
+        "description": "A darker headboard is balanced by cream storage and a walnut dressing surface. The desk and mirror bring a useful second function into the bedroom.",
+        "materials": "Smoky blue · Walnut · Cream cabinetry",
+        "details": [
+          "Allow a chair to pull out without blocking the bed route.",
+          "Place mirror lighting where it illuminates the face."
+        ],
+        "alt": "Smoky blue with a dressing desk — Smoky blue · Walnut · Cream cabinetry; illustrative bedroom interiors study",
+        "brief": "/contact/?reference=Bedroom+Interiors+%E2%80%94+Smoky+blue+with+a+dressing+desk&scope=Bedroom+Interiors#brief"
+      }
+    ]
+  },
+  {
+    "page": "/services/wardrobes-and-joinery/",
+    "demos": [
+      {
+        "title": "A calm wardrobe elevation",
+        "image": "/assets/images/page-services-wardrobes-and-joinery-wardrobe.jpg",
+        "description": "A balanced door composition helps large storage settle into a bedroom. The chosen opening system must still suit the available circulation and access.",
+        "materials": "Matte shutters · Timber interiors · Metal handles",
+        "details": [
+          "Compare hinged and sliding access for the actual room.",
+          "Allow loft access without relying on movable furniture."
+        ],
+        "alt": "A calm wardrobe elevation — Matte shutters · Timber interiors · Metal handles; illustrative wardrobes & storage study",
+        "brief": "/contact/?reference=Wardrobes+%26+Storage+%E2%80%94+A+calm+wardrobe+elevation&scope=Wardrobes+%26+Storage#brief"
+      },
+      {
+        "title": "The internal specification",
+        "image": "/assets/images/page-services-wardrobes-and-joinery-process-details.jpg",
+        "description": "A useful wardrobe makes hanging, folded clothing and accessories easy to reach. Internal divisions are best approved before the exterior finish takes attention.",
+        "materials": "Plywood construction · Drawer hardware · Shelf finish",
+        "details": [
+          "Record long-hanging and short-hanging needs.",
+          "Check drawer depth and runner clearance."
+        ],
+        "alt": "The internal specification — Plywood construction · Drawer hardware · Shelf finish; illustrative wardrobes & storage study",
+        "brief": "/contact/?reference=Wardrobes+%26+Storage+%E2%80%94+The+internal+specification&scope=Wardrobes+%26+Storage#brief"
+      },
+      {
+        "title": "The making and fitting study",
+        "image": "/assets/images/page-services-wardrobes-and-joinery-craft.jpg",
+        "description": "Accurate joinery depends on the wall, floor and panel junctions as well as the workshop work. The fitting sequence needs room for checking and adjustment.",
+        "materials": "Timber panels · Edge treatment · Concealed fixings",
+        "details": [
+          "Check substrate and wall conditions before manufacture.",
+          "Record final alignment and hardware adjustment at handover."
+        ],
+        "alt": "The making and fitting study — Timber panels · Edge treatment · Concealed fixings; illustrative wardrobes & storage study",
+        "brief": "/contact/?reference=Wardrobes+%26+Storage+%E2%80%94+The+making+and+fitting+study&scope=Wardrobes+%26+Storage#brief"
+      }
+    ]
+  },
+  {
+    "page": "/services/dining-room-interiors/",
+    "demos": [
+      {
+        "title": "A complete dining setting",
+        "image": "/assets/images/category-dining.jpg",
+        "description": "The dining table, crockery unit and pendant work as one composition. Practical serving surfaces and accessible storage make the room easier to use beyond special occasions.",
+        "materials": "Timber · Upholstery · Warm pendant light",
+        "details": [
+          "Measure the table with chairs pulled back.",
+          "Place everyday crockery within a short serving route."
+        ],
+        "alt": "A complete dining setting — Timber · Upholstery · Warm pendant light; illustrative dining room interiors study",
+        "brief": "/contact/?reference=Dining+Room+Interiors+%E2%80%94+A+complete+dining+setting&scope=Dining+Room+Interiors#brief"
+      },
+      {
+        "title": "Six seats, warm timber",
+        "image": "/assets/images/demo-dining-crockery.jpg",
+        "description": "An upholstered six-seat setting is paired with a sienna crockery cabinet. Illuminated glass storage adds depth while the table remains the central gathering point.",
+        "materials": "Teak · Sienna cabinetry · Ivory fabric",
+        "details": [
+          "Keep pendant height comfortable from seated viewpoints.",
+          "Ventilate and service integrated display lights."
+        ],
+        "alt": "Six seats, warm timber — Teak · Sienna cabinetry · Ivory fabric; illustrative dining room interiors study",
+        "brief": "/contact/?reference=Dining+Room+Interiors+%E2%80%94+Six+seats%2C+warm+timber&scope=Dining+Room+Interiors#brief"
+      },
+      {
+        "title": "The compact dining nook",
+        "image": "/assets/images/demo-dining-compact.jpg",
+        "description": "A curved banquette and rounded table soften a smaller dining area. A shallow sideboard supplies useful storage without taking away the approach to the seats.",
+        "materials": "Pale stone · Moss fabric · Oak",
+        "details": [
+          "Check entry to the banquette at both ends.",
+          "Confirm the table base leaves comfortable legroom."
+        ],
+        "alt": "The compact dining nook — Pale stone · Moss fabric · Oak; illustrative dining room interiors study",
+        "brief": "/contact/?reference=Dining+Room+Interiors+%E2%80%94+The+compact+dining+nook&scope=Dining+Room+Interiors#brief"
+      }
+    ]
+  },
+  {
+    "page": "/services/pooja-room-and-units/",
+    "demos": [
+      {
+        "title": "A dedicated place for rituals",
+        "image": "/assets/images/expanded-pooja.jpg",
+        "description": "A clearly defined pooja setting gives daily rituals a permanent home. The platform, lighting and storage should follow the household practice and the available space.",
+        "materials": "Pale stone · Timber · Brass",
+        "details": [
+          "Agree the required platform heights with the household.",
+          "Plan ventilation and safe placement of heat sources."
+        ],
+        "alt": "A dedicated place for rituals — Pale stone · Timber · Brass; illustrative pooja room & units study",
+        "brief": "/contact/?reference=Pooja+Room+%26+Units+%E2%80%94+A+dedicated+place+for+rituals&scope=Pooja+Room+%26+Units#brief"
+      },
+      {
+        "title": "The platform and storage detail",
+        "image": "/assets/images/expanded-pooja-detail.jpg",
+        "description": "The smaller details keep the unit practical: a place for daily items, a cleanable surface and light that highlights the setting without glare.",
+        "materials": "Stone surface · Warm light · Concealed storage",
+        "details": [
+          "Separate frequently used items from occasional storage.",
+          "Review cleanable junctions around the platform."
+        ],
+        "alt": "The platform and storage detail — Stone surface · Warm light · Concealed storage; illustrative pooja room & units study",
+        "brief": "/contact/?reference=Pooja+Room+%26+Units+%E2%80%94+The+platform+and+storage+detail&scope=Pooja+Room+%26+Units#brief"
+      },
+      {
+        "title": "An enclosed apartment niche",
+        "image": "/assets/images/demo-pooja-niche.jpg",
+        "description": "A compact niche uses oak doors, an ivory backing and a lower drawer. It can be closed when needed while retaining a considered presence within the home.",
+        "materials": "Oak doors · Ivory stone · Brass lamps",
+        "details": [
+          "Check door swing against the adjacent walking route.",
+          "Keep wiring and lighting drivers accessible for service."
+        ],
+        "alt": "An enclosed apartment niche — Oak doors · Ivory stone · Brass lamps; illustrative pooja room & units study",
+        "brief": "/contact/?reference=Pooja+Room+%26+Units+%E2%80%94+An+enclosed+apartment+niche&scope=Pooja+Room+%26+Units#brief"
+      }
+    ]
+  },
+  {
+    "page": "/services/kids-room-interiors/",
+    "demos": [
+      {
+        "title": "A room for rest and play",
+        "image": "/assets/images/expanded-kids.jpg",
+        "description": "The main layout gives sleeping and play their own space. Storage remains reachable so daily tidying can become part of the room rather than an extra task.",
+        "materials": "Warm timber · Soft colour · Washable fabric",
+        "details": [
+          "Keep the main floor area clear for play.",
+          "Select hardware and edges around the child’s age and use."
+        ],
+        "alt": "A room for rest and play — Warm timber · Soft colour · Washable fabric; illustrative kids’ room interiors study",
+        "brief": "/contact/?reference=Kids%E2%80%99+Room+Interiors+%E2%80%94+A+room+for+rest+and+play&scope=Kids%E2%80%99+Room+Interiors#brief"
+      },
+      {
+        "title": "The study and storage corner",
+        "image": "/assets/images/expanded-kids-detail.jpg",
+        "description": "A useful study area combines a clear worktop, comfortable light and nearby books. Closed storage holds visual clutter while a few open shelves keep favourites accessible.",
+        "materials": "Matte joinery · Timber desk · Task light",
+        "details": [
+          "Plan a chair position with proper legroom.",
+          "Keep sockets and cables away from the play route."
+        ],
+        "alt": "The study and storage corner — Matte joinery · Timber desk · Task light; illustrative kids’ room interiors study",
+        "brief": "/contact/?reference=Kids%E2%80%99+Room+Interiors+%E2%80%94+The+study+and+storage+corner&scope=Kids%E2%80%99+Room+Interiors#brief"
+      },
+      {
+        "title": "A shared room with two study places",
+        "image": "/assets/images/demo-kids-bunk.jpg",
+        "description": "A carefully built bunk frees space for a two-person desk and separate drawers. The concept needs an age-appropriate safety review before any construction decision.",
+        "materials": "Oak · Soft blue · Coral accents",
+        "details": [
+          "Specify guardrails, ladder access and fixing details with the maker.",
+          "Give each study position its own task lighting."
+        ],
+        "alt": "A shared room with two study places — Oak · Soft blue · Coral accents; illustrative kids’ room interiors study",
+        "brief": "/contact/?reference=Kids%E2%80%99+Room+Interiors+%E2%80%94+A+shared+room+with+two+study+places&scope=Kids%E2%80%99+Room+Interiors#brief"
+      }
+    ]
+  },
+  {
+    "page": "/services/home-office-interiors/",
+    "demos": [
+      {
+        "title": "The fitted work wall",
+        "image": "/assets/images/category-home-office.jpg",
+        "description": "A desk and storage wall can organise work without overwhelming the home. A combination of open shelving and closed cupboards keeps everyday equipment in check.",
+        "materials": "Walnut · Charcoal · Integrated lighting",
+        "details": [
+          "Plan the monitor position before setting shelves.",
+          "Allow equipment ventilation and reachable sockets."
+        ],
+        "alt": "The fitted work wall — Walnut · Charcoal · Integrated lighting; illustrative home office interiors study",
+        "brief": "/contact/?reference=Home+Office+Interiors+%E2%80%94+The+fitted+work+wall&scope=Home+Office+Interiors#brief"
+      },
+      {
+        "title": "The daylight workstation",
+        "image": "/assets/images/demo-home-office-window.jpg",
+        "description": "A window-side desk uses natural light with an adjustable task light for later hours. Closed lower storage keeps the work surface available for the task at hand.",
+        "materials": "Walnut · Stone-grey cabinetry · Olive fabric",
+        "details": [
+          "Place the monitor to manage window reflections.",
+          "Use accessible cable routes instead of loose floor cabling."
+        ],
+        "alt": "The daylight workstation — Walnut · Stone-grey cabinetry · Olive fabric; illustrative home office interiors study",
+        "brief": "/contact/?reference=Home+Office+Interiors+%E2%80%94+The+daylight+workstation&scope=Home+Office+Interiors#brief"
+      },
+      {
+        "title": "A desk for two",
+        "image": "/assets/images/demo-home-office-dual.jpg",
+        "description": "Two distinct work bays share one fitted wall. Individual lighting and storage reduce conflicts while the material palette keeps the room visually connected.",
+        "materials": "Pale oak · Warm white · Charcoal chairs",
+        "details": [
+          "Agree the worktop space needed by each person.",
+          "Provide separate power and charging access for both bays."
+        ],
+        "alt": "A desk for two — Pale oak · Warm white · Charcoal chairs; illustrative home office interiors study",
+        "brief": "/contact/?reference=Home+Office+Interiors+%E2%80%94+A+desk+for+two&scope=Home+Office+Interiors#brief"
+      }
+    ]
+  },
+  {
+    "page": "/services/whole-home-interiors/",
+    "demos": [
+      {
+        "title": "The main living composition",
+        "image": "/assets/images/page-services-whole-home-interiors-penthouse.jpg",
+        "description": "A full-home brief begins with the routines that connect rooms. Seating, circulation and storage establish the layout before finishes are repeated across the home.",
+        "materials": "Pale stone · Timber · Textured upholstery",
+        "details": [
+          "Draw shared walking routes between rooms.",
+          "Prioritise frequently used storage before display."
+        ],
+        "alt": "The main living composition — Pale stone · Timber · Textured upholstery; illustrative full home interiors study",
+        "brief": "/contact/?reference=Full+Home+Interiors+%E2%80%94+The+main+living+composition&scope=Full+Home+Interiors#brief"
+      },
+      {
+        "title": "A considered arrival",
+        "image": "/assets/images/page-services-whole-home-interiors-contemporary-entry.jpg",
+        "description": "The entry is a working transition between outside and home. A useful landing place, shoe storage and a clear route set the tone for the rooms beyond.",
+        "materials": "Timber joinery · Stone floor · Soft accent lighting",
+        "details": [
+          "Check door swings and storage depth together.",
+          "Include a place for daily keys, bags and footwear."
+        ],
+        "alt": "A considered arrival — Timber joinery · Stone floor · Soft accent lighting; illustrative full home interiors study",
+        "brief": "/contact/?reference=Full+Home+Interiors+%E2%80%94+A+considered+arrival&scope=Full+Home+Interiors#brief"
+      },
+      {
+        "title": "A connected dining space",
+        "image": "/assets/images/page-services-whole-home-interiors-dining.jpg",
+        "description": "The dining area repeats selected materials from the living room while meeting its own serving and seating needs. Lighting helps it read as a distinct place.",
+        "materials": "Timber table · Upholstered chairs · Warm light",
+        "details": [
+          "Coordinate the crockery unit with the kitchen route.",
+          "Review pendant locations before the ceiling is closed."
+        ],
+        "alt": "A connected dining space — Timber table · Upholstered chairs · Warm light; illustrative full home interiors study",
+        "brief": "/contact/?reference=Full+Home+Interiors+%E2%80%94+A+connected+dining+space&scope=Full+Home+Interiors#brief"
+      }
+    ]
+  },
+  {
+    "page": "/services/office-interiors/",
+    "demos": [
+      {
+        "title": "The first impression",
+        "image": "/assets/images/expanded-office.jpg",
+        "description": "Reception should tell visitors where to go and support the people working there. A coherent waiting area and clear approach are more useful than decoration alone.",
+        "materials": "Timber · Pale stone · Accent upholstery",
+        "details": [
+          "Keep reception sightlines clear.",
+          "Plan visitor access separately from secure work areas."
+        ],
+        "alt": "The first impression — Timber · Pale stone · Accent upholstery; illustrative office & workspace interiors study",
+        "brief": "/contact/?reference=Office+%26+Workspace+Interiors+%E2%80%94+The+first+impression&scope=Office+%26+Workspace+Interiors#brief"
+      },
+      {
+        "title": "The acoustic boundary",
+        "image": "/assets/images/expanded-office-detail.jpg",
+        "description": "A glass meeting suite can borrow daylight while separating conversation from the open office. Acoustic performance depends on the door, ceiling and frame junctions as well as the glazing.",
+        "materials": "Glass partition · Acoustic finishes · Meeting table",
+        "details": [
+          "Review the complete partition and door assembly.",
+          "Coordinate lighting and ventilation with the enclosed room."
+        ],
+        "alt": "The acoustic boundary — Glass partition · Acoustic finishes · Meeting table; illustrative office & workspace interiors study",
+        "brief": "/contact/?reference=Office+%26+Workspace+Interiors+%E2%80%94+The+acoustic+boundary&scope=Office+%26+Workspace+Interiors#brief"
+      },
+      {
+        "title": "The six-seat meeting room",
+        "image": "/assets/images/demo-office-meeting.jpg",
+        "description": "A compact meeting space uses acoustic surfaces and an integrated display to support conversation. The table, screen and cable management form one usable assembly.",
+        "materials": "Walnut · Teal acoustic panels · Glass",
+        "details": [
+          "Check seated views of the display.",
+          "Review sound control and ventilation with the specialists."
+        ],
+        "alt": "The six-seat meeting room — Walnut · Teal acoustic panels · Glass; illustrative office & workspace interiors study",
+        "brief": "/contact/?reference=Office+%26+Workspace+Interiors+%E2%80%94+The+six-seat+meeting+room&scope=Office+%26+Workspace+Interiors#brief"
+      }
+    ]
+  },
+  {
+    "page": "/services/retail-showroom-interiors/",
+    "demos": [
+      {
+        "title": "An inviting retail floor",
+        "image": "/assets/images/expanded-retail.jpg",
+        "description": "A legible shop layout gives customers a place to begin and a reason to explore. Product hierarchy, lighting and circulation should be tested together.",
+        "materials": "Display joinery · Focused light · Durable flooring",
+        "details": [
+          "Keep the entrance view free of visual clutter.",
+          "Allow customers to pause without blocking the main aisle."
+        ],
+        "alt": "An inviting retail floor — Display joinery · Focused light · Durable flooring; illustrative retail & showroom interiors study",
+        "brief": "/contact/?reference=Retail+%26+Showroom+Interiors+%E2%80%94+An+inviting+retail+floor&scope=Retail+%26+Showroom+Interiors#brief"
+      },
+      {
+        "title": "The display system",
+        "image": "/assets/images/expanded-retail-detail.jpg",
+        "description": "Shelving and product lighting need to suit the size, weight and rotation of the merchandise. A modular detail makes future changes easier to manage.",
+        "materials": "Timber shelving · Metal supports · Accent light",
+        "details": [
+          "Confirm load and fixing requirements with the fabricator.",
+          "Provide service access to display lighting."
+        ],
+        "alt": "The display system — Timber shelving · Metal supports · Accent light; illustrative retail & showroom interiors study",
+        "brief": "/contact/?reference=Retail+%26+Showroom+Interiors+%E2%80%94+The+display+system&scope=Retail+%26+Showroom+Interiors#brief"
+      },
+      {
+        "title": "A boutique consultation setting",
+        "image": "/assets/images/demo-retail-display.jpg",
+        "description": "An oak display wall and a stone consultation table turn product selection into a more comfortable conversation. Curtains and muted colour add softness without obscuring the merchandise.",
+        "materials": "Oak · Olive paint · Pale stone",
+        "details": [
+          "Size the table for samples and customer seating.",
+          "Keep stock access separate from the customer discussion area."
+        ],
+        "alt": "A boutique consultation setting — Oak · Olive paint · Pale stone; illustrative retail & showroom interiors study",
+        "brief": "/contact/?reference=Retail+%26+Showroom+Interiors+%E2%80%94+A+boutique+consultation+setting&scope=Retail+%26+Showroom+Interiors#brief"
+      }
+    ]
+  },
+  {
+    "page": "/services/restaurant-cafe-interiors/",
+    "demos": [
+      {
+        "title": "The arrival and dining room",
+        "image": "/assets/images/expanded-cafe.jpg",
+        "description": "A welcoming cafe begins with a clear entry, a visible service point and seating that suits the way guests use the space. Lighting supports the intended pace.",
+        "materials": "Timber · Warm surfaces · Soft accent light",
+        "details": [
+          "Test circulation with occupied chairs.",
+          "Coordinate lighting colour with food presentation."
+        ],
+        "alt": "The arrival and dining room — Timber · Warm surfaces · Soft accent light; illustrative restaurant & café interiors study",
+        "brief": "/contact/?reference=Restaurant+%26+Caf%C3%A9+Interiors+%E2%80%94+The+arrival+and+dining+room&scope=Restaurant+%26+Caf%C3%A9+Interiors#brief"
+      },
+      {
+        "title": "The service detail",
+        "image": "/assets/images/expanded-cafe-detail.jpg",
+        "description": "Counter details connect customer experience with the work behind it. Equipment, cleaning, service access and staff movement need to be agreed before fabrication.",
+        "materials": "Cleanable counter · Commercial joinery · Metal accents",
+        "details": [
+          "Draw equipment access and maintenance space.",
+          "Confirm wet services and ventilation with qualified specialists."
+        ],
+        "alt": "The service detail — Cleanable counter · Commercial joinery · Metal accents; illustrative restaurant & café interiors study",
+        "brief": "/contact/?reference=Restaurant+%26+Caf%C3%A9+Interiors+%E2%80%94+The+service+detail&scope=Restaurant+%26+Caf%C3%A9+Interiors#brief"
+      },
+      {
+        "title": "The neighbourhood banquette",
+        "image": "/assets/images/demo-cafe-banquette.jpg",
+        "description": "Burgundy seating, small oak tables and a restrained counter create a warm neighbourhood setting. The banquette allows a flexible seating rhythm along the wall.",
+        "materials": "Burgundy upholstery · Oak · Terrazzo",
+        "details": [
+          "Use upholstery suited to the expected cleaning routine.",
+          "Leave a comfortable service aisle beside occupied seating."
+        ],
+        "alt": "The neighbourhood banquette — Burgundy upholstery · Oak · Terrazzo; illustrative restaurant & café interiors study",
+        "brief": "/contact/?reference=Restaurant+%26+Caf%C3%A9+Interiors+%E2%80%94+The+neighbourhood+banquette&scope=Restaurant+%26+Caf%C3%A9+Interiors#brief"
+      }
+    ]
+  },
+  {
+    "page": "/services/home-renovation/",
+    "demos": [
+      {
+        "title": "A refreshed living space",
+        "image": "/assets/images/expanded-renovation.jpg",
+        "description": "A renovation can improve storage and light while retaining useful parts of the existing home. Start with a survey so decorative changes do not conceal unresolved conditions.",
+        "materials": "Retained surfaces · New joinery · Layered light",
+        "details": [
+          "Record defects and service routes before design approval.",
+          "Decide which existing elements are worth protecting."
+        ],
+        "alt": "A refreshed living space — Retained surfaces · New joinery · Layered light; illustrative home renovation study",
+        "brief": "/contact/?reference=Home+Renovation+%E2%80%94+A+refreshed+living+space&scope=Home+Renovation#brief"
+      },
+      {
+        "title": "The junction that needs attention",
+        "image": "/assets/images/expanded-renovation-detail.jpg",
+        "description": "Old and new construction often meet at an edge, floor level or panel return. Draw these interfaces early so site decisions support the design rather than interrupt it.",
+        "materials": "Existing substrate · New finish · Protective detailing",
+        "details": [
+          "Check levels before ordering built-in furniture.",
+          "Agree responsibility for repairs behind the final finish."
+        ],
+        "alt": "The junction that needs attention — Existing substrate · New finish · Protective detailing; illustrative home renovation study",
+        "brief": "/contact/?reference=Home+Renovation+%E2%80%94+The+junction+that+needs+attention&scope=Home+Renovation#brief"
+      },
+      {
+        "title": "An entry that works harder",
+        "image": "/assets/images/demo-renovation-entry.jpg",
+        "description": "A dusty-green storage wall, oak bench and mirror improve the daily arrival sequence. The design gives shoes and bags a home while leaving the entry route open.",
+        "materials": "Dusty green · Oak · Terrazzo",
+        "details": [
+          "Measure storage against the entrance door swing.",
+          "Use a cleanable landing surface for everyday items."
+        ],
+        "alt": "An entry that works harder — Dusty green · Oak · Terrazzo; illustrative home renovation study",
+        "brief": "/contact/?reference=Home+Renovation+%E2%80%94+An+entry+that+works+harder&scope=Home+Renovation#brief"
+      }
+    ]
+  },
+  {
+    "page": "/services/bathroom-interiors/",
+    "demos": [
+      {
+        "title": "The complete bathroom layout",
+        "image": "/assets/images/expanded-bathroom.jpg",
+        "description": "The vanity, WC and shower need comfortable clearances before finishes are selected. Wet and dry zones depend on floor falls and drainage as much as the screen.",
+        "materials": "Stone-look tile · Glass · Metal fittings",
+        "details": [
+          "Coordinate drain positions and floor falls.",
+          "Review ventilation and access to concealed services."
+        ],
+        "alt": "The complete bathroom layout — Stone-look tile · Glass · Metal fittings; illustrative bathroom interiors study",
+        "brief": "/contact/?reference=Bathroom+Interiors+%E2%80%94+The+complete+bathroom+layout&scope=Bathroom+Interiors#brief"
+      },
+      {
+        "title": "The vanity assembly",
+        "image": "/assets/images/expanded-bathroom-detail.jpg",
+        "description": "The mirror, tap and cabinet work as one detail. Storage should hold daily items without preventing access to valves or vulnerable plumbing connections.",
+        "materials": "Walnut · Stone counter · Coordinated fittings",
+        "details": [
+          "Protect exposed edges from standing water.",
+          "Keep shut-offs and traps reachable for maintenance."
+        ],
+        "alt": "The vanity assembly — Walnut · Stone counter · Coordinated fittings; illustrative bathroom interiors study",
+        "brief": "/contact/?reference=Bathroom+Interiors+%E2%80%94+The+vanity+assembly&scope=Bathroom+Interiors#brief"
+      },
+      {
+        "title": "A sage and stone retreat",
+        "image": "/assets/images/demo-bathroom-spa.jpg",
+        "description": "A muted green vanity gives a compact bathroom colour without competing with the pale tile. A proper shower screen and niche keep the everyday arrangement useful.",
+        "materials": "Sage cabinetry · Beige tile · Brushed nickel",
+        "details": [
+          "Confirm wet-area suitability of each finish.",
+          "Check mirror lighting and electrical zones with the specialist."
+        ],
+        "alt": "A sage and stone retreat — Sage cabinetry · Beige tile · Brushed nickel; illustrative bathroom interiors study",
+        "brief": "/contact/?reference=Bathroom+Interiors+%E2%80%94+A+sage+and+stone+retreat&scope=Bathroom+Interiors#brief"
+      }
+    ]
+  },
+  {
+    "page": "/services/design-and-3d-visualisation/",
+    "demos": [
+      {
+        "title": "The spatial concept",
+        "image": "/assets/images/expanded-design.jpg",
+        "description": "A room visual makes layout, scale and atmosphere easier to discuss. It is a decision aid that still needs measured drawings and a documented specification.",
+        "materials": "Proposed furniture · Surface palette · Light study",
+        "details": [
+          "Compare furniture scale against the actual room.",
+          "Record which visible elements are included in the design scope."
+        ],
+        "alt": "The spatial concept — Proposed furniture · Surface palette · Light study; illustrative design & 3d visualisation study",
+        "brief": "/contact/?reference=Design+%26+3D+Visualisation+%E2%80%94+The+spatial+concept&scope=Design+%26+3D+Visualisation#brief"
+      },
+      {
+        "title": "The detail review",
+        "image": "/assets/images/expanded-design-detail.jpg",
+        "description": "A closer study tests how materials, cabinetry and lighting meet. This helps identify decisions that a wide room image can hide.",
+        "materials": "Joinery detail · Surface junction · Lighting",
+        "details": [
+          "Review buildable thicknesses and fixing allowances.",
+          "Distinguish visual intent from manufacturer-specific details."
+        ],
+        "alt": "The detail review — Joinery detail · Surface junction · Lighting; illustrative design & 3d visualisation study",
+        "brief": "/contact/?reference=Design+%26+3D+Visualisation+%E2%80%94+The+detail+review&scope=Design+%26+3D+Visualisation#brief"
+      },
+      {
+        "title": "The material-to-visual review",
+        "image": "/assets/images/demo-design-material.jpg",
+        "description": "Plans, a room image and physical samples are reviewed together. The image sets direction while samples help judge texture, colour and finish in real light.",
+        "materials": "Oak · Walnut · Muted blue fabric · Brass",
+        "details": [
+          "Approve samples under the expected room lighting.",
+          "Keep a written record of selected finishes and alternatives."
+        ],
+        "alt": "The material-to-visual review — Oak · Walnut · Muted blue fabric · Brass; illustrative design & 3d visualisation study",
+        "brief": "/contact/?reference=Design+%26+3D+Visualisation+%E2%80%94+The+material-to-visual+review&scope=Design+%26+3D+Visualisation#brief"
+      }
+    ]
+  },
+  {
+    "page": "/services/turnkey-interiors/",
+    "demos": [
+      {
+        "title": "One coordinated interior",
+        "image": "/assets/images/expanded-turnkey.jpg",
+        "description": "A turnkey project connects the drawings, specification, procurement and installation programme. The final result depends on a clearly agreed responsibility for each part.",
+        "materials": "Coordinated joinery · Flooring · Lighting",
+        "details": [
+          "Approve an itemised scope before the programme starts.",
+          "Record changes and their effect on cost and timing."
+        ],
+        "alt": "One coordinated interior — Coordinated joinery · Flooring · Lighting; illustrative turnkey interior execution study",
+        "brief": "/contact/?reference=Turnkey+Interior+Execution+%E2%80%94+One+coordinated+interior&scope=Turnkey+Interior+Execution#brief"
+      },
+      {
+        "title": "The execution detail",
+        "image": "/assets/images/expanded-turnkey-detail.jpg",
+        "description": "A finished junction should reflect the approved drawing and sample. Regular checks make it easier to correct small issues before adjacent work hides access.",
+        "materials": "Panel alignment · Edge finish · Hardware",
+        "details": [
+          "Agree inspection points before covering services.",
+          "Check alignment and moving parts before final sign-off."
+        ],
+        "alt": "The execution detail — Panel alignment · Edge finish · Hardware; illustrative turnkey interior execution study",
+        "brief": "/contact/?reference=Turnkey+Interior+Execution+%E2%80%94+The+execution+detail&scope=Turnkey+Interior+Execution#brief"
+      },
+      {
+        "title": "The fitted kitchen handover",
+        "image": "/assets/images/demo-turnkey-kitchen.jpg",
+        "description": "Blue cabinetry and quartz counters bring the design direction into a complete working kitchen. Handover includes the way doors, drawers, lights and appliances operate.",
+        "materials": "Navy joinery · Quartz · Black handles",
+        "details": [
+          "Test every moving part with the client present.",
+          "Collect product records and care instructions for the agreed scope."
+        ],
+        "alt": "The fitted kitchen handover — Navy joinery · Quartz · Black handles; illustrative turnkey interior execution study",
+        "brief": "/contact/?reference=Turnkey+Interior+Execution+%E2%80%94+The+fitted+kitchen+handover&scope=Turnkey+Interior+Execution#brief"
+      }
+    ]
+  },
+  {
+    "page": "/process/",
+    "demos": [
+      {
+        "title": "Measure and understand",
+        "image": "/assets/images/demo-process-survey.jpg",
+        "description": "Plans and site measurements establish what the space can support. The first brief records routines, priorities and constraints before the design takes shape.",
+        "materials": "Measured plan · Site notes · Reference samples",
+        "details": [
+          "Record fixed services and actual dimensions.",
+          "Rank must-have items separately from optional upgrades."
+        ],
+        "alt": "Measure and understand — Measured plan · Site notes · Reference samples; illustrative from first sketch to handover. study",
+        "brief": "/contact/?reference=From+first+sketch+to+handover.+%E2%80%94+Measure+and+understand#brief"
+      },
+      {
+        "title": "Make and coordinate",
+        "image": "/assets/images/luxury-craft.jpg",
+        "description": "Approved details need to remain legible during fabrication and fitting. Sequencing, protection and checking are part of the delivery rather than a final tidy-up.",
+        "materials": "Joinery · Fixings · Surface protection",
+        "details": [
+          "Confirm site readiness before materials arrive.",
+          "Check critical junctions before adjoining work is closed."
+        ],
+        "alt": "Make and coordinate — Joinery · Fixings · Surface protection; illustrative from first sketch to handover. study",
+        "brief": "/contact/?reference=From+first+sketch+to+handover.+%E2%80%94+Make+and+coordinate#brief"
+      },
+      {
+        "title": "Review and hand over",
+        "image": "/assets/images/demo-process-handover.jpg",
+        "description": "A final review tests the way the room works and records any outstanding items. Care information and product details support the space after installation.",
+        "materials": "Wardrobe hardware · Lighting · Finished joinery",
+        "details": [
+          "Test doors, drawers and lighting circuits.",
+          "Agree the outstanding-item list and close-out responsibilities."
+        ],
+        "alt": "Review and hand over — Wardrobe hardware · Lighting · Finished joinery; illustrative from first sketch to handover. study",
+        "brief": "/contact/?reference=From+first+sketch+to+handover.+%E2%80%94+Review+and+hand+over#brief"
+      }
+    ]
+  },
+  {
+    "page": "/process/discovery-and-brief/",
+    "demos": [
+      {
+        "title": "The first conversation",
+        "image": "/assets/images/luxury-process-brief.jpg",
+        "description": "A productive briefing session connects inspiration with real priorities. It should establish who uses the space, what must change and what needs to remain.",
+        "materials": "Reference images · Notes · Measured information",
+        "details": [
+          "List daily frustrations in order of importance.",
+          "Record who approves design and scope decisions."
+        ],
+        "alt": "The first conversation — Reference images · Notes · Measured information; illustrative discovery and brief study",
+        "brief": "/contact/?reference=Discovery+and+brief+%E2%80%94+The+first+conversation#brief"
+      },
+      {
+        "title": "The material conversation",
+        "image": "/assets/images/page-process-discovery-and-brief-atelier.jpg",
+        "description": "Sample reviews help explain what a reference image means to the client. Timber tone, texture and light can be discussed without committing to an entire look immediately.",
+        "materials": "Timber samples · Fabric · Surface finishes",
+        "details": [
+          "Name the qualities you like instead of only naming a style.",
+          "Compare finish maintenance with the way the space is used."
+        ],
+        "alt": "The material conversation — Timber samples · Fabric · Surface finishes; illustrative discovery and brief study",
+        "brief": "/contact/?reference=Discovery+and+brief+%E2%80%94+The+material+conversation#brief"
+      },
+      {
+        "title": "A routine worth mapping",
+        "image": "/assets/images/page-process-discovery-and-brief-contemporary-entry.jpg",
+        "description": "The entry sequence is a practical briefing example: arriving, putting down bags, storing shoes and moving through the home. Each action identifies a design requirement.",
+        "materials": "Entry joinery · Floor finish · Accent light",
+        "details": [
+          "Map the route with the door fully open.",
+          "Include everyday storage in the first scope discussion."
+        ],
+        "alt": "A routine worth mapping — Entry joinery · Floor finish · Accent light; illustrative discovery and brief study",
+        "brief": "/contact/?reference=Discovery+and+brief+%E2%80%94+A+routine+worth+mapping#brief"
+      }
+    ]
+  },
+  {
+    "page": "/process/layout-and-concept/",
+    "demos": [
+      {
+        "title": "The furniture plan",
+        "image": "/assets/images/luxury-process-layout.jpg",
+        "description": "A layout is useful when doors, furniture and circulation are drawn at realistic sizes. It lets alternatives be compared before materials make one option look more persuasive.",
+        "materials": "Measured plan · Furniture footprints · Service positions",
+        "details": [
+          "Test routes with drawers and doors open.",
+          "Check room clearances before approving a visual direction."
+        ],
+        "alt": "The furniture plan — Measured plan · Furniture footprints · Service positions; illustrative layout and concept study",
+        "brief": "/contact/?reference=Layout+and+concept+%E2%80%94+The+furniture+plan#brief"
+      },
+      {
+        "title": "The room-scale study",
+        "image": "/assets/images/luxury-loft.jpg",
+        "description": "A wider room view explains the relationship between seating, storage and light. It should support the plan rather than introduce furniture that does not fit.",
+        "materials": "Seating · Storage wall · Daylight",
+        "details": [
+          "Cross-check every main item against the plan.",
+          "Review how the concept changes between day and evening."
+        ],
+        "alt": "The room-scale study — Seating · Storage wall · Daylight; illustrative layout and concept study",
+        "brief": "/contact/?reference=Layout+and+concept+%E2%80%94+The+room-scale+study#brief"
+      },
+      {
+        "title": "The focal-wall composition",
+        "image": "/assets/images/page-process-layout-and-concept-studio-living.jpg",
+        "description": "The television wall is a useful place to compare material weight and storage proportions. Review it from the main seated position as well as the entrance.",
+        "materials": "Marble-look surface · Fluted timber · Soft upholstery",
+        "details": [
+          "Confirm screen height and cable access.",
+          "Keep the focal wall in proportion to the surrounding room."
+        ],
+        "alt": "The focal-wall composition — Marble-look surface · Fluted timber · Soft upholstery; illustrative layout and concept study",
+        "brief": "/contact/?reference=Layout+and+concept+%E2%80%94+The+focal-wall+composition#brief"
+      }
+    ]
+  },
+  {
+    "page": "/process/detailed-design/",
+    "demos": [
+      {
+        "title": "The material junction",
+        "image": "/assets/images/luxury-process-details.jpg",
+        "description": "A drawing resolves how two surfaces meet, how the edge is finished and what tolerances the maker needs. The approved sample should support the same construction.",
+        "materials": "Edge profile · Substrate · Surface sample",
+        "details": [
+          "Record dimensions and finish codes together.",
+          "Resolve returns and exposed edges before manufacture."
+        ],
+        "alt": "The material junction — Edge profile · Substrate · Surface sample; illustrative detailed design study",
+        "brief": "/contact/?reference=Detailed+design+%E2%80%94+The+material+junction#brief"
+      },
+      {
+        "title": "The wardrobe schedule",
+        "image": "/assets/images/luxury-wardrobe.jpg",
+        "description": "Wardrobe detailing connects the elevation with internal storage and hardware. The useful review opens every door and drawer on the drawing.",
+        "materials": "Timber interiors · Shutters · Drawer runners",
+        "details": [
+          "Check hanging heights against actual garments.",
+          "Show the opening clearance of each moving component."
+        ],
+        "alt": "The wardrobe schedule — Timber interiors · Shutters · Drawer runners; illustrative detailed design study",
+        "brief": "/contact/?reference=Detailed+design+%E2%80%94+The+wardrobe+schedule#brief"
+      },
+      {
+        "title": "The kitchen coordination",
+        "image": "/assets/images/luxury-island.jpg",
+        "description": "The kitchen brings appliance dimensions, plumbing, electrical points and joinery into one detailed package. Conflicts should be resolved before panels are cut.",
+        "materials": "Counter · Cabinetry · Appliance interfaces",
+        "details": [
+          "Use the selected appliance dimensions.",
+          "Coordinate service access and removable panels."
+        ],
+        "alt": "The kitchen coordination — Counter · Cabinetry · Appliance interfaces; illustrative detailed design study",
+        "brief": "/contact/?reference=Detailed+design+%E2%80%94+The+kitchen+coordination#brief"
+      }
+    ]
+  },
+  {
+    "page": "/process/site-and-installation/",
+    "demos": [
+      {
+        "title": "Confirm the site conditions",
+        "image": "/assets/images/luxury-process-site.jpg",
+        "description": "Site checks compare the drawing assumptions with the actual walls, levels and services. A small discrepancy can affect an entire run of fitted furniture.",
+        "materials": "Site survey · Service locations · Protection",
+        "details": [
+          "Record level and dimension changes.",
+          "Agree the repair scope before new finishes conceal the substrate."
+        ],
+        "alt": "Confirm the site conditions — Site survey · Service locations · Protection; illustrative site and installation study",
+        "brief": "/contact/?reference=Site+and+installation+%E2%80%94+Confirm+the+site+conditions#brief"
+      },
+      {
+        "title": "Review the making",
+        "image": "/assets/images/page-process-site-and-installation-craft.jpg",
+        "description": "Fabrication checks establish whether construction, edges and hardware follow the agreed detail. Quality is easier to assess before all faces are covered.",
+        "materials": "Joinery panels · Fixings · Hardware",
+        "details": [
+          "Compare the approved sample with the delivered panel.",
+          "Check vulnerable edges and fixing positions."
+        ],
+        "alt": "Review the making — Joinery panels · Fixings · Hardware; illustrative site and installation study",
+        "brief": "/contact/?reference=Site+and+installation+%E2%80%94+Review+the+making#brief"
+      },
+      {
+        "title": "Resolve the final meeting point",
+        "image": "/assets/images/page-process-site-and-installation-process-details.jpg",
+        "description": "The installed junction brings the trades together. A neat result needs the correct sequence, allowance for tolerances and accessible future maintenance.",
+        "materials": "Trim · Surface edge · Coordinated finish",
+        "details": [
+          "Inspect the junction before adjoining work is closed.",
+          "Record and resolve deviations through the agreed review process."
+        ],
+        "alt": "Resolve the final meeting point — Trim · Surface edge · Coordinated finish; illustrative site and installation study",
+        "brief": "/contact/?reference=Site+and+installation+%E2%80%94+Resolve+the+final+meeting+point#brief"
+      }
+    ]
+  },
+  {
+    "page": "/process/final-walkthrough/",
+    "demos": [
+      {
+        "title": "The final room review",
+        "image": "/assets/images/luxury-process-handover.jpg",
+        "description": "Walk the completed space against the agreed scope. A clear list distinguishes finished items, adjustments and anything that still needs a named owner.",
+        "materials": "Approved scope · Check record · Care information",
+        "details": [
+          "Record outstanding items with a location and next action.",
+          "Keep the review tied to the agreed deliverables."
+        ],
+        "alt": "The final room review — Approved scope · Check record · Care information; illustrative final walkthrough study",
+        "brief": "/contact/?reference=Final+walkthrough+%E2%80%94+The+final+room+review#brief"
+      },
+      {
+        "title": "The bedroom operation check",
+        "image": "/assets/images/luxury-suite.jpg",
+        "description": "Open storage, sit at the bedside and test the light controls. Everyday actions reveal issues that a photograph of the finished room cannot.",
+        "materials": "Wardrobe doors · Bedside light · Dressing area",
+        "details": [
+          "Test drawers and doors through their full movement.",
+          "Confirm reachable switches and comfortable light levels."
+        ],
+        "alt": "The bedroom operation check — Wardrobe doors · Bedside light · Dressing area; illustrative final walkthrough study",
+        "brief": "/contact/?reference=Final+walkthrough+%E2%80%94+The+bedroom+operation+check#brief"
+      },
+      {
+        "title": "The bathroom care review",
+        "image": "/assets/images/luxury-bath.jpg",
+        "description": "A handover should identify cleanable surfaces and accessible service points. Product guidance belongs with the project record rather than being left to memory.",
+        "materials": "Vanity · Wet-area surfaces · Fittings",
+        "details": [
+          "Locate shut-offs and maintenance access.",
+          "Collect care instructions and applicable product cover."
+        ],
+        "alt": "The bathroom care review — Vanity · Wet-area surfaces · Fittings; illustrative final walkthrough study",
+        "brief": "/contact/?reference=Final+walkthrough+%E2%80%94+The+bathroom+care+review#brief"
+      }
+    ]
+  },
+  {
+    "page": "/planning/project-planning/",
+    "demos": [
+      {
+        "title": "Compare scope before finishes",
+        "image": "/assets/images/demo-planning-scope.jpg",
+        "description": "A full home, a selected-room project and a small business fit-out need different priorities. Define the spaces, responsibilities and decision-makers before asking for a final quotation.",
+        "materials": "Room schedule · Material direction · Priorities",
+        "details": [
+          "List included rooms and excluded work.",
+          "Separate essential work from optional upgrades."
+        ],
+        "alt": "Compare scope before finishes — Room schedule · Material direction · Priorities; illustrative budget & project planning study",
+        "brief": "/contact/?reference=Budget+%26+Project+Planning+%E2%80%94+Compare+scope+before+finishes#brief"
+      },
+      {
+        "title": "Plan the renovation in phases",
+        "image": "/assets/images/demo-planning-phasing.jpg",
+        "description": "An occupied-home renovation needs a sequence that considers access, dust, storage and shared services. A room can be visually separate while still depending on work elsewhere.",
+        "materials": "Site protection · Joinery sequence · Access plan",
+        "details": [
+          "Agree which areas can remain in use.",
+          "Review shared flooring and service work before splitting phases."
+        ],
+        "alt": "Plan the renovation in phases — Site protection · Joinery sequence · Access plan; illustrative budget & project planning study",
+        "brief": "/contact/?reference=Budget+%26+Project+Planning+%E2%80%94+Plan+the+renovation+in+phases#brief"
+      },
+      {
+        "title": "Read the itemised proposal",
+        "image": "/assets/images/demo-planning-quotation.jpg",
+        "description": "A useful proposal connects quantities, materials, hardware and responsibilities. Compare the same specification before comparing totals or headline rates.",
+        "materials": "Drawing package · Hardware list · Finish samples",
+        "details": [
+          "Check inclusions, exclusions and measurement methods.",
+          "Tie payment stages to clearly described milestones."
+        ],
+        "alt": "Read the itemised proposal — Drawing package · Hardware list · Finish samples; illustrative budget & project planning study",
+        "brief": "/contact/?reference=Budget+%26+Project+Planning+%E2%80%94+Read+the+itemised+proposal#brief"
+      }
+    ]
+  },
+  {
+    "page": "/planning/materials-and-finishes/",
+    "demos": [
+      {
+        "title": "Cabinet construction and finish",
+        "image": "/assets/images/demo-materials-laminate.jpg",
+        "description": "The shutter face is only one part of the cabinet. Substrate, edge treatment and hardware affect how it behaves in daily use and in the room’s actual conditions.",
+        "materials": "Plywood · Matte laminate · Soft-close hinge",
+        "details": [
+          "Confirm substrate and edge construction in writing.",
+          "Review suitability for moisture and the expected cleaning routine."
+        ],
+        "alt": "Cabinet construction and finish — Plywood · Matte laminate · Soft-close hinge; illustrative materials & finishes study",
+        "brief": "/contact/?reference=Materials+%26+Finishes+%E2%80%94+Cabinet+construction+and+finish#brief"
+      },
+      {
+        "title": "Stone at the working edge",
+        "image": "/assets/images/demo-materials-stone.jpg",
+        "description": "A worktop decision includes cut-outs, seams, support and the way the surface meets the sink. The edge detail deserves the same attention as the slab pattern.",
+        "materials": "Pale quartz · Clay cabinetry · Brushed nickel",
+        "details": [
+          "Confirm fabrication and support requirements.",
+          "Compare care guidance before choosing a surface."
+        ],
+        "alt": "Stone at the working edge — Pale quartz · Clay cabinetry · Brushed nickel; illustrative materials & finishes study",
+        "brief": "/contact/?reference=Materials+%26+Finishes+%E2%80%94+Stone+at+the+working+edge#brief"
+      },
+      {
+        "title": "Soft materials in real light",
+        "image": "/assets/images/demo-materials-upholstery.jpg",
+        "description": "Upholstery, curtains and rugs influence comfort as much as colour. Review the sample in the room and consider use, cleaning and the way it meets adjacent timber.",
+        "materials": "Olive fabric · Ivory linen · Wool · Walnut",
+        "details": [
+          "Review texture and colour under daylight and warm light.",
+          "Select fabric around expected wear and maintenance."
+        ],
+        "alt": "Soft materials in real light — Olive fabric · Ivory linen · Wool · Walnut; illustrative materials & finishes study",
+        "brief": "/contact/?reference=Materials+%26+Finishes+%E2%80%94+Soft+materials+in+real+light#brief"
+      }
+    ]
+  },
+  {
+    "page": "/planning/warranty-and-aftercare/",
+    "demos": [
+      {
+        "title": "Drawers that work as intended",
+        "image": "/assets/images/demo-aftercare-kitchen.jpg",
+        "description": "Open and close the fitted kitchen storage through its full movement. Confirm adjustment, hardware details and the appropriate care guidance before the project is signed off.",
+        "materials": "Drawer runners · Organisers · Cabinet finish",
+        "details": [
+          "Record product details and any applicable cover.",
+          "Avoid loading beyond the maker’s stated requirements."
+        ],
+        "alt": "Drawers that work as intended — Drawer runners · Organisers · Cabinet finish; illustrative warranty & aftercare study",
+        "brief": "/contact/?reference=Warranty+%26+Aftercare+%E2%80%94+Drawers+that+work+as+intended#brief"
+      },
+      {
+        "title": "Wardrobe alignment and access",
+        "image": "/assets/images/demo-aftercare-wardrobe.jpg",
+        "description": "Even gaps and smooth operation are useful handover checks. Lighting drivers, hinges and moving parts should remain accessible if adjustment or replacement is needed.",
+        "materials": "Hinges · Door alignment · Internal lighting",
+        "details": [
+          "Document any adjustment before close-out.",
+          "Keep product records alongside the project drawings."
+        ],
+        "alt": "Wardrobe alignment and access — Hinges · Door alignment · Internal lighting; illustrative warranty & aftercare study",
+        "brief": "/contact/?reference=Warranty+%26+Aftercare+%E2%80%94+Wardrobe+alignment+and+access#brief"
+      },
+      {
+        "title": "Access beneath the vanity",
+        "image": "/assets/images/demo-aftercare-bathroom.jpg",
+        "description": "A beautiful vanity still needs practical plumbing access. The client should know where shut-offs are and how to reach serviceable parts without damaging the joinery.",
+        "materials": "Moisture-appropriate cabinet · Valves · Trap",
+        "details": [
+          "Locate shut-offs during the walkthrough.",
+          "Separate product guidance from any agreed workmanship cover."
+        ],
+        "alt": "Access beneath the vanity — Moisture-appropriate cabinet · Valves · Trap; illustrative warranty & aftercare study",
+        "brief": "/contact/?reference=Warranty+%26+Aftercare+%E2%80%94+Access+beneath+the+vanity#brief"
+      }
+    ]
+  }
+]
