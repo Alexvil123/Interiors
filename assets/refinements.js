@@ -20,14 +20,6 @@
     ].map(([image,title,alt,text])=>'<article class="gx-commercial-card"><img src="/assets/images/'+image+'" alt="'+alt+'" loading="lazy"><h3>'+title+'</h3><p>'+text+'</p></article>').join('')+'</div>';
     document.querySelector('main>section:first-child')?.after(collection);
    }
-   const hero=document.querySelector('main>section:first-child');
-   const shortcuts=make('div','gx-hero-shortcuts');
-   shortcuts.append(make('p','','Homes. Workplaces. Spaces for your business.'));
-   const nav=make('nav','gx-mini-nav');nav.setAttribute('aria-label','Find your interior service');
-   for(const[label,url]of [['Residential','/services/#residential'],['Commercial','/services/#commercial'],['Renovation','/services/#execution'],['Start your brief','/contact/#brief']])nav.append(link(label,url));
-   shortcuts.append(nav);hero?.append(shortcuts);
-   const visible=()=>shortcuts.classList.toggle('is-past-intro',scrollY>innerHeight*.35);
-   addEventListener('scroll',visible,{passive:true});visible();
   }
   const footer=document.querySelector('.studio-footer,main>footer#contact');
   if(footer&&!footer.querySelector('.gx-footer-contact')){

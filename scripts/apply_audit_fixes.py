@@ -121,7 +121,7 @@ def apply():
    start=s.index('<!-- DESIGN DEMOS START -->');stop=s.index('<!-- DESIGN DEMOS END -->',start)
    segment=s[start:stop].replace('/assets/images/page-services-kitchen-design-island.jpg','/assets/images/demo-kitchen-island-v2.webp')
    s=s[:start]+segment+s[stop:]
-  for tag in ['<link rel="stylesheet" href="/assets/refinements.css?v=2">','<script src="/assets/refinements.js?v=1" defer></script>']:
+  for tag in ['<link rel="stylesheet" href="/assets/refinements.css?v=2">','<script src="/assets/refinements.js?v=2" defer></script>']:
    if tag not in s:s=s.replace('</head>',tag+'</head>',1)
   if path:
    # Per-page metadata is rendered in HTML, not injected after crawl.
