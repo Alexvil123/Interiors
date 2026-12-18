@@ -414,9 +414,15 @@
       mid.innerHTML = `<span class="gx-rs-num font-serif">${num}</span><span class="gx-rs-rule"></span>`;
       title.after(mid);
     });
-    // 360° walkthrough before the footer (pano.js) and the scroll-driven
-    // walkthrough in the hero (hero-scroll.js).
-    for (const file of ["/assets/pano.js?v=clean-controls-1", "/assets/hero-scroll.js?v=content-cleanup-1", "/assets/ap-steps.js"]) {
+    // 3D villa home tour in the hero, walked on scroll (hero-house.js, Three.js).
+    if (!document.querySelector('script[src^="/assets/hero-house.js"]')) {
+      const room3d = document.createElement("script");
+      room3d.type = "module";
+      room3d.src = "/assets/hero-house.js?v=16";
+      document.body.append(room3d);
+    }
+    // 360° walkthrough before the footer (pano.js).
+    for (const file of ["/assets/pano.js?v=clean-controls-1", "/assets/ap-steps.js"]) {
       if (document.querySelector(`script[src="${file}"]`)) continue;
       const script = document.createElement("script");
       script.src = file;

@@ -1,0 +1,2 @@
+Models, textures and HDRI from Poly Haven (polyhaven.com), CC0 public domain.
+Resized and converted to WebP for the web.

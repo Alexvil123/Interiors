@@ -25,18 +25,11 @@
 .service-panorama .gx-pano-label{position:absolute;z-index:2;left:28px;bottom:26px;top:auto;margin:0;max-width:calc(100% - 320px);color:#f5f0e7;font:600 12px/1.5 "Familjen Grotesk",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;pointer-events:none}
 .service-panorama .gx-pano-label span{color:#fdd224;white-space:nowrap}
 .service-panorama .gx-pano-keyboard{position:absolute;top:22px;right:22px;margin:0;color:#f5f0e7;background:#12171fc7;padding:8px 12px;font:11px/1.5 "Familjen Grotesk",Arial,sans-serif;pointer-events:none}
-.service-panorama .gx-pano-controls{position:absolute;right:22px;bottom:22px;top:auto;z-index:3;display:flex;gap:8px}
-.service-panorama .gx-pano-controls button{margin:0;min-height:44px;padding:11px 16px;background:#12171fe6;color:#f5f0e7;border:1px solid #fdd22477;border-radius:3px;font:500 12px/1.4 "Familjen Grotesk",Arial,sans-serif;cursor:pointer}
-.service-panorama .gx-pano-controls button:hover{border-color:#fdd224;color:#fdd224}
-.service-panorama .gx-pano-controls button:focus-visible{outline:2px solid #fdd224;outline-offset:4px}
-.service-panorama-note{max-width:1440px;margin:16px auto 0;color:#a39d91;font:400 12px/1.6 "Familjen Grotesk",Arial,sans-serif}
 .service-panorama noscript img{width:100%;height:auto}
 .service-panorama .gx-pano-error{pointer-events:auto;background:#12171fe8;color:#f5f0e7;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;padding:24px;text-align:center}
 .service-panorama .gx-pano-error button{padding:12px 20px;background:#fdd224;color:#12171f;border:0;cursor:pointer}
 @keyframes service-pano-spin{to{transform:rotate(360deg)}}
 @keyframes service-pano-swipe{50%{transform:translateX(5px)}}
-@media(max-width:700px){.service-panorama-heading{display:block}.service-panorama-heading>p{margin-top:20px}.service-panorama .gx-pano-view{height:64svh;min-height:400px;border-radius:14px}.service-panorama .gx-pano-keyboard{display:none}.service-panorama .gx-pano-label{left:18px;bottom:18px;max-width:calc(100% - 36px);font-size:11px}.service-panorama .gx-pano-controls{top:14px;right:14px;bottom:auto}.service-panorama .gx-pano-controls button{font-size:11px;padding:10px 12px}.service-panorama .gx-pano-hint{font-size:12px;padding:12px 16px}}
-@media(prefers-reduced-motion:reduce){.service-panorama .gx-pano-hand,.service-panorama .gx-pano-loading span{animation:none}.service-panorama .gx-pano-canvas,.service-panorama .gx-pano-loading,.service-panorama .gx-pano-hint{transition:none}}
-
-.service-panorama .gx-pano-controls[hidden],.service-panorama .gx-pano-hint[hidden],.service-panorama .gx-pano-keyboard[hidden]{display:none!important}
+@media(max-width:700px){.service-panorama-heading{display:block}.service-panorama-heading>p{margin-top:20px}.service-panorama .gx-pano-view{height:64svh;min-height:400px;border-radius:14px}.service-panorama .gx-pano-keyboard{display:none}.service-panorama .gx-pano-label{left:18px;bottom:18px;max-width:calc(100% - 36px);font-size:11px}.service-panorama .gx-pano-hint{font-size:12px;padding:12px 16px}}
+@media(prefers-reduced-motion:reduce){.service-panorama .gx-pano-hand,.service-panorama .gx-pano-loading span{animation:none}.service-panorama .gx-pano-canvas,.service-panorama .gx-pano-loading,.service-panorama .gx-pano-hint{transition:none}}.service-panorama .gx-pano-hint[hidden],.service-panorama .gx-pano-keyboard[hidden]{display:none!important}
 .service-panorama .gx-pano-view .gx-pano-label,.service-panorama .gx-pano-view .gx-pano-keyboard{opacity:1!important;transform:none!important}

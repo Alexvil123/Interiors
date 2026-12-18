@@ -30,6 +30,7 @@ html.menu-open .galaxy-nav::before,html.mega-open .galaxy-nav::before{background
 .galaxy-links .nav-disclosure[open]:not(.is-closing)>summary::after{transform:translateY(1px) rotate(225deg)}
 .galaxy-links>a:last-of-type{padding:14px 28px;border:1px solid var(--nav-accent);border-radius:4px;background:transparent;color:var(--nav-accent);font-weight:600;letter-spacing:.04em;transition:background .3s,color .3s}
 .galaxy-links>a:last-of-type:hover,.galaxy-links>a:last-of-type[aria-current=page]{background:var(--nav-accent);color:#12171f}
+.galaxy-links:not(:has(.nav-disclosure[open]))>a:last-of-type[aria-current=page]{color:#12171f}
 .nav-group{display:flex;align-items:center}
 .nav-toggle{display:none}
 .nav-backdrop{display:none}
@@ -54,9 +55,6 @@ html.menu-open .galaxy-nav::before,html.mega-open .galaxy-nav::before{background
 .mega-list a{display:inline-block;padding:8px 0;color:var(--nav-text);text-decoration:none;font:400 16px/1.4 var(--nav-sans);transition:color .2s}
 .mega-list a:hover,.mega-list a:focus-visible,.mega-list a[aria-current=page]{color:var(--nav-accent)}
 .mega-list a[aria-current=page]{font-weight:600}
-.mega-note{align-self:start;padding:26px 28px;border-radius:6px;background:var(--nav-bg);border:1px solid var(--nav-line)}
-.mega-note-title{margin-bottom:8px!important;color:var(--nav-ink);font:600 17px/1.3 var(--nav-sans)}
-.mega-note p:last-child{color:var(--nav-muted);font-size:15.5px;line-height:1.55}
 
 @media (min-width:901px) and (max-width:1120px){
   .galaxy-nav{gap:16px;min-height:80px}
@@ -65,7 +63,6 @@ html.menu-open .galaxy-nav::before,html.mega-open .galaxy-nav::before{background
   .galaxy-links>a,.galaxy-links .nav-disclosure>summary{font-size:15.5px}
   .galaxy-links>a:last-of-type{padding:12px 20px}
   .mega{grid-template-columns:repeat(2,minmax(170px,230px))}
-  .mega-note{display:none}
 }
 
 /* ---------- Slide-in drawer (mobile and tablet) ---------- */
@@ -94,19 +91,17 @@ html.menu-open .galaxy-nav::before,html.mega-open .galaxy-nav::before{background
   .nav-js .nav-panel{position:static;padding:4px 0 10px;background:var(--nav-bg);border-bottom:1px solid var(--nav-line)}
   .nav-js .nav-panel>a{display:block;padding:10px 22px 10px 34px;color:inherit;text-decoration:none}
   .nav-js .mega{display:block;padding:0}
-  .nav-js .mega-head,.nav-js .mega-note{display:none}
+  .nav-js .mega-head{display:none}
   .nav-js .mega-list a{display:block;padding:13px 24px 13px 36px;font-size:16.5px}
   .nav-js .mega-col+.mega-col .mega-list a{color:var(--nav-ink);font-weight:500}
   .nav-js .galaxy-links>a:last-of-type{margin:24px 22px 0;justify-content:center;padding:18px;border:0;border-radius:4px;background:var(--nav-accent);color:#12171f;font:600 15.5px/1 var(--nav-sans);letter-spacing:.04em}
-  .nav-menu-note{margin:auto 0 0;padding:28px 22px 0;color:var(--nav-muted);font:400 13px/1.5 var(--nav-sans)}
-  .nav-menu-note b{display:block;margin-bottom:4px;color:var(--nav-ink);font:600 15px/1.3 var(--nav-sans)}
 
   /* Without JavaScript: keep the old wrapped layout usable */
   html:not(.nav-js) .galaxy-nav{flex-direction:column;gap:3px}
   html:not(.nav-js) .galaxy-links{flex-wrap:wrap;justify-content:center;gap:0 15px}
   html:not(.nav-js) .nav-panel{position:absolute;left:12px;right:12px;padding:8px;background:var(--nav-panel);border-top:2px solid var(--nav-accent)}
 }
-@media (min-width:901px){.nav-menu-note{display:none}}
+
 
 /* Service families remain grouped on desktop and in the mobile drawer. */
 @media(min-width:901px){.mega.mega-services{grid-template-columns:1.1fr 1fr 1.05fr 1fr;gap:clamp(20px,3vw,50px);max-width:1560px;padding-top:32px;padding-bottom:36px}.mega-services .mega-head{font-size:16px}.mega-services .mega-list a{font-size:15px;padding-block:7px}}

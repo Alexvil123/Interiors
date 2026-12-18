@@ -69,10 +69,6 @@ img.about-cloud,img.ap-transition-cloud{display:none!important}
 
 /* 360° walkthrough (assets/pano.js). */
 .gx-pano{position:relative;z-index:30;background:#12171f;padding:clamp(80px,11vw,140px) clamp(16px,4vw,64px) clamp(60px,8vw,110px)}
-.gx-pano-head{max-width:760px;margin:0 auto clamp(32px,4vw,52px);text-align:center}
-.gx-pano-title{margin:0;color:#f5f0e7;font-size:clamp(2.3rem,5.4vw,4.6rem);font-weight:400;line-height:1}
-.gx-pano-title em{color:#fdd224}
-.gx-pano-text{margin:20px auto 0;max-width:44ch;color:#beb8ac;font:400 clamp(15px,1.3vw,17px)/1.6 "Familjen Grotesk",Arial,sans-serif}
 .gx-pano-view{position:relative;max-width:1440px;height:min(76vh,780px);min-height:420px;margin:0 auto;overflow:hidden;border:1px solid #fdd22433;border-radius:22px;background:#0a0d12 center/cover no-repeat;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none;box-shadow:0 40px 80px -40px #000}
 .gx-pano-view:focus-visible{box-shadow:0 0 0 3px #fdd224}
 .gx-pano-view.is-dragging{cursor:grabbing;touch-action:none}
@@ -118,31 +114,6 @@ main>footer{min-height:0!important;height:auto!important;background:linear-gradi
 main>footer .footer-frame{background:#12171f33;border-color:#fdd22433!important}
 @media(min-width:1024px){main>footer .footer-rule{margin-top:36px!important;margin-bottom:36px!important}main>footer{padding-top:clamp(40px,6vw,90px)!important;padding-bottom:clamp(24px,3vw,40px)!important}}
 
-/* Scroll-driven walkthrough in the home hero (hero-scroll.js). The hero stays
-   pinned for an extra stretch of scroll while the frames play. */
-html.gx-hero-video main>section:nth-child(2){margin-top:var(--gx-hero-scroll,260svh)}
-.gx-hero-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s ease}
-.gx-hero-canvas.is-ready{opacity:1}
-.gx-hero-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#12171fb3 0%,#12171f4d 42%,#12171f00 70%),linear-gradient(0deg,#12171fd9 0%,#12171f00 42%),linear-gradient(180deg,#12171f80 0%,#12171f00 22%)}
-
-/* Walkthrough captions, progress rail and scroll hint (hero-scroll.js). */
-.gx-walk{position:absolute;inset:0;z-index:15;pointer-events:none;color:#f5f0e7}
-.gx-walk-scene{position:absolute;left:clamp(24px,6vw,96px);bottom:clamp(90px,15vh,160px);max-width:min(560px,80vw);opacity:0;visibility:hidden;will-change:opacity,transform}
-.gx-walk-kicker{display:flex;align-items:center;gap:12px;margin:0 0 16px;color:#fdd224;font:600 12px/1 "Familjen Grotesk",Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase}
-.gx-walk-kicker span{display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid #fdd22499;border-radius:50%;letter-spacing:0}
-.gx-walk-title{margin:0;font-size:clamp(2.6rem,5.6vw,5.4rem);font-weight:400;line-height:.98;text-shadow:0 6px 40px #12171f99}
-.gx-walk-text{margin:18px 0 0;max-width:40ch;color:#f5f0e7e6;font:400 clamp(15px,1.25vw,18px)/1.55 "Familjen Grotesk",Arial,sans-serif;text-shadow:0 2px 18px #12171fcc}
-.gx-walk-rail{position:absolute;right:clamp(18px,3vw,48px);top:50%;display:flex;flex-direction:column;align-items:center;gap:14px;transform:translateY(-50%);opacity:0;font:600 11px/1 "Familjen Grotesk",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
-.gx-walk-count{color:#fdd224;letter-spacing:.08em}
-.gx-walk-track{position:relative;width:2px;height:min(34vh,280px);background:#f5f0e733;overflow:hidden;border-radius:2px}
-.gx-walk-track i{position:absolute;inset:0;background:#fdd224;transform:scaleY(0);transform-origin:top}
-.gx-walk-label{writing-mode:vertical-rl;color:#f5f0e7b3}
-.gx-walk-hint{position:absolute;right:clamp(18px,3vw,48px);bottom:clamp(24px,5vh,48px);display:flex;align-items:center;gap:12px;margin:0;color:#f5f0e7d9;font:500 12px/1 "Familjen Grotesk",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
-.gx-walk-hint span{position:relative;width:1px;height:36px;background:#f5f0e74d;overflow:hidden}
-.gx-walk-hint span::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:#fdd224;animation:gx-drip 1.8s ease-in-out infinite}
-@keyframes gx-drip{to{top:100%}}
-@media(max-width:640px){.gx-walk-scene{bottom:110px;right:24px}.gx-walk-rail{display:none}.gx-walk-hint{left:24px;right:auto}}
-@media(prefers-reduced-motion:reduce){.gx-walk-hint span::after{animation:none}}
 /* 360 section without its heading: even spacing above and below. */
 .gx-pano{padding-top:clamp(60px,8vw,110px)}
 /* "Behind the TV wall": rule and copy under the heading fill the screen. */
@@ -172,3 +143,46 @@ main>footer .footer-frame a,main>footer .footer-frame p{text-shadow:0 1px 10px #
 .gx-cta-reveal.is-revealed .gx-cta-actions{transition-delay:.46s}
 @media(max-width:600px){.gx-cta-reveal .gx-cta-inner{transform:translateY(28px)}.gx-cta-reveal.is-revealed .gx-cta-inner{transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.gx-cta-reveal .gx-cta-inner,.gx-cta-reveal .gx-cta-inner> *{opacity:1;transform:none;transition:none}}
+
+/* 3D villa tour in the home hero (hero-house.js). The hero stays pinned while the
+   room builds, then the next section rises over it. */
+html.gx-hero-3d main>section:nth-child(2){margin-top:var(--gx-3d-scroll,400svh)}
+html.gx-hero-3d main>section:first-child{background:#12171f}
+html.gx-hero-3d .hero-image-wrap>:not(.gx-3d-canvas):not(.gx-3d-shade){opacity:0;transition:opacity 1s ease}
+.gx-3d-canvas{position:absolute;inset:0;display:block;width:100%;height:100%;opacity:0;transition:opacity 1.2s ease}
+.gx-3d-canvas.is-ready{opacity:1}
+.gx-3d-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#12171fcc 0%,#12171f66 28%,#12171f00 55%),linear-gradient(0deg,#12171fb3 0%,#12171f00 30%)}
+.gx-build{position:absolute;z-index:12;left:clamp(24px,3vw,40px);bottom:clamp(26px,5vh,48px);display:flex;gap:clamp(14px,2vw,30px);margin:0;padding:0;list-style:none;pointer-events:none}
+.gx-build li{display:flex;align-items:center;gap:9px;color:#f5f0e780;font:500 12px/1 "Familjen Grotesk",Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;transition:color .5s}
+.gx-build li span{display:inline-grid;place-items:center;width:28px;height:28px;border:1px solid #f5f0e740;border-radius:50%;font-size:10.5px;letter-spacing:0;transition:border-color .5s,background .5s,color .5s}
+.gx-build li.is-on{color:#f5f0e7}
+.gx-build li.is-on span{border-color:#fdd224;background:#fdd224;color:#12171f}
+.gx-build-hint{position:absolute;z-index:12;right:clamp(24px,3vw,40px);bottom:clamp(30px,5vh,52px);display:flex;align-items:center;gap:12px;margin:0;color:#f5f0e7d9;font:500 12px/1 "Familjen Grotesk",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;pointer-events:none;opacity:0;transition:opacity .6s}
+.gx-build-hint span{position:relative;width:1px;height:36px;background:#f5f0e74d;overflow:hidden}
+.gx-build-hint span::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:#fdd224;animation:gx-drip3d 1.8s ease-in-out infinite}
+@keyframes gx-drip3d{to{top:100%}}
+@media(max-width:767px){.gx-build{left:20px;right:20px;justify-content:space-between;gap:6px;bottom:22px}.gx-build li{flex-direction:column;gap:6px;font-size:9.5px;letter-spacing:.1em}.gx-build-hint{display:none}}
+@media(prefers-reduced-motion:reduce){.gx-build-hint span::after{animation:none}}
+/* The old hero captions do not sit over the 3D room. */
+html.gx-hero-3d main>section:first-child :is(.hero-meta,.hero-bottom){display:none}
+/* 3D home tour: room captions */
+.gx-tour-cap{position:absolute;z-index:12;left:clamp(24px,3vw,40px);bottom:calc(clamp(26px,5vh,48px) + 64px);max-width:min(420px,80vw);color:#f5f0e7;pointer-events:none;opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.gx-tour-cap.is-on{opacity:1;transform:none}
+.gx-tour-cap p:first-child{margin:0 0 10px;color:#fdd224;font:500 11px/1 "Familjen Grotesk",Arial,sans-serif;letter-spacing:.2em}
+.gx-tour-cap h2{margin:0;font-family:var(--font-instrument-serif,"Instrument Serif"),Georgia,serif;font-weight:400;font-size:clamp(2rem,4.2vw,3.4rem);line-height:1}
+.gx-tour-cap p:last-child{margin:12px 0 0;color:#f5f0e7cc;font:400 15px/1.5 "Familjen Grotesk",Arial,sans-serif}
+.gx-hero-tour .hero-content>div{transition:opacity .4s ease}
+@media(max-width:767px){.gx-tour-cap{left:20px;bottom:96px}.gx-tour-cap p:last-child{font-size:13.5px}}
+/* 3D home tour: clickable rooms, skip button, loading pill */
+.gx-build{pointer-events:auto}
+.gx-build li button{display:flex;align-items:center;gap:inherit;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
+.gx-build li button:hover{color:#f5f0e7}
+.gx-build li button:focus-visible{outline:1px solid #fdd224;outline-offset:6px;border-radius:2px}
+.gx-build li.is-now span{box-shadow:0 0 0 5px #fdd22433}
+@media(max-width:767px){.gx-build li button{flex-direction:column;gap:6px}}
+.gx-tour-skip{position:absolute;z-index:12;right:clamp(24px,3vw,40px);bottom:clamp(26px,5vh,48px);display:flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid #f5f0e759;border-radius:999px;background:#12171f8c;color:#f5f0e7;font:500 11.5px/1 "Familjen Grotesk",Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;opacity:0;pointer-events:none;backdrop-filter:blur(6px);transition:opacity .5s,border-color .3s,color .3s}
+.gx-tour-skip.is-on{opacity:1;pointer-events:auto}
+.gx-tour-skip:hover{border-color:#fdd224;color:#fdd224}
+.gx-3d-load{position:absolute;z-index:12;right:clamp(24px,3vw,40px);top:calc(var(--gx-header-h,96px) + 18px);margin:0;padding:8px 14px;border-radius:999px;background:#12171fb3;color:#f5f0e7cc;font:500 11px/1 "Familjen Grotesk",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:0;transition:opacity .5s;pointer-events:none}
+.gx-3d-load.is-on{opacity:1}
+@media(max-width:767px){.gx-tour-skip{bottom:auto;top:calc(var(--gx-header-h,72px) + 14px);right:16px}.gx-3d-load{display:none}}

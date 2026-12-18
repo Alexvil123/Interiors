@@ -38,7 +38,19 @@ STORIES={
 'about':('People. Materials. A point of view.', [('Listen first','Start with the person who will live or work in the space.'),('Look closely','Understand the material, the light and the way things are made.'),('Design together','Let practical choices and visual character support each other.')]),
 'contact':('Your next space starts with a conversation.', [('Your space','Tell us where the project is and what you want to change.'),('Your priorities','Share the routines, references and details that matter.'),('Your brief','Review your ideas and choose how to share the prepared brief.')]),
 }
-assets='<link rel="stylesheet" href="/assets/visual-story.css?v=1"><script defer src="/assets/visual-story.js?v=1"></script>'
+STORY_IMAGES={
+ 'about':[
+  ('story-about-consultation-v1.webp','Design discussion over an apartment floor plan and tactile samples at a walnut studio table','65% 55%'),
+  ('story-about-materials-v1.webp','Marble, walnut, limestone, linen and olive upholstery samples in a daylight material library','60% 50%'),
+  ('story-about-finished-v1.webp','Contemporary living and dining concept with an ivory sofa, plum armchair and walnut cabinetry','53% 50%'),
+ ],
+ 'contact':[
+  ('story-contact-space-v1.webp','Contemporary apartment foyer with walnut storage, a teal bench and a view into the living room','55% 50%'),
+  ('story-contact-priorities-v1.webp','Floor plan, textile swatches, oak and limestone samples arranged as a project moodboard','55% 55%'),
+  ('story-contact-brief-v1.webp','Prepared project folder with a floor plan, interior sketch and finish samples on an oak desk','60% 55%'),
+ ]
+}
+assets='<link rel="stylesheet" href="/assets/visual-story.css?v=2"><script defer src="/assets/visual-story.js?v=2"></script>'
 count=0
 for folder in ('services','projects','process','planning','about','contact'):
  for path in (ROOT/folder).rglob('index.html'):
@@ -50,9 +62,14 @@ for folder in ('services','projects','process','planning','about','contact'):
   title,beats=STORIES[key]
   match=re.search(r'<script id="dg-demo-data" type="application/json">(.*?)</script>',text,re.S)
   demos=json.loads(match.group(1)) if match else []
-  frames=[dict(title=t,copy=c,image=demos[i]['image'] if i<len(demos) else None,alt=demos[i].get('alt',demos[i]['title']) if i<len(demos) else '') for i,(t,c) in enumerate(beats)]
+  if key in STORY_IMAGES:
+   frames=[dict(title=t,copy=c,image='/assets/images/'+STORY_IMAGES[key][i][0],alt=STORY_IMAGES[key][i][1],position=STORY_IMAGES[key][i][2],width=1536,height=1024) for i,(t,c) in enumerate(beats)]
+  else:
+   if len(demos)<3:raise ValueError(f'{path}: provide three real visual assets before creating a story')
+   frames=[dict(title=t,copy=c,image=demos[i]['image'],alt=demos[i].get('alt',demos[i]['title'])) for i,(t,c) in enumerate(beats)]
   data='<script id="gx-visual-story-data" type="application/json">'+json.dumps(dict(title=title,frames=frames,kind=folder),ensure_ascii=False).replace('</','<\\/')+'</script>'
   text=re.sub(r'<script id="gx-visual-story-data" type="application/json">.*?</script>','',text,flags=re.S)
+  text=re.sub(r'/assets/visual-story\.(css|js)\?v=\d+',r'/assets/visual-story.\1?v=2',text)
   if '/assets/visual-story.js' not in text:text=text.replace('</head>',assets+'</head>',1)
   text=text.replace('</main>',data+'</main>',1)
   path.write_text(text,encoding='utf-8')

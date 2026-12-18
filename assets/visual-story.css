@@ -12,14 +12,11 @@
 .ed .vs-copy p{font:400 16px/1.7 var(--sans,Arial,sans-serif);color:#e4dfd5;max-width:44ch;margin:0}
 .ed .vs-nav{display:none}
 .ed .vs-scroll-hint{display:none}
-.ed .vs-drawing{height:50svh;min-height:300px;background:linear-gradient(90deg,#d6b66b0e 1px,transparent 1px),linear-gradient(#d6b66b0e 1px,transparent 1px),radial-gradient(ellipse at 60% 60%,#35424b,#10161f 70%);background-size:60px 60px,60px 60px,100% 100%;position:relative;overflow:hidden}
-.ed .vs-drawing:after{content:"";position:absolute;inset:15% 22%;border:1px solid #d6b66b88;outline:1px solid #d6b66b33;outline-offset:25px;transform:perspective(600px) rotateY(-18deg)}
-.ed .vs-drawing-number{position:absolute;right:10%;top:10%;font:400 clamp(180px,25vw,370px)/1 var(--display);color:#d6b66b44}
 .ed .vs-pinned .vs-track{height:270svh;position:relative}
 .ed .vs-pinned .vs-stage{position:sticky;top:var(--navigation-height,90px);height:calc(100svh - var(--navigation-height,90px));min-height:480px;overflow:hidden;background:#10161e}
 .ed .vs-pinned .vs-scene{position:absolute;inset:0;opacity:var(--vs-opacity,0);pointer-events:none}
 .ed .vs-pinned .vs-scene:first-child{--vs-opacity:1}
-.ed .vs-pinned .vs-image,.ed .vs-pinned .vs-drawing{position:absolute;inset:0;height:100%;min-height:0;transform:translate3d(var(--vs-pan,0%),0,0) scale(var(--vs-scale,1.025));width:100%;object-position:center 50%}
+.ed .vs-pinned .vs-image{position:absolute;inset:0;height:100%;min-height:0;transform:translate3d(var(--vs-pan,0%),0,0) scale(var(--vs-scale,1.025));width:100%;object-position:center 50%}
 .ed .vs-pinned .vs-scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080e17c7,transparent 75%),linear-gradient(0deg,#080e17ed,transparent 75%);pointer-events:none}
 .ed .vs-pinned .vs-copy{position:absolute;bottom:145px;left:var(--space);right:var(--space);padding:0;background:none;z-index:1;opacity:0;transform:translateY(22px);transition:opacity .4s ease,transform .65s cubic-bezier(.22,1,.36,1)}
 .ed .vs-pinned .vs-current .vs-copy{opacity:1;transform:none}

@@ -1,0 +1,83 @@
+/* Galaxy Interiors: page loader for the home page.
+   Same design as the inner pages' loader in motion.js: a gold orbit ring
+   with a star, GALAXY filling letter by letter, and LOADING with a count.
+   Loaded in <head> without defer so it covers the page before it paints.
+   It also hides the app's own boot loader and ends when that one does. */
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const root = document.documentElement;
+
+  const css = `
+[class*="z-[200]"][class*="bg-[#2A2725]"]{visibility:hidden!important}
+html:not(.gx-no-3d) main>section:first-child{background:#12171f!important}
+html:not(.gx-no-3d) main>section:first-child .hero-image-wrap>:not(.gx-3d-canvas):not(.gx-3d-shade),html:not(.gx-no-3d) main>section:first-child :is(.hero-meta,.hero-bottom){opacity:0!important;transition:none!important}
+#g-loader{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:#12171f;color:#f5f0e7;font-family:"Familjen Grotesk",Arial,sans-serif;transition:transform .95s cubic-bezier(.76,0,.24,1)}
+#g-loader .m-orbit{position:relative;width:clamp(96px,11vw,132px);aspect-ratio:1;margin-bottom:clamp(26px,4vh,44px)}
+#g-loader .m-orbit svg:first-child{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+#g-loader circle{fill:none;stroke-width:2.2}
+#g-loader .m-track{stroke:#f5f0e714}
+#g-loader .m-prog{stroke:#fdd22459;stroke-linecap:round;transition:stroke-dashoffset .1s linear}
+#g-loader .m-spin{stroke:#fdd224;stroke-linecap:round;stroke-dasharray:60 280;transform-origin:60px 60px;animation:g-spin 1.1s cubic-bezier(.5,.1,.5,.9) infinite;filter:drop-shadow(0 0 6px #fdd22499)}
+#g-loader .m-star{position:absolute;left:50%;top:50%;width:30%;height:30%;transform:translate(-50%,-50%);fill:#fdd224;animation:g-twinkle 1.6s ease-in-out infinite}
+#g-loader .m-word{display:flex;gap:clamp(.18em,1.6vw,.42em);font:700 clamp(2.9rem,9vw,6.4rem)/1 "Familjen Grotesk",Arial,sans-serif}
+#g-loader .m-word span{--f:0;color:transparent;background:linear-gradient(to top,#fdd224 calc(var(--f) * 100%),#1d2532 calc(var(--f) * 100%));-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:1px #fdd22430;transition:text-shadow .5s}
+#g-loader.m-full .m-word span{text-shadow:0 0 28px #fdd22455}
+#g-loader .m-sub{margin-top:clamp(10px,1.6vh,16px);color:#f5f0e7a6;font:500 clamp(.72rem,1.2vw,.85rem)/1 "Familjen Grotesk",Arial,sans-serif;letter-spacing:.62em;text-transform:uppercase;padding-left:.62em}
+#g-loader .m-label{margin-top:clamp(22px,3.6vh,36px);color:#fdd224;font:600 .72rem/1 "Familjen Grotesk",Arial,sans-serif;letter-spacing:.5em;text-transform:uppercase;padding-left:.5em}
+#g-loader .m-label b{font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.08em;margin-left:.4em}
+#g-loader.m-done{transform:translateY(-100%)}
+@keyframes g-spin{to{transform:rotate(360deg)}}
+@keyframes g-twinkle{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.85)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}}`;
+  const style = document.createElement("style");
+  style.id = "g-loader-style";
+  style.textContent = css;
+  root.appendChild(style);
+
+  const loader = document.createElement("div");
+  loader.id = "g-loader";
+  loader.setAttribute("aria-hidden", "true");
+  loader.innerHTML =
+    '<div class="m-orbit"><svg viewBox="0 0 120 120"><circle class="m-track" cx="60" cy="60" r="54"/><circle class="m-prog" cx="60" cy="60" r="54"/><circle class="m-spin" cx="60" cy="60" r="54"/></svg>' +
+    '<svg class="m-star" viewBox="0 0 24 24"><path d="M12 1.5l2.3 7.2 7.2 2.3-7.2 2.3L12 20.5l-2.3-7.2L2.5 11l7.2-2.3z"/></svg></div>' +
+    '<div class="m-word">' + "GALAXY".split("").map(c => "<span>" + c + "</span>").join("") + "</div>" +
+    '<div class="m-sub">Interiors</div>' +
+    '<div class="m-label">Loading <b>0</b>%</div>';
+  root.appendChild(loader);
+
+  const letters = [...loader.querySelectorAll(".m-word span")];
+  const prog = loader.querySelector(".m-prog");
+  const num = loader.querySelector(".m-label b");
+  const C = 2 * Math.PI * 54;
+  prog.style.strokeDasharray = C;
+
+  // Ready once the page has loaded and the app's boot loader has finished.
+  let pageLoaded = false, appReady = false;
+  addEventListener("load", () => { pageLoaded = true; }, {once: true});
+  addEventListener("bootloader:complete", () => { appReady = true; }, {once: true});
+  // The 3D hero replaces the old photo: wait for its first frame too.
+  const heroReady = () => !!document.querySelector(".gx-3d-canvas.is-ready") || root.classList.contains("gx-no-3d");
+  const ready = () => pageLoaded && heroReady() && (appReady || (document.body && document.body.dataset.bootLoaderComplete === "true"));
+  // If the 3D hero never starts, bring the photo back.
+  setTimeout(() => { if (!root.classList.contains("gx-hero-3d")) root.classList.add("gx-no-3d"); }, 12000);
+
+  const start = performance.now();
+  const MIN = 1800, MAX = 9000;
+  let shown = 0;
+  const tick = now => {
+    const el = now - start;
+    let target = Math.min(1, el / MIN);
+    if (!ready() && el < MAX) target = Math.min(target, 0.9);
+    shown += (target - shown) * 0.12;
+    if (target === 1 && 1 - shown < 0.004) shown = 1;
+    num.textContent = Math.round(shown * 100);
+    prog.style.strokeDashoffset = C * (1 - shown);
+    letters.forEach((l, i) => l.style.setProperty("--f", Math.max(0, Math.min(1, shown * letters.length - i)).toFixed(3)));
+    if (shown < 1) requestAnimationFrame(tick);
+    else {
+      loader.classList.add("m-full");
+      setTimeout(() => loader.classList.add("m-done"), 450);
+      setTimeout(() => { loader.remove(); }, 1500);
+    }
+  };
+  requestAnimationFrame(tick);
+})();

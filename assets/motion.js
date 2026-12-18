@@ -24,7 +24,12 @@
     loader = document.createElement("div");
     loader.id = "m-loader";
     loader.setAttribute("aria-hidden", "true");
-    loader.innerHTML = '<div class="m-bar"><i></i></div><span class="m-brand">Galaxy Interiors</span><span class="m-count">0</span>';
+    loader.innerHTML =
+      '<div class="m-orbit"><svg viewBox="0 0 120 120"><circle class="m-track" cx="60" cy="60" r="54"/><circle class="m-prog" cx="60" cy="60" r="54"/><circle class="m-spin" cx="60" cy="60" r="54"/></svg>' +
+      '<svg class="m-star" viewBox="0 0 24 24"><path d="M12 1.5l2.3 7.2 7.2 2.3-7.2 2.3L12 20.5l-2.3-7.2L2.5 11l7.2-2.3z"/></svg></div>' +
+      '<div class="m-word">' + "GALAXY".split("").map(c => "<span>" + c + "</span>").join("") + '</div>' +
+      '<div class="m-sub">Interiors</div>' +
+      '<div class="m-label">Loading <b>0</b>%</div>';
     root.appendChild(loader);
   } else if (cameFromLink) {
     root.classList.add("m-enter");
@@ -35,20 +40,33 @@
 
   function runLoader() {
     if (!loader) { setTimeout(introDone, cameFromLink ? 450 : 0); return; }
-    const count = loader.querySelector(".m-count");
-    const bar = loader.querySelector(".m-bar i");
+    const letters = [...loader.querySelectorAll(".m-word span")];
+    const prog = loader.querySelector(".m-prog");
+    const num = loader.querySelector(".m-label b");
+    const C = 2 * Math.PI * 54;
+    prog.style.strokeDasharray = C;
+    let loaded = document.readyState === "complete";
+    addEventListener("load", () => { loaded = true; }, {once: true});
     const start = performance.now();
-    const duration = 1300;
+    const MIN = 1700, MAX = 4000;
+    let shown = 0;
     const tick = now => {
-      const t = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - t, 3);
-      count.textContent = Math.round(eased * 100);
-      bar.style.transform = "scaleX(" + eased + ")";
-      if (t < 1) requestAnimationFrame(tick);
+      const el = now - start;
+      // Time sets the pace; until the page has loaded, hold short of the end.
+      let target = Math.min(1, el / MIN);
+      if (!loaded && el < MAX) target = Math.min(target, 0.9);
+      shown += (target - shown) * 0.12;
+      if (target === 1 && 1 - shown < 0.004) shown = 1;
+      const e = shown;
+      num.textContent = Math.round(e * 100);
+      prog.style.strokeDashoffset = C * (1 - e);
+      letters.forEach((l, i) => l.style.setProperty("--f", Math.max(0, Math.min(1, e * letters.length - i)).toFixed(3)));
+      if (shown < 1) requestAnimationFrame(tick);
       else {
-        loader.classList.add("m-done");
-        setTimeout(introDone, 350);
-        setTimeout(() => loader.remove(), 1100);
+        loader.classList.add("m-full");
+        setTimeout(() => loader.classList.add("m-done"), 450);
+        setTimeout(introDone, 800);
+        setTimeout(() => loader.remove(), 1600);
       }
     };
     requestAnimationFrame(tick);

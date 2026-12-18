@@ -6,7 +6,8 @@
     if (!source || !main || main.querySelector('.vs-story')) return;
     let data;
     try { data = JSON.parse(source.textContent); } catch { return; }
-    if (!data.frames?.length) return;
+    // Leave the original page content intact if a future story has no complete visual set.
+    if (!data.frames?.length || data.frames.some(item => !item.image)) return;
     const make = (tag, cls, text) => { const el = document.createElement(tag); if (cls) el.className = cls; if (text) el.textContent = text; return el; };
     const story = make('section', 'vs-story');
     story.id = 'visual-story'; story.dataset.kind = data.kind;
@@ -23,12 +24,9 @@
       const scene = make('article', 'vs-scene'); scene.id = 'vs-scene-' + index;
       if (item.image) {
         const img = make('img', 'vs-image'); img.src = item.image; img.alt = item.alt;
-        img.loading = 'lazy'; img.decoding = 'async'; img.width = 1600; img.height = 1000;
+        img.loading = 'lazy'; img.decoding = 'async'; img.width = item.width || 1600; img.height = item.height || 1000;
+        if(item.position)img.style.objectPosition=item.position;
         scene.append(img);
-      } else {
-        const drawing = make('div', 'vs-drawing'); drawing.setAttribute('aria-hidden','true');
-        drawing.append(make('span','vs-drawing-number',String(index+1).padStart(2,'0')));
-        scene.append(drawing);
       }
       const copy = make('div', 'vs-copy');
       copy.append(make('span', 'vs-chapter', 'Chapter ' + String(index + 1).padStart(2,'0')));

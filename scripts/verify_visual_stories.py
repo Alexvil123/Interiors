@@ -18,7 +18,8 @@ for folder in ('services','projects','process','planning','about','contact'):
   assert len({f['title'] for f in data['frames']})==3,page
   for frame in data['frames']:
    assert frame['copy'] and frame['title'],page
-   if frame['image']: assert (root/frame['image'].lstrip('/')).is_file(),frame['image']
+   assert frame['image'],f'{page}: missing image for {frame["title"]}'
+   assert (root/frame['image'].lstrip('/')).is_file(),frame['image']
   count+=1
 assert 'visual-story.js' not in (root/'index.html').read_text(encoding='utf-8')
 print(f'PASS: {count} unique narratives, {count*3} chapters, existing images resolved; homepage unchanged.')

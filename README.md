@@ -4,7 +4,7 @@ An image-rich, responsive interior-design website covering residential,
 commercial, renovation, design and turnkey services.
 
 This repository contains the complete pre-rendered website. The HTML pages,
-compiled `_next` assets, photographs, fonts, walkthrough frames and 360° assets
+compiled `_next` assets, photographs, fonts, the 3D home-tour assets and 360° assets
 are included; no npm build is required to preview it.
 
 ## Local preview
