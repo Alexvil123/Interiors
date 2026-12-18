@@ -135,7 +135,7 @@
 .art-gallery-commerce .dg-card:nth-child(3){margin-top:80px}
 /* A process story: sticky editorial margin and a scrollable visual sequence. */
 .art-gallery-sequence .dg-gallery{display:grid;grid-template-columns:.8fr 1.65fr;align-items:start;gap:6vw;position:relative}
-.art-gallery-sequence .dg-heading{display:block;position:sticky;top:130px;margin:0}
+.art-gallery-sequence .dg-heading{display:block;position:relative;top:auto;align-self:start;margin:0}
 .art-gallery-sequence .dg-heading h2{font-size:clamp(40px,4.6vw,74px)}
 .art-gallery-sequence .dg-intro{margin-top:26px;font-size:14px}
 .art-gallery-sequence .dg-grid{display:grid;grid-template-columns:1fr;gap:70px}

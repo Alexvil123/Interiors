@@ -1,0 +1,50 @@
+/* Copy remains readable at every scroll position; emphasis follows the reading line. */
+.ed .tx-reading{--tx-rest:#a6adb0;--tx-ink:#f5eddb}
+.ed .tx-word{color:var(--tx-rest);transition:color .3s ease}
+.ed .tx-reading .tx-word{display:inline;white-space:normal;letter-spacing:inherit;font:inherit;margin:0;padding:0}
+.ed .tx-word.tx-read{color:var(--tx-ink)}
+.ed .tx-paper{--tx-rest:#61675f;--tx-ink:#272e2b}
+.ed .expansion-steps p{font-size:16px;line-height:1.8;letter-spacing:normal}
+.ed .tx-sequence-title{min-width:0}
+.ed .tx-sequence-title h2{margin-bottom:1em}
+.ed .category-chapters>.tx-chapter:has(>.tx-chapter-title>.kicker){padding-left:0}
+.ed .category-chapters>.tx-chapter:has(>.tx-chapter-title>.kicker)::before{content:none}
+.ed .tx-focus{position:relative;--tx-progress:0}
+.ed .tx-focus:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--art-accent,#d6b66b);transform:scaleX(var(--tx-progress));transform-origin:left;pointer-events:none}
+.ed .tx-focus h3{transition:color .45s ease}
+.ed .tx-focus.tx-current h3{color:var(--art-accent,#d6b66b)}
+.ed .gx-stage-list>.tx-focus{padding-left:24px;border-left:1px solid #ffffff18}
+.ed .gx-stage-list>.tx-focus:after{width:2px;height:100%;top:0;bottom:auto;transform:scaleY(var(--tx-progress));transform-origin:top}
+.ed .expansion-checklist>.tx-focus{padding:20px 0 20px 24px;border-bottom:1px solid #ffffff1c;transition:color .4s ease}
+.ed .expansion-checklist>.tx-current{color:#f6ebd2}
+.ed .gx-document tr.tx-focus:after{display:none}
+.ed .gx-document tr.tx-focus{background:linear-gradient(90deg,#b4954920,#b4954905);background-size:calc(var(--tx-progress)*100%) 100%;background-repeat:no-repeat}
+.ed .gx-document tr.tx-current td:first-child{color:#7b5c1a}
+@media(min-width:1000px) and (min-height:651px) and (pointer:fine){
+ .ed:not(.tx-still) .tx-sequence{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:0 clamp(50px,8vw,130px);align-items:start}
+ .ed:not(.tx-still) .tx-sequence-title{position:sticky;top:calc(var(--navigation-height,90px) + 45px);grid-column:1;align-self:start}
+ .ed:not(.tx-still) .tx-sequence-title h2{margin:0;font-size:clamp(48px,5vw,80px);max-width:11ch}
+ .ed:not(.tx-still) .tx-sequence-list{display:grid;grid-column:2;grid-template-columns:1fr;gap:0;counter-reset:tx-step}
+ .ed:not(.tx-still) .tx-sequence-list>article{counter-increment:tx-step;min-height:250px;padding:38px 0 52px 28px;border-top:0;border-left:1px solid #ffffff22}
+ .ed:not(.tx-still) .tx-sequence-list>article:before{content:counter(tx-step,decimal-leading-zero);display:block;font:400 13px/1.5 var(--sans,Arial,sans-serif);letter-spacing:.15em;color:var(--art-accent,#d6b66b);margin-bottom:24px}
+ .ed:not(.tx-still) .expansion-steps.tx-sequence-list>article::before{content:none}
+ .ed:not(.tx-still) .tx-sequence-list>article{min-width:0}
+ .ed:not(.tx-still) .tx-sequence-list>article:after{width:2px;height:100%;bottom:auto;top:0;transform:scaleY(var(--tx-progress));transform-origin:top}
+ .ed:not(.tx-still) .tx-sequence-list h3{font-size:clamp(36px,3.5vw,56px);margin-bottom:20px}
+ .ed:not(.tx-still) .tx-editorial>h2,.ed:not(.tx-still) .tx-chapter-title{position:sticky;top:calc(var(--navigation-height,90px) + 40px);align-self:start}
+ .ed:not(.tx-still) .category-chapters>.tx-focus{padding-block:60px;min-height:330px}
+ .ed:not(.tx-still) .category-chapters>.tx-chapter{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);min-height:62svh;gap:clamp(50px,8vw,130px)}
+ .ed:not(.tx-still) .tx-chapter-title h2{font-size:clamp(40px,4.5vw,72px)}
+ .ed:not(.tx-still) .tx-chapter .tx-reading{font-size:clamp(17px,1.5vw,21px);line-height:1.85}
+}
+@media(max-width:780px),(pointer:coarse){
+ .ed .tx-word{transition:color .18s ease}
+ .ed .tx-focus:after{height:1px}
+ .ed .gx-stage-list>.tx-focus{padding-left:16px}
+ .ed .expansion-checklist>.tx-focus{padding:17px 0 17px 14px}
+}
+@media(prefers-reduced-motion:reduce){
+ .ed .tx-word{color:var(--tx-ink);transition:none}
+ .ed .tx-focus h3,.ed .expansion-checklist>.tx-focus{transition:none}
+ .ed .tx-focus:after{transform:none;opacity:.6}
+}

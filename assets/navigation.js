@@ -86,12 +86,19 @@
     syncHeight();new ResizeObserver(syncHeight).observe(nav);
     const groups=[...nav.querySelectorAll('.nav-disclosure')],records=[];
     const currentPath=location.pathname.replace(/\/+$/,'')+'/';
+    // Shared guide links appear in several menus; only one section owns the page.
+    const currentSection=currentPath.startsWith('/planning/')?'/process/':Object.keys(MENUS).find(url=>currentPath.startsWith(url))||null;
+    links.querySelectorAll(':scope>a').forEach(a=>{
+      if(pathOf(a.href)===currentPath)a.setAttribute('aria-current','page');
+      else a.removeAttribute('aria-current');
+    });
     const createLink=(label,href)=>{const a=make('a','',label);a.href=href;if(pathOf(href)===currentPath)a.setAttribute('aria-current','page');return a;};
     groups.forEach((details,index)=>{
       const summary=details.querySelector('summary'),panel=details.querySelector('.nav-panel');
       if(!summary||!panel)return;
       const anchors=[...panel.querySelectorAll(':scope>a')];if(anchors.length<2)return;
       const overview=anchors[0],url=pathOf(overview.href),info=MENUS[url];if(!info)return;
+      details.classList.toggle('is-current-parent',url===currentSection);
       const label=summary.textContent.trim();
       let columns;
       if(url==='/services/'){
@@ -203,7 +210,7 @@
       }else{
         const record=records.find(r=>child.contains(r.details));if(!record)continue;
         const button=make('button','gx-mobile-category');button.type='button';button.append(make('span','',record.label),make('span','gx-mobile-arrow','↗'));
-        if(record.columns.some(c=>c.items.some(a=>pathOf(a.href)===currentPath)))button.setAttribute('aria-current','true');
+        if(record.url===currentSection)button.setAttribute('aria-current','location');
         button.addEventListener('click',()=>showCategory(record));menuRoot.append(button);
       }
     }

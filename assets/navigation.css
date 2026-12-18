@@ -24,8 +24,8 @@ html.menu-open .galaxy-nav::before,html.mega-open .galaxy-nav::before{background
 .galaxy-links .nav-disclosure>summary::-webkit-details-marker{display:none}
 .galaxy-links>a:not(:last-of-type)::after,.galaxy-links .nav-disclosure>summary::before{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--nav-accent);transform:scaleX(0);transition:transform .35s var(--nav-ease)}
 .galaxy-links .nav-disclosure>summary::before{right:15px}
-.galaxy-links>a:hover,.galaxy-links>a[aria-current=page],.galaxy-links .nav-disclosure>summary:hover,.galaxy-links .nav-disclosure[open]>summary,.galaxy-links .nav-disclosure:has([aria-current=page])>summary{color:var(--nav-accent)}
-.galaxy-links>a[aria-current=page]:not(:last-of-type)::after,.galaxy-links .nav-disclosure[open]>summary::before,.galaxy-links .nav-disclosure:has([aria-current=page])>summary::before{transform:scaleX(1)}
+.galaxy-links>a:hover,.galaxy-links:not(:has(.nav-disclosure[open]))>a[aria-current=page],.galaxy-links .nav-disclosure>summary:hover,.galaxy-links .nav-disclosure[open]>summary,.galaxy-links:not(:has(.nav-disclosure[open])) .nav-disclosure.is-current-parent>summary{color:var(--nav-accent)}
+.galaxy-links:not(:has(.nav-disclosure[open]))>a[aria-current=page]:not(:last-of-type)::after,.galaxy-links .nav-disclosure[open]>summary::before,.galaxy-links:not(:has(.nav-disclosure[open])) .nav-disclosure.is-current-parent>summary::before{transform:scaleX(1)}
 .galaxy-links .nav-disclosure>summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .3s var(--nav-ease)}
 .galaxy-links .nav-disclosure[open]:not(.is-closing)>summary::after{transform:translateY(1px) rotate(225deg)}
 .galaxy-links>a:last-of-type{padding:14px 28px;border:1px solid var(--nav-accent);border-radius:4px;background:transparent;color:var(--nav-accent);font-weight:600;letter-spacing:.04em;transition:background .3s,color .3s}
