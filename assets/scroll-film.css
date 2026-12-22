@@ -1,0 +1,41 @@
+/* Embedded process film. Scoped so existing page choreography stays intact. */
+.ed .scroll-film { position: relative; height: calc(100svh + 260svh); padding: 0 var(--space,5vw); background: #12171f; color: #f5f0e7; overflow: visible; }
+.scroll-film .sf-stage { position: sticky; top: calc(var(--navigation-height,88px) + 16px); min-height: calc(100svh - var(--navigation-height,88px) - 32px); display: grid; grid-template-columns: .78fr 1.65fr; align-items: center; gap: clamp(24px,4vw,76px); padding: 28px 0; }
+.scroll-film .sf-kicker { margin: 0 0 18px; color: #fdd224; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .2em; }
+.scroll-film .sf-copy h2 { margin: 0; color: #f5f0e7; font-size: clamp(38px,4.1vw,66px); line-height: 1.02; font-weight: 400; letter-spacing: -.025em; }
+.scroll-film .sf-copy h2 i { color: #fdd224; font-weight: 400; }
+.scroll-film .sf-description { margin: 22px 0 26px; max-width: 32ch; color: #c9c6be; font-size: 14px; line-height: 1.6; }
+.scroll-film .sf-steps { display: grid; gap: 0; padding: 0; margin: 0; list-style: none; }
+.scroll-film .sf-steps li { display: flex; gap: 14px; padding: 11px 0; border-top: 1px solid #f5f0e71f; color: #aaa89f; font-size: 12px; line-height: 1.35; }
+.scroll-film .sf-steps b { color: #8a826e; font-weight: 400; font-variant-numeric: tabular-nums; }
+.scroll-film .sf-steps li[aria-current="step"], .scroll-film .sf-steps li[aria-current="step"] b { color: #fdd224; }
+.scroll-film .sf-view { margin: 0; min-width: 0; }
+.scroll-film .sf-picture { position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden; border: 1px solid #fdd22436; border-radius: 4px; background: #191e26; }
+.scroll-film .sf-picture > :is(video,img) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
+.scroll-film .sf-picture video { opacity: 0; }
+.scroll-film[data-ready] .sf-picture video { opacity: 1; }
+.scroll-film .sf-caption { display: flex; justify-content: space-between; gap: 18px; margin: 16px 0 13px; color: #bfbcb3; font-size: 9px; text-transform: uppercase; letter-spacing: .12em; }
+.scroll-film .sf-percent { color: #fdd224; font-variant-numeric: tabular-nums; }
+.scroll-film .sf-line { height: 1px; background: #f5f0e729; }
+.scroll-film .sf-line span { display: block; height: 100%; background: #fdd224; transform: scaleX(0); transform-origin: left; }
+.scroll-film .sf-instruction { margin: 15px 0 0; color: #aaa89f; font-size: 11px; line-height: 1.5; }
+.scroll-film .sf-instruction a { color: #fdd224; }
+.ed .scroll-film[data-manual], .ed .scroll-film[data-error] { height: auto; }
+.scroll-film[data-manual] .sf-stage, .scroll-film[data-error] .sf-stage { position: relative; top: auto; min-height: 0; padding-block: 64px; }
+.scroll-film[data-manual] .sf-steps, .scroll-film[data-manual] .sf-line, .scroll-film[data-manual] .sf-percent { display: none; }
+@media(max-width:780px) {
+  .ed .scroll-film { padding-inline: 24px; height: calc(100svh + 240svh); }
+  .scroll-film .sf-stage { grid-template-columns: 1fr; align-content: center; gap: 24px; min-height: calc(100svh - var(--navigation-height,72px) - 24px); padding: 20px 0; top: calc(var(--navigation-height,72px) + 12px); }
+  .scroll-film .sf-copy h2 { font-size: clamp(34px,9vw,46px); max-width: 17ch; }
+  .scroll-film .sf-kicker { margin-bottom: 12px; font-size: 9px; }
+  .scroll-film .sf-description { margin: 15px 0 17px; font-size: 12px; max-width: 43ch; }
+  .scroll-film .sf-steps { grid-template-columns: repeat(4,1fr); gap: 8px; }
+  .scroll-film .sf-steps li { flex-direction: column; gap: 5px; font-size: 9px; padding-top: 9px; }
+  .scroll-film .sf-caption { font-size: 8px; gap: 8px; margin-top: 12px; }
+  .scroll-film .sf-instruction { font-size: 10px; margin-top: 12px; }
+}
+@media(max-height:600px) and (min-width:781px) {
+  .scroll-film .sf-copy h2 { font-size: 36px; }
+  .scroll-film .sf-description { font-size: 12px; margin-block: 12px; }
+  .scroll-film .sf-steps li { padding-block: 6px; font-size: 10px; }
+}

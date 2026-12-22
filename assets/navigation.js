@@ -414,12 +414,15 @@
       mid.innerHTML = `<span class="gx-rs-num font-serif">${num}</span><span class="gx-rs-rule"></span>`;
       title.after(mid);
     });
-    // 3D villa home tour in the hero, walked on scroll (hero-house.js, Three.js).
+    // 3D villa tour in the hero, walked on scroll (hero-house.js). The page loader
+    // starts it early; from here on it may change the hero.
+    root.dataset.gxHero = "1";
+    dispatchEvent(new Event("gx:hero"));
     if (!document.querySelector('script[src^="/assets/hero-house.js"]')) {
-      const room3d = document.createElement("script");
-      room3d.type = "module";
-      room3d.src = "/assets/hero-house.js?v=16";
-      document.body.append(room3d);
+      const villa = document.createElement("script");
+      villa.type = "module";
+      villa.src = "/assets/hero-house.js?v=18";
+      document.body.append(villa);
     }
     // 360° walkthrough before the footer (pano.js).
     for (const file of ["/assets/pano.js?v=clean-controls-1", "/assets/ap-steps.js"]) {

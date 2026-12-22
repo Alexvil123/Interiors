@@ -1,0 +1,14 @@
+{
+  "source": "2.mp4",
+  "duration": 10.0,
+  "fps": 24.0,
+  "frames": 240,
+  "variants": {
+    "finished.webp": 254178,
+    "manifest.json": 248,
+    "poster.webp": 105530,
+    "room-original.mp4": 3363284,
+    "room-transformation-mobile.mp4": 5029074,
+    "room-transformation.mp4": 9528422
+  }
+}

@@ -163,8 +163,9 @@ html.gx-hero-3d .hero-image-wrap>:not(.gx-3d-canvas):not(.gx-3d-shade){opacity:0
 @keyframes gx-drip3d{to{top:100%}}
 @media(max-width:767px){.gx-build{left:20px;right:20px;justify-content:space-between;gap:6px;bottom:22px}.gx-build li{flex-direction:column;gap:6px;font-size:9.5px;letter-spacing:.1em}.gx-build-hint{display:none}}
 @media(prefers-reduced-motion:reduce){.gx-build-hint span::after{animation:none}}
-/* The old hero captions do not sit over the 3D room. */
-html.gx-hero-3d main>section:first-child :is(.hero-meta,.hero-bottom){display:none}
+/* The old hero captions do not sit over the 3D room. Hidden, not display:none: the text
+   animation moves every letter through the page root when its element has no box. */
+html.gx-hero-3d main>section:first-child :is(.hero-meta,.hero-meta *,.hero-bottom,.hero-bottom *){visibility:hidden!important}
 /* 3D home tour: room captions */
 .gx-tour-cap{position:absolute;z-index:12;left:clamp(24px,3vw,40px);bottom:calc(clamp(26px,5vh,48px) + 64px);max-width:min(420px,80vw);color:#f5f0e7;pointer-events:none;opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
 .gx-tour-cap.is-on{opacity:1;transform:none}

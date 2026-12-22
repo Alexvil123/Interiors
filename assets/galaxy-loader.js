@@ -60,6 +60,18 @@ html:not(.gx-no-3d) main>section:first-child .hero-image-wrap>:not(.gx-3d-canvas
   // If the 3D hero never starts, bring the photo back.
   setTimeout(() => { if (!root.classList.contains("gx-hero-3d")) root.classList.add("gx-no-3d"); }, 12000);
 
+  // The villa in the hero starts loading at once, behind this loader.
+  for (const file of ["villa-engine", "villa-film", "villa-path"]) {
+    const link = document.createElement("link");
+    link.rel = "modulepreload";
+    link.href = `/assets/${file}.js?v=18`;
+    document.head.append(link);
+  }
+  const villa = document.createElement("script");
+  villa.type = "module";
+  villa.src = "/assets/hero-house.js?v=18";
+  document.head.append(villa);
+
   const start = performance.now();
   const MIN = 1800, MAX = 9000;
   let shown = 0;
