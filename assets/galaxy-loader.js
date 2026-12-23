@@ -10,6 +10,8 @@
   const css = `
 [class*="z-[200]"][class*="bg-[#2A2725]"]{visibility:hidden!important}
 html:not(.gx-no-3d) main>section:first-child{background:#12171f!important}
+html:not(.gx-no-3d) main>section:first-child .hero-image-wrap{background:#12171f url(/assets/3d/villa/poster.webp?v=20) center/cover!important}
+@media(max-aspect-ratio:1/1){html:not(.gx-no-3d) main>section:first-child .hero-image-wrap{background-image:url(/assets/3d/villa/poster-tall.webp?v=20)!important}}
 html:not(.gx-no-3d) main>section:first-child .hero-image-wrap>:not(.gx-3d-canvas):not(.gx-3d-shade),html:not(.gx-no-3d) main>section:first-child :is(.hero-meta,.hero-bottom){opacity:0!important;transition:none!important}
 #g-loader{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:#12171f;color:#f5f0e7;font-family:"Familjen Grotesk",Arial,sans-serif;transition:transform .95s cubic-bezier(.76,0,.24,1)}
 #g-loader .m-orbit{position:relative;width:clamp(96px,11vw,132px);aspect-ratio:1;margin-bottom:clamp(26px,4vh,44px)}
@@ -54,26 +56,34 @@ html:not(.gx-no-3d) main>section:first-child .hero-image-wrap>:not(.gx-3d-canvas
   let pageLoaded = false, appReady = false;
   addEventListener("load", () => { pageLoaded = true; }, {once: true});
   addEventListener("bootloader:complete", () => { appReady = true; }, {once: true});
-  // The 3D hero replaces the old photo: wait for its first frame too.
+  // The 3D hero replaces the old photo: wait for its first frame too. On a slow line a still
+  // picture of the villa (poster.webp) stands in until the tour is there.
   const heroReady = () => !!document.querySelector(".gx-3d-canvas.is-ready") || root.classList.contains("gx-no-3d");
   const ready = () => pageLoaded && heroReady() && (appReady || (document.body && document.body.dataset.bootLoaderComplete === "true"));
-  // If the 3D hero never starts, bring the photo back.
-  setTimeout(() => { if (!root.classList.contains("gx-hero-3d")) root.classList.add("gx-no-3d"); }, 12000);
 
   // The villa in the hero starts loading at once, behind this loader.
   for (const file of ["villa-engine", "villa-film", "villa-path"]) {
     const link = document.createElement("link");
     link.rel = "modulepreload";
-    link.href = `/assets/${file}.js?v=18`;
+    link.href = `/assets/${file}.js?v=20`;
+    document.head.append(link);
+  }
+  for (const file of ["villa.json", "villa-a.dat"]) {
+    const link = document.createElement("link");
+    link.rel = "preload";
+    link.as = "fetch";
+    link.crossOrigin = "anonymous";
+    link.href = `/assets/3d/villa/${file}?v=20`;
     document.head.append(link);
   }
   const villa = document.createElement("script");
   villa.type = "module";
-  villa.src = "/assets/hero-house.js?v=18";
+  villa.onerror = () => root.classList.add("gx-no-3d"); // the 3D hero cannot start: bring the photo back
+  villa.src = "/assets/hero-house.js?v=20";
   document.head.append(villa);
 
   const start = performance.now();
-  const MIN = 1800, MAX = 9000;
+  const MIN = 1800, MAX = 6500;
   let shown = 0;
   const tick = now => {
     const el = now - start;

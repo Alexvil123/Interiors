@@ -65,11 +65,12 @@ export function drape(w, h, pleat = .13, depth = .055, seed = 1) {
 }
 /* Bed cover: flat over the mattress (w along x, d along z) and falling over three sides. */
 export function duvet(w, d, fall, seed = 1) {
-  const nx = 44, nz = 60, ex = w + fall, ez = d + 2 * fall;
+  // The falls hang in folds that begin at the edge of the mattress and deepen towards the hem.
+  const nx = 60, nz = 96, ex = w + fall, ez = d + 2 * fall, fold = (t, n, s) => .62 * Math.sin(t * 19 + n * 6 + s) + .38 * Math.sin(t * 33 + n * 9 + s * 2.7), crease = (a, b) => Math.max(0, 1 - Math.abs(noise(a, b, seed + 11)) * 5) ** 2;
   return grid(nx, nz, (u, v) => {
     const X = u * ex, Z = (v - .5) * ez, ox = Math.max(0, X - w), oz = Math.max(0, Math.abs(Z) - d / 2), sz = Math.sign(Z), R = .07, drop = o => o < R * 1.57 ? [R * Math.sin(o / R), R * (1 - Math.cos(o / R))] : [R, R + (o - R * 1.57)];
     const [ax, dx] = drop(ox), [az, dz] = drop(oz), wave = Math.max(ox, oz) / fall; let x = Math.min(X, w) + ax, z = sz * (Math.min(Math.abs(Z), d / 2) + az), y = -Math.max(dx, dz);
-    const n = fbm(X * 2.2 + seed, Z * 2.2, 3, 4), f = Math.sin(X * 2.3 + Z * 5.1 + n * 7) * .007; y += (.026 * n + f) * (1 - wave); if (oz > .02) z += sz * (.026 * Math.sin(X * 17 + n * 5) * wave + .012); if (ox > .02) x += .026 * Math.sin(Z * 15 + n * 5) * wave + .012;
+    const n = fbm(X * 2.2 + seed, Z * 2.2, 3, 4), f = Math.sin(X * 2.3 + Z * 5.1 + n * 7) * .007; y += (.021 * n + f * .8 + .006 * crease(X * 1.9 + Z * .8, Z * 2.4 - X * .7)) * (1 - wave); if (oz > .02) z += sz * (.021 * fold(X, n, 1.3) * wave ** .8 + .012); if (ox > .02) x += .021 * fold(Z, n, .4) * wave ** .8 + .012;
     return [x, y, z];
   }, ex, ez, true);
 }

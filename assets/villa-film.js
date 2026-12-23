@@ -1,6 +1,6 @@
 /* Galaxy Interiors: the direction of the villa film. For a point in the tour it
    says where the camera stands, what moves, and how the light is graded. */
-import {pathAt, lens, zoneOf, planeOf, BUCKETS} from "./villa-path.js?v=18";
+import {pathAt, lens, zoneOf, planeOf, BUCKETS} from "./villa-path.js?v=20";
 export const clamp01 = x => x < 0 ? 0 : x > 1 ? 1 : x, smooth = x => x * x * (3 - 2 * x), ramp = (p, a, b) => smooth(clamp01((p - a) / (b - a)));
 const K = [], turn = (a, x, z) => { const c = Math.cos(a), s = Math.sin(a); return [c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, x - x * c - z * s, 0, z + x * s - z * c, 1]; }, move = x => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, 0, 0, 1];
 // Grade keys: progress, exposure, bloom, vignette, haze, white balance red green blue, sky light.

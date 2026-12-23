@@ -43,14 +43,15 @@ int trace(vec3 o, vec3 d, inout float t, bool any) {
 vec3 cosine(vec3 n, float r1, float r2) { float a = 6.2831853 * r1, r = sqrt(r2); vec3 u = normalize(abs(n.y) < .9 ? cross(n, vec3(0, 1, 0)) : cross(n, vec3(1, 0, 0))), v = cross(n, u); return normalize(u * cos(a) * r + v * sin(a) * r + n * sqrt(max(0., 1. - r2))); }
 vec3 skyAt(vec3 d) { if (d.y < 0.) return vec3(.02, .018, .02); vec2 uv = vec2(atan(d.z, d.x) / 6.2831853 + .5, pow(asin(min(1., d.y)) / 1.5707963, .55)); return texture(uSky, uv).rgb; }
 vec3 direct(vec3 p, vec3 n, out vec3 wi) {
-  ivec3 c = clamp(ivec3(floor((p - uCMin) / uCS)), ivec3(0), uCN - 1); int ci = c.x + uCN.x * (c.y + uCN.y * c.z); float W = 0., pw = 1., dist = 0.; vec3 pick = vec3(0); wi = n;
-  for (int i = 0; i < 16; i++) {
-    int li = int(texelFetch(uCell, ivec2((ci % 512) * 4 + i / 4, ci / 512), 0)[i % 4]); if (li < 0) break;
+  ivec3 c = clamp(ivec3(floor((p - uCMin) / uCS)), ivec3(0), uCN - 1); int ci = c.x + uCN.x * (c.y + uCN.y * c.z); ivec2 at0 = ivec2((ci % 128) * 16, ci / 128); float W = 0., pw = 1., dist = 0.; vec3 pick = vec3(0); wi = n; int all = int(texelFetch(uCell, at0 + ivec2(15, 0), 0).w), more = all - 16;
+  for (int i = 0; i < 19; i++) {
+    int j = i; float share = 1.; if (i > 15) { if (more < 1) break; if (more < 4) { if (i - 16 >= more) break; } else { j = 16 + min(more - 1, int((float(i - 16) + rnd()) / 3. * float(more))); share = float(more) / 3.; } } if (j >= all) break;
+    int li = int(texelFetch(uCell, at0 + ivec2(j / 4, 0), 0)[j % 4]);
     vec4 a = texelFetch(uLight, ivec2(0, li), 0), b = texelFetch(uLight, ivec2(1, li), 0), I = texelFetch(uLight, ivec2(2, li), 0), e = texelFetch(uLight, ivec2(3, li), 0); int ty = int(a.w); vec3 q = a.xyz; float lobe = 1.;
     if (ty < 2) { float z = rnd() * 2. - 1., f = rnd() * 6.2831853, r = sqrt(1. - z * z); q += b.w * vec3(r * cos(f), z, r * sin(f)); } else if (ty == 2) q += e.xyz * rnd(); else { vec3 f = texelFetch(uLight, ivec2(4, li), 0).xyz; q += e.xyz * (rnd() * 2. - 1.) + f * (rnd() * 2. - 1.); }
     vec3 v = q - p; float d2 = dot(v, v), d = sqrt(d2); v /= d; float cs = dot(v, n); if (cs <= 0.) continue;
     if (ty == 1) lobe = smoothstep(e.w, I.w, dot(-v, b.xyz)); else if (ty >= 2 && dot(b.xyz, b.xyz) > .1) lobe = max(0., dot(-v, b.xyz));
-    vec3 L = I.rgb * lobe * cs / (PI * max(d2, 9e-4 + b.w * b.w)); float w = lum(L); W += w; if (rnd() * W < w) { pick = L; pw = w; wi = v; dist = d; }
+    vec3 L = I.rgb * share * lobe * cs / (PI * max(d2, 9e-4 + b.w * b.w)); float w = lum(L); W += w; if (rnd() * W < w) { pick = L; pw = w; wi = v; dist = d; }
   }
   if (W <= 0.) return vec3(0); float t = dist - .012; if (t > 0. && trace(p, wi, t, true) >= 0) return vec3(0); return pick * (W / pw);
 }
@@ -87,7 +88,7 @@ export class Tracer {
     const work = from * few + (n - from) * many; let done = 0;
     for (let b = 0, m = 0; b < n; b += m) { m = Math.min(per, (b < from ? from : n) - b); const spp = b < from ? few : many, H = Math.ceil(m / W), up = (T, a) => { const d = new Float32Array(W * H * 4); d.set(a.subarray(b * 4, (b + m) * 4)); gl.activeTexture(gl.TEXTURE0 + T.u); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, W, H, gl.RGBA, gl.FLOAT, d); }; up(this.P, pos); up(this.N, nor);
       gl.bindFramebuffer(gl.FRAMEBUFFER, this.fb); gl.viewport(0, 0, W, 512); gl.disable(gl.SCISSOR_TEST); for (let i = 0; i < 4; i++) gl.clearBufferfv(gl.COLOR, i, [0, 0, 0, 0]); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.enable(gl.SCISSOR_TEST);
-      for (let s = 0; s < spp;) { for (let y = 0; y < H; y += tile) { const a = performance.now(); gl.scissor(0, y, W, Math.min(tile, H - y)); let k = 0; for (; k < 4 && s + k < spp; k++) { gl.uniform1i(this.uF, s + k); gl.drawArrays(gl.TRIANGLES, 0, 3); } await sync(); const d = performance.now() - a; if (d > 260 && tile > 8) tile >>= 1; else if (d < 90 && tile < 512) tile <<= 1; await new Promise(r => setTimeout(r, Math.min(12, d * .06))); } s += 4; if (performance.now() - last > 4000) { last = performance.now(); note && note((done + m * Math.min(s, spp)) / work, performance.now() - t0); } }
+      for (let s = 0; s < spp;) { for (let y = 0, h; y < H; y += h) { h = tile; const a = performance.now(); gl.scissor(0, y, W, Math.min(h, H - y)); let k = 0; for (; k < 4 && s + k < spp; k++) { gl.uniform1i(this.uF, s + k); gl.drawArrays(gl.TRIANGLES, 0, 3); } await sync(); const d = performance.now() - a; if (d > 260 && tile > 8) tile >>= 1; else if (d < 90 && tile < 512) tile <<= 1; await new Promise(r => setTimeout(r, Math.min(12, d * .06))); } s += 4; if (performance.now() - last > 4000) { last = performance.now(); note && note((done + m * Math.min(s, spp)) / work, performance.now() - t0); } }
       for (const [i, k] of [[0, "lamp"], [1, "ind"], [2, "sky"], [3, "dir"]]) { gl.readBuffer(gl.COLOR_ATTACHMENT0 + i); const d = new Float32Array(W * H * 4); gl.readPixels(0, 0, W, H, gl.RGBA, gl.FLOAT, d); for (let i = 0; i < d.length; i++) d[i] /= spp; out[k].set(d.subarray(0, m * 4), b * 4); }
       done += m * spp;
     }

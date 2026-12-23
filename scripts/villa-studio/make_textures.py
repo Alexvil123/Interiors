@@ -262,15 +262,26 @@ def towers():
     g = mix(wall, pane, edge(u, .17, .9) * edge(v, .2, .86) * ~bal * ~core); recess = mix(np.where(lit[..., None], inside * .55 + .3 * wall, wall * .4), pane, edge(u, .1, .92) * edge(v, .16, .95)); g = mix(g, recess, edge(u, -.1, 1.1) * edge(v, .1, .99) * bal); g = mix(g, wall * 1.15 + .12 * g, ((v > .64) & (v < .97) & bal).astype(np.float32) * .8); g = mix(g, wall * 1.9, ((np.abs(v - .64) < .016) & bal).astype(np.float32))
     c0 = (np.array([.55, .62, .6], np.float32) * (.5 + .5 * (v > .15))[..., None]); g = mix(g, c0 * .8, edge(u, .3, .7) * edge(v, .12, .97) * core); save("towers", np.clip(g, 0, 1) ** (1 / 2.2), q=86)
 
+@tex
 def sign():
-    """Halo-lit brass lettering for the gate wall: alpha is the glow."""
+    """Sign on the gate wall: the logo's own letters, lit from inside, on a dark bronze plate. Drawn in millimetres for the
+    face in villa.js (3.1 x .9 m). Alpha for the engine: .9 and more is solid, .5 to .9 a shadow on the wall."""
     from PIL import ImageDraw, ImageFont
-    W, H = 1024, 256; im = Image.new("L", (W, H), 0); d = ImageDraw.Draw(im); f = ImageFont.truetype("C:/Windows/Fonts/georgia.ttf", 128); g = ImageFont.truetype("C:/Windows/Fonts/segoeui.ttf", 34)
-    x = 0; w = [d.textlength(ch, font=f) + 34 for ch in "GALAXY"]; x = (W - sum(w) + 34) / 2
-    for ch, k in zip("GALAXY", w): d.text((x, 34), ch, font=f, fill=255); x += k
-    w = [d.textlength(ch, font=g) + 22 for ch in "INTERIORS"]; x = (W - sum(w) + 22) / 2
-    for ch, k in zip("INTERIORS", w): d.text((x, 184), ch, font=g, fill=255); x += k
-    a = np.asarray(im, np.float32) / 255; halo = cv2.GaussianBlur(a, (0, 0), 9) * .9 + cv2.GaussianBlur(a, (0, 0), 24) * .9; c = mix(np.broadcast_to(hexc("#ffc27d"), (H, W, 3)), hexc("#e8c57e"), a); save("sign", c, alpha=np.clip(np.maximum(halo * (1 - a), a * .55), 0, 1))
+    W, H = 3100, 900; lin = lambda h: hexc(h) ** 2.2; im = Image.new("L", (W, H), 0); d = ImageDraw.Draw(im)
+    def line(word, cap, y, gap, kern={}):
+        f = ImageFont.truetype("C:/Windows/Fonts/arialbd.ttf", round(cap / .716)); s = f.size; x, at = 0, []
+        for i, ch in enumerate(word): at.append(x); x += d.textlength(ch, font=f) + (gap + kern.get(word[i:i + 2], 0)) * s
+        x0 = (W - (x - gap * s)) / 2; up = f.getbbox("H")[1]
+        for ch, p in zip(word, at): d.text((x0 + p, y - up), ch, font=f, fill=255)
+    line("GALAXY", 400, 134, .05, {"LA": -.05, "AX": -.03, "XY": -.03}); line("INTERIORS", 142, 628, .4)
+    a = np.asarray(im, np.float32) / 255; blur = lambda m, k: cv2.GaussianBlur(m, (0, 0), k); yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    inset = np.minimum.reduce([xx - 40, W - 41 - xx, yy - 36, H - 37 - yy]); plate = np.clip(inset + .5, 0, 1); rnd = np.random.default_rng(4)
+    grain = cv2.GaussianBlur(rnd.normal(0, 1, (H, W)).astype(np.float32), (0, 0), sigmaX=60, sigmaY=1.2); grain /= grain.std()
+    c = lin("#231d18")[None, None] * ((.8 - .5 * yy / H) * (1 + .12 * grain))[..., None]; c = c + lin("#d9b27a") * (np.clip(1 - np.abs(inset - 27) / 4.5, 0, 1) * .3 + np.clip(1 - np.abs(yy - 40) / 4, 0, 1) * .3)[..., None]
+    c = c + lin("#ffcf94") * (blur(a, 14) * .035 + blur(a, 50) * .018)[..., None]; c = c * (1 - a[..., None]) + lin("#ffe9c9") * .62 * a[..., None]
+    drop = np.zeros_like(plate); drop[16:] = plate[:-16]; drop = np.clip(blur(drop, 9), 0, 1) * .7; t = np.clip(drop, 0, 1); t = .5 - np.sin(np.arcsin(1 - 2 * t) / 3); al = np.where(plate > 0, .5 + .5 * plate, .5 + .4 * t); al = np.maximum(al, .5 + .4 * t); p = c * plate[..., None] * al[..., None]
+    p, al = (cv2.resize(v.astype(np.float32), (1024, 512), interpolation=cv2.INTER_AREA) for v in (p, al)); save("sign", np.clip(p / al[..., None], 0, 1) ** (1 / 2.2), alpha=al, q=96)
+    os.makedirs(os.path.join(OUT, "s"), exist_ok=True); im = Image.open(os.path.join(OUT, "sign_c.webp")); im.resize((512, 512), Image.LANCZOS).save(os.path.join(OUT, "s", "sign_c.webp"), quality=94, method=6)
 def pack(model, mat, size=512, alpha=False):
     p = os.path.join(ROOT, "assets", "3d", "models", model, "textures", mat); c = Image.open(p + "_diff_1k.webp"); n = np.asarray(Image.open(p + "_nor_gl_1k.webp").convert("RGB"), np.float32) / 255 * 2 - 1; a = p + ("_arm_1k.webp" if os.path.exists(p + "_arm_1k.webp") else "_rough_1k.webp"); r = np.asarray(Image.open(a).convert("RGB"), np.float32)[..., 1] / 255
     if r.shape != n.shape[:2]: r = cv2.resize(r, n.shape[1::-1])

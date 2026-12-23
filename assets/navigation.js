@@ -416,12 +416,12 @@
     });
     // 3D villa tour in the hero, walked on scroll (hero-house.js). The page loader
     // starts it early; from here on it may change the hero.
-    root.dataset.gxHero = "1";
+    window.gxHero = root.dataset.gxHero = "1";
     dispatchEvent(new Event("gx:hero"));
     if (!document.querySelector('script[src^="/assets/hero-house.js"]')) {
       const villa = document.createElement("script");
       villa.type = "module";
-      villa.src = "/assets/hero-house.js?v=18";
+      villa.src = "/assets/hero-house.js?v=20";
       document.body.append(villa);
     }
     // 360° walkthrough before the footer (pano.js).

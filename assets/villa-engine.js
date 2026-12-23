@@ -156,7 +156,9 @@ in vec3 vW, vC; centroid in vec3 vN; in vec2 vU; in float vI; uniform sampler2DA
 void main() { int vM = int(vI + .5) * 6; vec4 tint = mt[vM], m0 = mt[vM + 1], m2 = mt[vM + 3], em = mt[vM + 4], m3 = mt[vM + 5]; vec4 C = texture(tC, vec3(vU, max(tint.w, 0.))); if (tint.w < 0.) C = vec4(1);
   float k = (m3.z > 2.5 ? on.w : lampK(vW)) * (1. + m3.y * .22 * sin(eye.w * 11. + vW.x * 9.) * sin(eye.w * 7.3 + vW.z * 5.)), dist = length(eye.xyz - vW);
 #ifdef DECAL
-  o = vec4(sq(C.rgb * C.a * (m2.y * k + .02)), smoothstep(.5, .9, C.a) * .9);
+  // The sign has to stay readable from the street: many fine samples across every pixel, instead of one blurred one.
+  vec2 gx = dFdx(vU) * .7, gy = dFdy(vU) * .7; C = vec4(0); for (int i = 0; i < 16; i++) { vec4 s = textureGrad(tC, vec3(vU + gx * (float(i & 1) * .5 - .25) + gy * (float(i >> 1) * .125 - .4375), tint.w), gx * .5, gy * .125); C += vec4(s.rgb * s.a, s.a) * .0625; }
+  o = vec4(sq(C.rgb * (m2.y * k + .02 + sky.rgb * .3)), smoothstep(.5, .9, C.a));
 #else
   vec3 V = (eye.xyz - vW) / dist; float nv = abs(dot(normalize(vN), V)); vec3 c = em.rgb * vC * C.rgb * k * (1. - m0.z + m0.z * nv * nv); o = vec4(sq(mix(fog.rgb, c + .012, exp(-dist * fog.w * .5))), 1);
 #endif
@@ -166,7 +168,9 @@ in vec3 vW, vC; centroid in vec3 vN; in vec2 vU; in float vI;` + ENV + `
 layout(location=0) out vec4 o;
 void main() { int vM = int(vI + .5) * 6; vec4 tint = mt[vM], m0 = mt[vM + 1], m2 = mt[vM + 3]; vec3 V = normalize(eye.xyz - vW), N = normalize(vN); if (dot(N, V) < 0.) N = -N; float nv = max(dot(N, V), .02);
   if (m2.z > .5) { float a = vW.x * 114.24; N = normalize(N + vec3(cos(a) * .7, 0, 0)); }
-  float F = .04 + .96 * pow(1. - nv, 5.); vec3 e = env(vW, reflect(-V, N), m0.x); o = vec4(sq(e * min(1., F * 1.5) + tint.rgb * .0015), min(.9, F + (m2.z > .5 ? .28 : .035))); }`;
+  float F = .04 + .96 * pow(1. - nv, 5.); vec3 e = env(vW, reflect(-V, N), m0.x); float a0 = min(.9, F + (m2.z > .5 ? .28 : .035));
+  // Until the rooms have loaded (on.z), the windows of the front are dark: nobody is home yet.
+  float shut = (1. - on.z) * step(1.2, vW.z) * step(vW.z, 2.5); o = vec4(sq(e * min(1., F * 1.5) + tint.rgb * .0015 + vec3(.013, .012, .016) * shut), mix(a0, 1., shut)); }`;
 const FS_WATER = COMMON + `
 in vec3 vW, vC; centroid in vec3 vN; in vec2 vU; centroid in vec2 vU2; in float vI; uniform sampler2DArray tN; uniform sampler2D tR, tL, tS;` + ENV + `
 layout(location=0) out vec4 o;
@@ -188,18 +192,21 @@ out vec2 uv; void main() { uv = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); g
 const FS_SKY = COMMON + `
 in vec2 uv; uniform sampler2D tB; uniform vec3 uX, uY, uZ; layout(location=0) out vec4 o;
 float h3(vec3 p) { p = fract(p * .3183099 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h3(vec3(i, 1)), h3(vec3(i + vec2(1, 0), 1)), f.x), mix(h3(vec3(i + vec2(0, 1), 1)), h3(vec3(i + 1., 1)), f.x), f.y); }
 void main() { vec3 d = normalize(uZ + uX * (uv.x * 2. - 1.) + uY * (uv.y * 2. - 1.)); float el = max(d.y, .0015); vec2 q = vec2(atan(d.z, d.x) / 6.2831853 + .5 + .012 * sin(eye.w * .03), pow(asin(min(1., el)) / 1.5707963, .55));
   vec2 gx = dFdx(q), gy = dFdy(q); gx.x -= floor(gx.x + .5); gy.x -= floor(gy.x + .5); vec3 c = textureGrad(tB, q, gx, gy).rgb * 1.6; float n = sky.w, open = smoothstep(.85, .5, c.r / max(c.b, .001));
   vec3 night = mix(vec3(.052, .062, .1), vec3(.008, .012, .03), smoothstep(0., .5, el)) + c * .1 + vec3(.05, .026, .012) * exp(-el * 14.); c = mix(c, night, n);
   if (n > .02) { vec3 g = d * 190., i = floor(g); float s = h3(i), r = length(fract(g) - .5); c += n * n * open * step(.9965, s) * smoothstep(.32, .0, r) * (.4 + 1.8 * fract(s * 911.)) * smoothstep(.02, .3, el) * (.75 + .25 * sin(eye.w * 2. + s * 900.));
-    vec3 m = normalize(vec3(-.5, .32, -.74)); float a = dot(d, m); c += n * (smoothstep(.99965, .9998, a) * vec3(2.3, 2.2, 1.9) * (.8 + .2 * h3(floor(d * 900.))) + .05 * pow(max(a, 0.), 500.) + .012 * pow(max(a, 0.), 40.)); }
+    vec3 m = normalize(vec3(-.5, .32, -.74)); float a = dot(d, m); c += n * (.05 * pow(max(a, 0.), 500.) + .012 * pow(max(a, 0.), 40.));
+    // The moon is a ball with dark seas, a few bright craters and a softer edge.
+    if (a > .9996) { vec3 e = normalize(cross(m, vec3(0, 1, 0))); vec2 k = vec2(dot(d, e), dot(d, cross(e, m))) / .0215; float z = sqrt(max(0., 1. - dot(k, k))); vec2 b = k / (.62 + .38 * z); float sea = smoothstep(.4, .66, .62 * vn(b * 1.9 + 4.3) + .28 * vn(b * 4.3 + 9.1) + .1 * vn(b * 10.)); c = mix(c, vec3(1.25, 1.18, 1.03) * mix(1., .42, sea) * (.62 + .38 * z) * (.86 + .28 * vn(b * 17.)), n * smoothstep(.0, .22, z)); } }
   o = vec4(sq(d.y < 0. ? mix(c, fog.rgb, min(1., -d.y * 9.)) : c), 1); }`;
 // A small flock crosses the evening sky behind the house, flapping and gliding.
 const VS_BIRD = COMMON + `
 const vec2 B[15] = vec2[](vec2(0, .15), vec2(0, -.13), vec2(.46, .19), vec2(.46, .19), vec2(0, -.13), vec2(.45, -.07), vec2(.46, .19), vec2(.45, -.07), vec2(1, -.05), vec2(0, .38), vec2(0, -.34), vec2(.06, .08), vec2(0, -.3), vec2(0, -.52), vec2(.1, -.48));
 void main() {
   int k = gl_VertexID % 30, j = k % 15; float i = float(gl_VertexID / 30), t = eye.w, s = mod(t * .042 + .2, 2.6) - .2; vec3 h = fract(sin(vec3(i * 12.99 + 1., i * 78.2 + 2., i * 37.7 + 3.)) * 43758.5);
-  vec3 c = vec3(mix(-88., 88., s), 45. + 7. * s + 1.4 * sin(t * .4), -104.) + vec3((h.x - .5) * 34., (h.y - .5) * 10. + sin(t * .7 + i * 2.1) * .8, (h.z - .5) * 24.);
+  vec3 c = vec3(mix(-88., 88., s), 54. + 6. * s + 1.4 * sin(t * .4), -104.) + vec3((h.x - .5) * 34., (h.y - .5) * 10. + sin(t * .7 + i * 2.1) * .8, (h.z - .5) * 24.);
   float f = sin(t * (7. + 2.5 * h.z) + i * 1.9) * mix(.22, 1., smoothstep(-.4, .4, sin(t * .55 + i * 2.7))) * .8 + .1, g = f * 1.25 - .3; vec2 b = B[j];
   vec2 w = b.x < .3 ? vec2(b.x, 0) : b.x < .7 ? .46 * vec2(cos(f), sin(f)) : .46 * vec2(cos(f), sin(f)) + .54 * vec2(cos(g), sin(g)); vec3 d = normalize(vec3(1, .06, .5)), r = normalize(vec3(-d.z, 0, d.x));
   gl_Position = VP * vec4(c + (d * b.y + r * w.x * (k < 15 ? 1. : -1.) + vec3(0, w.y, 0)) * (1.05 + .3 * h.x), 1); }`;
@@ -393,7 +400,7 @@ export async function createVilla(canvas, opt = {}) {
   function sky(V, P) { const S = progs.SKY; gl.useProgram(S.p); const a = 1 / P[0], b = 1 / P[5], F = V.z.map((v, i) => -v + V.x[i] * P[8] * a + V.y[i] * P[9] * b); gl.uniform3f(S.u.uX, V.x[0] * a, V.x[1] * a, V.x[2] * a); gl.uniform3f(S.u.uY, V.y[0] * b, V.y[1] * b, V.y[2] * b); gl.uniform3f(S.u.uZ, ...F); bind(8, skyT.t); gl.bindVertexArray(empty); gl.depthMask(false); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.depthMask(true); }
   /* q: {V, P, eye, time, sky, night, on, far, fogc, fog, env, plane, mirror(bool), bucket, dyn, w, h, zone, zones} */
   function scene(q) {
-    const VP = mul(q.P, q.V.m); FR.set(VP, 0); for (let i = 0; i < 4; i++) FR.set(q.dyn && q.dyn[i] || ID, 16 + i * 16); FR.set([...q.eye, q.time, ...q.sky, q.night, q.on, .32, 1, q.far ?? 1, 1 / q.w, 1 / q.h, q.plane ?? 0, q.mirror || q.plane === undefined ? 0 : 1, ...q.fogc, q.fog, q.env ?? 1, q.squeeze ?? 1, q.glow || 0, q.mirror ? 0 : q.bias || 0], 80);
+    const VP = mul(q.P, q.V.m); FR.set(VP, 0); for (let i = 0; i < 4; i++) FR.set(q.dyn && q.dyn[i] || ID, 16 + i * 16); FR.set([...q.eye, q.time, ...q.sky, q.night, q.on, .32, q.rooms ?? 1, q.far ?? 1, 1 / q.w, 1 / q.h, q.plane ?? 0, q.mirror || q.plane === undefined ? 0 : 1, ...q.fogc, q.fog, q.env ?? 1, q.squeeze ?? 1, q.glow || 0, q.mirror ? 0 : q.bias || 0], 80);
     gl.bindBuffer(gl.UNIFORM_BUFFER, frameUBO); gl.bufferSubData(gl.UNIFORM_BUFFER, 0, FR); gl.bindBufferBase(gl.UNIFORM_BUFFER, 0, frameUBO); gl.bindBufferBase(gl.UNIFORM_BUFFER, 2, matUBO); bind(0, arr.c, gl.TEXTURE_2D_ARRAY); bind(1, arr.n, gl.TEXTURE_2D_ARRAY); bind(5, q.mirror ? null : RT.mir.t);
     gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true); gl.disable(gl.BLEND); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); gl.frontFace(q.flip ? gl.CW : gl.CCW);
     const PL = planes(VP), key = q.mirror ? "visR" : "vis", list = [], glassy = [], garden = d => d.z === "ext" || d.z === "far"; for (const d of draws) { if (!d.on || q.mirror && (!d.lite || d.blend) || q.zones && !q.zones.includes(d.z)) continue; if (q.bucket >= 0 && !d[key][Math.min(d[key].length - 1, q.bucket)]) continue; if (!seen(PL, d)) continue; (d.blend ? glassy : list).push(d); }
