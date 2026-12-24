@@ -4,10 +4,10 @@
    room, past the kitchen, up the stone stair, into the bedroom and out over the garden.
    villa-engine.js draws it, villa-film.js directs the camera. The villa itself was
    modelled and lit ahead of time in scripts/villa-studio. */
-import {createVilla} from "/assets/villa-engine.js?v=20";
-import {shotAt, clamp01, smooth} from "/assets/villa-film.js?v=20";
+import {createVilla} from "/assets/villa-engine.js?v=21";
+import {shotAt, clamp01, smooth} from "/assets/villa-film.js?v=21";
 
-const VER = "20", root = document.documentElement; let hero = null, wrap = null;
+const VER = "21", root = document.documentElement; let hero = null, wrap = null;
 
 const ROOMS = [
   ["Arrival", "An evening welcome", "Lit stone, teak and still water at the gate."],
@@ -31,12 +31,12 @@ const CSS = `
 .gx-build li{color:#f5f0e7d9;text-shadow:0 1px 10px #0d1118cc}
 @media(max-width:767px){.gx-3d-shade{background:linear-gradient(180deg,#12171fa6 0%,#12171f4d 34%,#12171f00 56%),linear-gradient(0deg,#12171fa6 0%,#12171f00 24%)}.gx-3d-foot{height:44svh;background:linear-gradient(0deg,#0d1118e0 0%,#0d111899 45%,#0d111800 100%)}}`;
 
-// No WebGL 2, or something failed to load: the hero goes back to its photo.
+// No WebGL 2, or the files cannot be had at all: the still picture of the villa stays (galaxy-loader.js shows it).
 const parts = [];
 function giveUp() {
   parts.splice(0).forEach(el => el.remove()); root.classList.remove("gx-hero-3d", "gx-hero-tour"); root.style.removeProperty("--gx-3d-scroll");
-  // React may reset the classes of <html> while it starts up: keep the photo switched on.
-  const photo = () => { if (!root.classList.contains("gx-no-3d")) root.classList.add("gx-no-3d"); }; photo(); new MutationObserver(photo).observe(root, {attributes: true, attributeFilter: ["class"]});
+  // React may reset the classes of <html> while it starts up: set this one again.
+  const mark = () => { if (!root.classList.contains("gx-3d-still")) root.classList.add("gx-3d-still"); }; mark(); new MutationObserver(mark).observe(root, {attributes: true, attributeFilter: ["class"]});
   const t = hero && hero.querySelector(".hero-content > div"); if (t) t.style.opacity = t.style.pointerEvents = ""; dispatchEvent(new Event("resize"));
 }
 

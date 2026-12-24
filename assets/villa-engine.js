@@ -333,7 +333,10 @@ export async function createVilla(canvas, opt = {}) {
 
   // ---------- Textures ----------
   const jobs = [], job = f => new Promise((r, x) => jobs.push(() => { if (lost) return r(); try { r(f()); } catch (e) { x(e); } })); let total = 0, done = 0; const count = p => { total++; return p.then(v => { done++; return v; }); };
-  const bitmap = async (url, o) => { const r = await fetch(base + url + ver); if (!r.ok) throw new Error(url); return createImageBitmap(await r.blob(), {premultiplyAlpha: "none", colorSpaceConversion: "none", ...o}); };
+  // A busy server or a weak line drops a request now and then, and one lost picture must not cost the visitor the
+  // whole tour: ask again, a little later each time, for about half a minute.
+  const get = async (url, read) => { for (let i = 0; ; i++) { let gone = false; try { const r = await fetch(base + url + ver); gone = r.status === 404 || r.status === 410; if (!r.ok) throw new Error(url + " " + r.status); return await read(r); } catch (e) { if (gone || i > 7) throw e; } await new Promise(r => setTimeout(r, Math.min(8e3, 250 * 2 ** i) * (.7 + .6 * Math.random()))); } };
+  const bitmap = (url, o) => get(url, async r => createImageBitmap(await r.blob(), {premultiplyAlpha: "none", colorSpaceConversion: "none", ...o}));
   const bind = (u, t, target = gl.TEXTURE_2D) => { gl.activeTexture(gl.TEXTURE0 + u); gl.bindTexture(target, t); };
   const raw = () => { gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); };
   const filter = (T, min, clamp) => { gl.texParameteri(T, gl.TEXTURE_MIN_FILTER, min); gl.texParameteri(T, gl.TEXTURE_MAG_FILTER, gl.LINEAR); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(T, k, clamp ? gl.CLAMP_TO_EDGE : gl.REPEAT); };
@@ -364,7 +367,7 @@ export async function createVilla(canvas, opt = {}) {
   const wide = (r, o, n, st, big) => { const a = big ? new Uint32Array(n * st) : new Uint16Array(n * st), pl = big ? 4 : 2; for (let k = 0, p = o; k < st; k++, p += n * pl) { let v = 0; for (let i = 0, j = k; i < n; i++, j += st) { let d = r[p + i] | r[p + n + i] << 8; if (big) d |= r[p + 2 * n + i] << 16 | r[p + 3 * n + i] << 24; a[j] = v = v + (d >>> 1 ^ -(d & 1)) | 0; } } return new Uint8Array(a.buffer); };
   const narrow = (r, o, n, st) => { const a = new Uint8Array(n * 4); for (let k = 0, p = o; k < st; k++, p += n) { let v = 0; for (let i = 0, j = k; i < n; i++, j += 4) a[j] = v = v + r[p + i] & 255; } return a; };
   async function pack(name) {
-    const r = await fetch(base + name + ".dat" + ver); if (!r.ok) throw new Error(name); let b = await r.arrayBuffer(); mark(name + " fetched"); const h = new Uint8Array(b, 0, 2); if (h[0] === 31 && h[1] === 139) b = await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+    let b = await get(name + ".dat", r => r.arrayBuffer()); mark(name + " fetched"); const h = new Uint8Array(b, 0, 2); if (h[0] === 31 && h[1] === 139) b = await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
     const n0 = new Uint32Array(b, 0, 2)[1], J = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 8, n0))), R = new Uint8Array(b, 8 + n0), F = gl.FLOAT, U8 = gl.UNSIGNED_BYTE, S8 = gl.BYTE, U16 = gl.UNSIGNED_SHORT, S16 = gl.SHORT; mark(name + " unpacked"); let t0 = performance.now(); const mine = [];
     const attr = (l, n, t, norm, div = 0) => { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n, t, norm, 0, 0); if (div) gl.vertexAttribDivisor(l, div); }, buf = (data, target = gl.ARRAY_BUFFER) => { gl.bindBuffer(target, gl.createBuffer()); gl.bufferData(target, data, gl.STATIC_DRAW); };
     for (const e of [...J.g, ...J.i]) {
@@ -442,7 +445,7 @@ export async function createVilla(canvas, opt = {}) {
   // ---------- Loading ----------
   // Before the first picture everything loads at full speed; afterwards a few milliseconds per frame.
   let busy = true, early = true; const pump = ms => { const t = performance.now(); while (jobs.length && performance.now() - t < ms) jobs.shift()(); }, spin = () => { if (lost) return; pump(early ? 24 : 6); if (busy || jobs.length) early || document.hidden ? setTimeout(spin, early ? 1 : 16) : requestAnimationFrame(spin); };
-  const outside = (async () => { skyT = plain(`tex/${phone ? "sky_s" : "sky"}.webp`, {srgb: true, flip: true, mips: true, wrap: true}); const r = await fetch(base + "villa.json" + ver); if (!r.ok) throw new Error("villa.json"); table(await r.json()); await Promise.all([linked(), part("villa-a", "a"), skyT.job]); early = false; })();
+  const outside = (async () => { skyT = plain(`tex/${phone ? "sky_s" : "sky"}.webp`, {srgb: true, flip: true, mips: true, wrap: true}); table(await get("villa.json", r => r.json())); await Promise.all([linked(), part("villa-a", "a"), skyT.job]); early = false; })();
   const inside = outside.then(() => part("villa-b", "b")); inside.then(() => { busy = false; }, () => { busy = false; }); spin();
   return {gl, card, RT, render, warm, scene, resize, outside, inside, stats, draws, progs, arr, target, depth, fillCube, cubes, bind, get size() { return [W, H]; }, get progress() { return total ? done / total : 0; }, get lost() { return lost; }, get gpu() { return gpu; }};
 }
