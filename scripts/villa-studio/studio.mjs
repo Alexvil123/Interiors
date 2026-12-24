@@ -12,9 +12,10 @@ import {fileURLToPath} from "node:url";
 import {launch, sleep} from "./cdp.mjs";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", ".."), OUT = join(ROOT, "output", "villa-bake");
 const MIME = {".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".gltf": "model/gltf+json", ".webp": "image/webp", ".avif": "image/avif", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".woff2": "font/woff2"};
-export function serve(port = 0) {
+// hook(name, data) may take a file before it is written: true means it is done with it.
+export function serve(port = 0, hook = null) {
   return new Promise(res => { const s = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split("?")[0]);
-    if (q.method === "POST" && u.startsWith("/__save/")) { const parts = []; q.on("data", d => parts.push(d)); q.on("end", () => { mkdirSync(OUT, {recursive: true}); writeFileSync(join(OUT, u.slice(8).replace(/[^\w.-]/g, "_")), Buffer.concat(parts)); r.end("ok"); }); return; }
+    const to = q.method !== "POST" ? "" : u.startsWith("/__save/") ? OUT : u.startsWith("/__film/") ? join(ROOT, "output", "villa-film") : ""; if (to) { const parts = []; q.on("data", d => parts.push(d)); q.on("end", async () => { const b = Buffer.concat(parts), n = u.slice(8).replace(/[^\w.-]/g, "_"); if (hook && await hook(n, b)) return r.end("ok"); mkdirSync(to, {recursive: true}); writeFileSync(join(to, n), b); r.end("ok"); }); return; }
     let f = normalize(join(ROOT, u)); if (!f.startsWith(normalize(ROOT))) { r.statusCode = 403; return r.end(); } try { if (statSync(f).isDirectory()) f = join(f, "index.html"); const st = statSync(f); r.setHeader("content-type", MIME[extname(f)] || "application/octet-stream"); r.setHeader("content-length", st.size); createReadStream(f).pipe(r); } catch { r.statusCode = 404; r.end("not found"); } }); s.listen(port, "127.0.0.1", () => res({port: s.address().port, close: () => s.close()})); });
 }
 if (process.argv[2] === "bake") {

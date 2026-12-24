@@ -100,8 +100,8 @@ export class Book {
   }
   inst(proto, mat, list, q = {}) { this.insts.push({g: proto, mat, list, zone: q.zone || this.zone, cast: q.cast !== false, dyn: q.dyn || null, up: !!q.up}); }
   // ---- Lights: c is a colour, I the intensity ----
-  sph(p, r, I, c) { this.lights.push({t: 0, p, r, d: [0, -1, 0], c: c.map(v => v * I), a: 0, b: 0, e: [0, 0, 0], zone: this.zone}); }
-  spot(p, d, deg, I, c, soft = .35, r = .03) { const l = Math.hypot(...d), o = deg * Math.PI / 360; this.lights.push({t: 1, p, r, d: d.map(v => v / l), c: c.map(v => v * I), a: Math.cos(o * (1 - soft)), b: Math.cos(o), e: [0, 0, 0], zone: this.zone}); }
-  seg(a, b, d, I, c) { const L = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), n = Math.max(1, Math.round(L / 1.6)); for (let i = 0; i < n; i++) { const p = a.map((v, k) => v + (b[k] - v) * i / n), e = a.map((v, k) => (b[k] - v) / n), l = d ? Math.hypot(...d) : 1; this.lights.push({t: 2, p, r: .006, d: d ? d.map(v => v / l) : [0, 0, 0], c: c.map(v => v * I * L / n), a: 0, b: 0, e, zone: this.zone}); } }
-  rect(p, u, v, d, I, c) { this.lights.push({t: 3, p, r: .01, d, c: c.map(x => x * I), a: 0, b: 0, e: u, f: v, zone: this.zone}); }
+  sph(p, r, I, c) { this.lights.push({t: 0, p, r, d: [0, -1, 0], c: c.map(v => v * I), a: 0, b: 0, e: [0, 0, 0], zone: this.zone, k: this.kind}); }
+  spot(p, d, deg, I, c, soft = .35, r = .03) { const l = Math.hypot(...d), o = deg * Math.PI / 360; this.lights.push({t: 1, p, r, d: d.map(v => v / l), c: c.map(v => v * I), a: Math.cos(o * (1 - soft)), b: Math.cos(o), e: [0, 0, 0], zone: this.zone, k: this.kind}); }
+  seg(a, b, d, I, c) { const L = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), n = Math.max(1, Math.round(L / 1.6)); for (let i = 0; i < n; i++) { const p = a.map((v, k) => v + (b[k] - v) * i / n), e = a.map((v, k) => (b[k] - v) / n), l = d ? Math.hypot(...d) : 1; this.lights.push({t: 2, p, r: .006, d: d ? d.map(v => v / l) : [0, 0, 0], c: c.map(v => v * I * L / n), a: 0, b: 0, e, zone: this.zone, k: this.kind}); } }
+  rect(p, u, v, d, I, c) { this.lights.push({t: 3, p, r: .01, d, c: c.map(x => x * I), a: 0, b: 0, e: u, f: v, zone: this.zone, k: this.kind}); }
 }

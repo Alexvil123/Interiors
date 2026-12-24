@@ -1,37 +1,42 @@
-/* Galaxy Interiors: the 3D villa tour in the home hero.
-   A modern villa at dusk. Its lights come on when the page opens; scrolling walks
-   the camera from the street through the gate and the front door, around the living
-   room, past the kitchen, up the stone stair, into the bedroom and out over the garden.
-   villa-engine.js draws it, villa-film.js directs the camera. The villa itself was
-   modelled and lit ahead of time in scripts/villa-studio. */
-import {createVilla} from "/assets/villa-engine.js?v=21";
-import {shotAt, clamp01, smooth} from "/assets/villa-film.js?v=21";
+/* Galaxy Interiors: the villa tour in the home hero.
+   A villa at dusk. Its lights come on when the page opens; scrolling walks the camera from the street
+   through the gate and the front door, around the living room, past the kitchen, up the stone stair,
+   into the bedroom and out over the garden. The tour is a film that was calculated ahead of time with
+   real light (scripts/villa-studio); villa-cine.js plays it, bound to the scroll. */
+import {createFilm} from "/assets/villa-cine.js?v=23";
 
-const VER = "21", root = document.documentElement; let hero = null, wrap = null;
+const VER = "23", FILES = "/assets/3d/villa/film/", root = document.documentElement; let hero = null, wrap = null;
+const clamp01 = x => x < 0 ? 0 : x > 1 ? 1 : x, smooth = x => x * x * (3 - 2 * x);
 
 const ROOMS = [
-  ["Arrival", "An evening welcome", "Lit stone, teak and still water at the gate."],
-  ["Living", "The living room", "Travertine, navy velvet and a ring of light."],
-  ["Kitchen", "Kitchen & dining", "Calacatta marble, walnut slats, brass and glass."],
-  ["Upstairs", "The stone stair", "Floating walnut treads, lit step by step."],
-  ["Bedroom", "Master bedroom", "Fluted walnut, soft linen, the balcony at dusk."],
+  ["Arrival", "An evening welcome", "Lit stone, glowing brass and a street still wet with rain."],
+  ["Living", "The living room", "Book-matched marble, ivory boucl\u00e9 and a crown of crystal."],
+  ["Kitchen", "Kitchen & dining", "Gold-veined marble, walnut slats, brass and glass."],
+  ["Upstairs", "The stone stair", "Floating walnut treads beside a fall of crystal."],
+  ["Bedroom", "Master bedroom", "Navy velvet, soft linen, the balcony at dusk."],
   ["Home", "Welcome home", "Every room, designed and built by Galaxy Interiors."]
 ];
-const BOUNDS = [.232, .508, .655, .812, .95, 2]; // where each room ends along the tour
-const ROOM_AT = [0, .47, .6, .75, .905];         // where the room buttons lead
 const TOUR_END = .88;                            // the rest of the scroll holds the last view
-const DOOR = .168;                               // the camera waits at the closed door until the rooms have loaded
+const OPENING = 4.2;                             // seconds until the house is lit
 
 const CSS = `
 .gx-3d-canvas{background:#12171f}
+/* The page would enlarge this box by an eighth on the way down: that blurs the film. The photo behind it is never seen. */
+.gx-hero-3d main>section:first-child .hero-image-wrap{transform:none!important}
+.gx-hero-3d main>section:first-child .hero-image-wrap>:not(.gx-3d-canvas):not(.gx-3d-shade){display:none!important}
+.gx-3d-slides{overflow:hidden}.gx-3d-slides i{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;will-change:transform,opacity}
 .gx-3d-shade{background:linear-gradient(90deg,#12171fb8 0%,#12171f59 26%,#12171f00 52%),linear-gradient(0deg,#12171f8c 0%,#12171f00 26%)}
 .gx-3d-foot{position:absolute;z-index:9;inset:auto 0 0;height:min(56svh,460px);pointer-events:none;opacity:0;transition:opacity .7s;background:radial-gradient(ellipse 74% 100% at 0 100%,#0d1118d9 0%,#0d111880 38%,#0d111800 72%),linear-gradient(0deg,#0d1118b8 0%,#0d111870 70px,#0d111800 170px)}
 .gx-3d-foot.is-on{opacity:1}
-.gx-tour-cap{text-shadow:0 1px 18px #0d1118b3}
+.gx-tour-cap{text-shadow:0 1px 18px #0d1118b3;transform:none}
+.gx-tour-cap p:first-child::after{content:"";display:inline-block;vertical-align:middle;width:72px;height:1px;margin-left:14px;background:linear-gradient(90deg,#fdd224,#fdd22400);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.1s .1s cubic-bezier(.2,.7,.1,1)}
+.gx-tour-cap h2{overflow:hidden;padding-bottom:.14em}.gx-tour-cap h2 span{display:inline-block;transform:translateY(112%);transition:transform 1s calc(.07s*var(--i)) cubic-bezier(.2,.7,.1,1)}
+.gx-tour-cap p:last-child{margin-top:4px;opacity:0;transition:opacity .9s .4s}
+.gx-tour-cap.is-on p:first-child::after,.gx-tour-cap.is-on h2 span{transform:none}.gx-tour-cap.is-on p:last-child{opacity:1}
 .gx-build li{color:#f5f0e7d9;text-shadow:0 1px 10px #0d1118cc}
 @media(max-width:767px){.gx-3d-shade{background:linear-gradient(180deg,#12171fa6 0%,#12171f4d 34%,#12171f00 56%),linear-gradient(0deg,#12171fa6 0%,#12171f00 24%)}.gx-3d-foot{height:44svh;background:linear-gradient(0deg,#0d1118e0 0%,#0d111899 45%,#0d111800 100%)}}`;
 
-// No WebGL 2, or the files cannot be had at all: the still picture of the villa stays (galaxy-loader.js shows it).
+// The files cannot be had at all: the still picture of the villa stays (galaxy-loader.js shows it).
 const parts = [];
 function giveUp() {
   parts.splice(0).forEach(el => el.remove()); root.classList.remove("gx-hero-3d", "gx-hero-tour"); root.style.removeProperty("--gx-3d-scroll");
@@ -45,16 +50,28 @@ const free = window.gxHero || root.dataset.gxHero ? Promise.resolve() : new Prom
 
 async function start() {
   const el = (tag, cls, html) => { const n = document.createElement(tag); n.className = cls; if (html) n.innerHTML = html; parts.push(n); return n; };
-  const phone = innerWidth < 768 || matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 700;
-  let still = matchMedia("(prefers-reduced-motion: reduce)").matches, weak = phone;
+  const phone = innerWidth < 768 || matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 700, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const canvas = document.createElement("canvas"); canvas.className = "gx-3d-canvas"; canvas.setAttribute("aria-hidden", "true"); parts.push(canvas);
 
-  // Quality follows the graphics card; the frame rate fine-tunes it later.
-  const tune = card => { const soft = /swiftshader|llvmpipe|basic render|softpipe/i.test(card); if (soft) still = true; if (/intel|uhd|iris|hd graphics|mali|adreno|powervr/i.test(card) && !/\barc\b/i.test(card)) weak = true; return soft ? {taa: false, msaa: 1, aniso: 1, mirror: .34} : phone ? {msaa: 4, aniso: 3, mirror: .34} : weak ? {msaa: 1, aniso: 2, mirror: .4} : {msaa: 4, aniso: 8, mirror: .5}; };
-  const open = () => createVilla(canvas, {ver: VER, phone, tune, onLost: () => { ready = inside = false; }});
-  let ready = false, inside = false, villa = await open(); await free;
-  if (document.querySelector(".gx-3d-canvas")) return;
-  const SCREENS = still ? 0 : 10;
+  // The film comes in two shapes: wide, and upright for phones.
+  const shape = () => (wrap ? wrap.clientWidth / wrap.clientHeight : innerWidth / innerHeight) < .95 ? "tall" : "wide";
+  let name = shape(), film = null, slides = null, view = canvas, marks = null, tries = 0;
+  const open = async () => { const f = await createFilm(canvas, {name, ver: VER, base: FILES, slots: phone ? 14 : 18, still, onLost: lost, onFail: e => pictures(e).catch(giveUp)}); film = f; marks = f.M.marks; };
+  // No film here: one finished picture for each room instead, changed by the scroll.
+  const pictures = async why => {
+    console.info("Villa tour as pictures:", why && why.message || why); if (film) film.close(); film = null; const r = await fetch(`${FILES}rooms.json?v=${VER}`); if (!r.ok) throw new Error("no pictures of the rooms"); marks = (await r.json())[name];
+    slides = document.createElement("div"); slides.className = "gx-3d-canvas gx-3d-slides"; slides.setAttribute("aria-hidden", "true"); slides.innerHTML = ROOMS.map(() => "<i></i>").join(""); parts.push(slides); if (canvas.isConnected) canvas.replaceWith(slides); view = slides; intro = 1;
+  };
+  // The card or the decoder was taken away (sleep, driver update): build the film again.
+  const lost = () => { if (film) film.close(); film = null; const again = () => { if (++tries > 8) return pictures("the film cannot be played").catch(giveUp); open().then(fit, () => setTimeout(again, 2500)); }; const gl = canvas.getContext("webgl2"); if (gl && gl.isContextLost()) canvas.addEventListener("webglcontextrestored", again, {once: true}); else setTimeout(again, 400); };
+  let intro = still ? 1 : -1;
+  try { if (navigator.connection && navigator.connection.saveData) throw new Error("the visitor saves data"); await open(); } catch (e) { await pictures(e); }
+  let early = true; const warm = () => { if (early && film) { film.aim(covered() ? 0 : film.M.open, 1, 0, true); requestAnimationFrame(warm); } }; warm(); // the first pictures are made ready meanwhile
+  await free; early = false;
+  if (document.querySelector(".gx-3d-canvas")) { if (film) film.close(); return; } // another copy of this script was quicker
+  const SCREENS = still ? 0 : 10, mid = (a, b, t = .5) => marks[a] + (marks[b] - marks[a]) * t;
+  const BOUNDS = [mid("door", "living", .75), mid("sofa", "dining"), mid("kitchen", "hall", .6), mid("stair", "bedroom", .6), mid("bed", "home", .42), 2]; // where each room ends along the tour
+  const ROOM_AT = [0, mid("door", "living", .85), marks.kitchen, marks.stair, marks.bed];                                                              // where the room buttons lead
 
   // ---------- Page ----------
   const css = document.createElement("style"); css.textContent = CSS; parts.push(css);
@@ -68,77 +85,82 @@ async function start() {
   const pill = el("p", "gx-3d-load"), cap = el("div", "gx-tour-cap"), hint = el("p", "gx-build-hint", "<span></span>Scroll to step inside"); for (const n of [pill, cap, hint]) n.setAttribute("aria-hidden", "true");
   if (still) steps.style.display = hint.style.display = "none";
   // React sometimes draws the whole page afresh while it starts up. The tour then moves into the new hero.
-  let title = null, old = "";
+  let title = null, old = "", sized = false; const size = new ResizeObserver(() => { sized = dirty = true; });
   const mount = () => {
     const h = document.querySelector("main > section:first-child"), w = h && h.querySelector(".hero-image-wrap"); if (!w) return false;
     hero = h; wrap = w; title = h.querySelector(".hero-content > div"); old = ""; if (!css.isConnected) document.head.append(css);
-    wrap.prepend(canvas); wrap.append(shade); hero.append(foot, steps, skip, pill, cap, hint);
+    size.disconnect(); size.observe(wrap); wrap.prepend(view); wrap.append(shade); hero.append(foot, steps, skip, pill, cap, hint);
     root.style.setProperty("--gx-3d-scroll", `${SCREENS * 100}svh`); root.classList.remove("gx-no-3d"); root.classList.add("gx-hero-3d", "gx-hero-tour"); requestAnimationFrame(() => dispatchEvent(new Event("resize"))); return true;
   };
   if (!mount()) return;
 
-  // ---------- Size and quality ----------
-  let scale = weak ? .75 : 1, dirty = true, left = 0;
-  const fit = () => { const w = wrap.clientWidth, h = wrap.clientHeight; if (!w || !h) return; const max = !weak ? 3.8e6 : phone ? 1e6 : 1.35e6, k = Math.min(devicePixelRatio || 1, weak ? phone ? 1.6 : 1.25 : 2, Math.sqrt(max / (w * h))); villa.resize(Math.round(w * k), Math.round(h * k)); dirty = true; };
-  addEventListener("resize", fit); fit();
-  // Sixty pictures a second where the graphics card can do it: the picture gets sharper when there is
-  // time to spare and softer when it is late. Where even that is too much, a steady thirty.
-  const low = phone ? .64 : .55; let top = 1, slow = false, hold = 1.2, mean = 16, strikes = 0;
-  const adapt = dt => {
-    if (dt > .2) return; mean += (dt * 1000 - mean) * .1; if ((hold -= dt) > 0) return; hold = .25;
-    const g = villa.gpu, late = g ? g / (slow ? 25 : 11.2) : mean / (slow ? 37 : 19.5), spare = g ? g < (slow ? 20 : 9.4) : mean < (slow ? 34.5 : 17.6);
-    if (late > 1.1) { if (scale > low) { if (!g) top = scale - .03; scale = Math.max(low, scale - (late > 1.5 ? .1 : .05)); } else if (!slow && ++strikes > 5) { slow = true; strikes = 0; hold = 1; } }
-    else if (spare) { strikes = 0; if (scale < top) { scale = Math.min(top, scale + .04); hold = .5; } else if (slow) { slow = false; hold = 1; } else if (top < 1) { top = Math.min(1, top + .02); hold = 2; } }
-  };
+  // ---------- Size ----------
+  // As many pixels as the screen has, but not many more than the film holds.
+  let quality = 1, dirty = true, turned = 0, seen = 0, slow = 0, before = 0;
+  function fit() { const w = wrap.clientWidth, h = wrap.clientHeight; if (!w || !h || !film) return; const M = film.M, r = 1 / Math.max(w / M.w, h / M.h), k = Math.min(Math.max(devicePixelRatio || 1, Math.min(1.5, r * .85)), Math.max(1, r * 1.3), Math.sqrt((phone ? 2.6e6 : 4.6e6) / (w * h))) * quality, W = Math.round(w * k), H = Math.round(h * k); if (film.w !== W || film.h !== H) film.resize(W, H); dirty = true; }
+  // A phone turned on its side gets the other film.
+  const turn = async () => { if (shape() === name || !film && !slides) return; name = shape(); if (slides) return [...slides.children].forEach(el => { delete el.dataset.on; el.style.backgroundImage = ""; }); film.close(); film = null; try { await open(); fit(); } catch (e) { pictures(e).catch(giveUp); } };
+  addEventListener("resize", () => { fit(); clearTimeout(turned); turned = setTimeout(turn, 500); }); fit();
 
   // ---------- Film ----------
   const scrollP = () => SCREENS ? clamp01(scrollY / (SCREENS * innerHeight)) : 0, onScreen = () => scrollY < (SCREENS + 1) * innerHeight && !document.hidden;
   const mouse = {x: 0, y: 0, tx: 0, ty: 0}; addEventListener("pointermove", e => { if (e.pointerType === "mouse") { mouse.tx = e.clientX / innerWidth - .5; mouse.ty = e.clientY / innerHeight - .5; } }, {passive: true});
-  let p = 0, v = 0, fade = 1, cut = false, rooms = 0, lit = still ? 0 : -1, last = 0, clock = 0, roll = 0, yaw = null, rest = 0, room = -2, shown = -2, warmAt = 0;
-  const covered = () => { const g = document.getElementById("g-loader"); return !!g && !g.classList.contains("m-done"); };
-  const WARM = [.25, .3, .36, .45, .5, .56, .62, .68, .73, .79, .84, .9, .93, .97];
+  let p = 0, v = 0, fade = 1, cut = false, clock = 0, last = 0, rest = 0, room = -2, shown = -2, wait = false;
+  function covered() { const g = document.getElementById("g-loader"); return !!g && !g.classList.contains("m-done"); } // once the page loader has gone, the lit house is there and the opening has been missed
+  const place = t => film.M.open + t * (film.M.n - 1); // picture of the film at place t of the tour
 
   const overlay = () => {
-    const sp = scrollP(), t = clamp01((sp - .01) / .05), key = [t.toFixed(2), room, inside, ready, lit > 2.5, sp < .03, sp > .995, inside ? 0 : Math.round(villa.progress * 100)].join(); if (key === old) return; old = key;
+    const sp = scrollP(), t = clamp01((sp - .01) / .05), load = film ? Math.round(film.progress * 100) : 100, key = [t.toFixed(2), room, intro > .6, sp < .03, sp > .995, wait ? load : -1].join(); if (key === old) return; old = key;
     if (title) { title.style.opacity = String(1 - t); title.style.pointerEvents = t > .5 ? "none" : ""; } shade.style.opacity = String(1 - .92 * t); foot.classList.toggle("is-on", t > .5);
     [...steps.children].forEach((li, i) => { li.classList.toggle("is-on", i <= room); li.classList.toggle("is-now", i === Math.min(room, 4)); });
-    hint.style.opacity = lit > 2.5 && sp < .03 ? "1" : "0"; skip.classList.toggle("is-on", t > .5 && sp < .995);
-    const loading = !inside && sp > .02; pill.classList.toggle("is-on", loading); if (loading) pill.textContent = `Furnishing the rooms ${Math.round(villa.progress * 100)}%`;
+    hint.style.opacity = intro > .6 && sp < .03 ? "1" : "0"; skip.classList.toggle("is-on", t > .5 && sp < .995);
+    pill.classList.toggle("is-on", wait && load < 100); if (wait) pill.textContent = `Furnishing the rooms ${load}%`;
     const want = t > .5 ? room : -1; if (want === shown) return; shown = want; cap.classList.remove("is-on"); if (want < 0) return;
-    setTimeout(() => { if (shown !== want) return; const r = ROOMS[want]; cap.innerHTML = `<p>${want < 5 ? `0${want + 1} / 05` : "GALAXY INTERIORS"}</p><h2>${r[1]}</h2><p>${r[2]}</p>`; cap.classList.add("is-on"); }, 260);
+    setTimeout(() => { if (shown !== want) return; const r = ROOMS[want]; cap.innerHTML = `<p>${want < 5 ? `0${want + 1} / 05` : "GALAXY INTERIORS"}</p><h2>${r[1].split(" ").map((w, i) => `<span style="--i:${i}">${w}</span>`).join(" ")}</h2><p>${r[2]}</p>`; void cap.offsetWidth; cap.classList.add("is-on"); }, 320);
   };
 
+  const showSlide = i => { const el = slides.children[i]; if (!el || el.dataset.on) return; el.dataset.on = 1; const im = new Image(); im.onload = () => { if (!im.src.includes(name)) return; el.style.backgroundImage = `url(${im.src})`; el.dataset.on = 2; dirty = true; }; im.onerror = () => setTimeout(() => { delete el.dataset.on; dirty = true; }, 1500); im.src = `${FILES}${name}-room-${i}.webp?v=${VER}`; };
+  const visible = () => view.classList.contains("is-ready");
   const frame = now => {
-    requestAnimationFrame(frame); if (parts.length && !(canvas.isConnected && root.classList.contains("gx-hero-3d"))) mount(); if (!ready || villa.lost || !onScreen()) { last = 0; return; }
-    const gap = last ? (now - last) / 1000 : 1 / 60, W = canvas.width / canvas.height;
-    const goal = clamp01(scrollP() / TOUR_END), target = inside ? goal : Math.min(goal, DOOR), busy = Math.abs(target - p) > 2e-4 || cut || fade < 1 || lit >= 0 && lit < 6 || inside && rooms < 1 || Math.abs(mouse.tx - mouse.x) + Math.abs(mouse.ty - mouse.y) > .004;
-    if (still) { if (dirty) left = 20; if (!left) return; left--; } else { rest = busy ? 0 : rest + gap; if (last && gap < (rest > 2.5 ? weak ? .046 : .03 : slow ? .0285 : 0)) return; } // an even rhythm, and a calmer one while nothing moves
-    const dt = Math.min(.1, gap); last = now; clock += dt; if (busy && !cut) adapt(gap);
+    requestAnimationFrame(frame); if (parts.length && !(view.isConnected && root.classList.contains("gx-hero-3d"))) mount(); if (!film && !slides || !onScreen()) { last = 0; return; }
+    const gap = last ? (now - last) / 1000 : 1 / 60, goal = clamp01(scrollP() / TOUR_END), calm = Math.abs(goal - p) < 2e-3 && v === 0 && !cut && fade === 1 && intro >= 1;
+    if (still) { if (!dirty && visible()) return; } else { rest = calm ? rest + gap : 0; if (last && rest > 1.5 && gap < .03) return; } // while nothing moves, thirty pictures a second are plenty
+    const dt = Math.min(.1, gap); last = now; clock += dt;
+    if (sized) { sized = false; fit(); }
+    // Too slow for a while: fewer pixels. If that does not help, the card was not the reason, and the picture gets its sharpness back.
+    if (!calm && film && gap < .2 && before < 2) { seen++; if (gap > .03) slow++; if (seen >= 100) { const share = slow / seen; seen = slow = 0;
+      if (before && share > before * .7) { quality += .12; before = 2; fit(); } else if (share > .6 && quality > .75) { quality -= .12; before = share; fit(); } } }
 
-    // Lights come on once the page loader has gone.
-    const shown3d = canvas.classList.contains("is-ready"); if (lit < 0 && !covered()) lit = shown3d ? 0 : 60; if (lit >= 0) lit += dt; const it = still ? 9 : Math.max(0, lit - .25), on = still ? 60 : lit < 0 ? -12 : -12 + 44 * smooth(clamp01(it / 3.6));
-    // Long jumps are a film cut; everything else is one smooth move.
-    if (!cut && Math.abs(target - p) > .16) cut = true;
-    if (cut) { fade = Math.max(0, fade - dt / .2); if (fade === 0) { p = target; v = 0; yaw = null; cut = false; } } else { fade = Math.min(1, fade + dt / .45); const w = 2 / .34, x = w * dt, e = 1 / (1 + x + .48 * x * x + .235 * x * x * x), d = Math.max(-.1, Math.min(.1, p - target)), k = (v + w * d) * dt; v = (v - w * k) * e; p = p - d + (d + k) * e; if (Math.abs(target - p) < 1e-5) { p = target; v = 0; } }
-    const m = 1 - Math.exp(-dt * 3); mouse.x += (mouse.tx - mouse.x) * m; mouse.y += (mouse.ty - mouse.y) * m;
+    // The house lights up once the page loader has gone. Whoever scrolls on at once sees it happen faster.
+    if (intro < 0) { if (scrollP() > .003) intro = 1; else if (!covered()) intro = visible() ? 0 : 1; }
+    if (intro >= 0 && intro < 1) intro = Math.min(1, intro + dt / OPENING * (scrollP() > .004 ? 3.2 : 1));
 
-    const s = shotAt(p, W, still ? 9 : clock, {x: mouse.x, y: mouse.y, roll, calm: still}), dx = s.at[0] - s.eye[0], dz = s.at[2] - s.eye[2], a = Math.atan2(dx, dz); if (yaw === null) yaw = a; let turn = a - yaw; turn -= Math.round(turn / 6.2832) * 6.2832; yaw = a; roll += (Math.max(-.028, Math.min(.028, -turn / dt * .035)) - roll) * (1 - Math.exp(-dt * 3.2));
-    // While the lights come on the camera drifts in from the side, low over the wet road.
-    if (!still && p < .06) { const k = (1 - smooth(clamp01(it / 6))) * (1 - p / .06), l = Math.hypot(dx, dz); s.eye[0] += k * (W < 1 ? .9 : 2.1) - dx / l * .6 * k; s.eye[1] -= .36 * k; s.eye[2] -= dz / l * .6 * k; }
-    // The windows stay dark until the rooms behind them are there, then the house lights up.
-    if (inside && rooms < 1) rooms = still || !shown3d ? 1 : Math.min(1, rooms + dt / 1.3); s.rooms = smooth(rooms);
-    s.on = on; s.fade = fade * fade; s.scale = still ? 1 : rest > .6 ? Math.max(scale, weak ? .92 : 1) : scale; villa.render(s); dirty = false;
-    // Behind the loader the tour shows itself at once. A visitor who already looks at the still picture of the
-    // villa gets the tour when its rooms are there, or with the first scroll, and with the lights already on.
-    if (!shown3d && (covered() || inside || scrollP() > .003)) canvas.classList.add("is-ready"); canvas.dataset.scale = s.scale.toFixed(2); canvas.dataset.p = p.toFixed(4);
-    // The rooms are drawn once out of sight, so nothing stutters on the first visit.
-    if (inside && warmAt < WARM.length && !(clock * 12 % 3 | 0)) villa.warm(shotAt(WARM[warmAt++], W, clock));
-    room = BOUNDS.findIndex(b => p < b); overlay();
+    // Long jumps are a film cut; everything else is one smooth move. Where the film is still on its way, the camera waits.
+    let target = intro < 1 ? 0 : goal; if (!cut && Math.abs(target - p) > .16) cut = true;
+    if (cut && fade === 1 && Math.abs(target - p) < .1) cut = false;
+    if (cut) { const there = !film || film.ready(place(target)); wait = !there; if (there || fade < 1) fade = Math.max(0, fade - dt / .22); if (fade === 0 && there) { p = target; v = 0; cut = false; } } // the old view stays until the new one can be shown
+    else {
+      if (film) { const far = (film.reach(place(p), place(target)) - film.M.open) / (film.M.n - 1); wait = Math.abs(far - target) > 1e-3; target = (Math.round(place(clamp01(far))) - film.M.open) / (film.M.n - 1); } // rests on a whole picture
+      fade = Math.min(1, fade + dt / .5); const w = 2 / .34, x = w * dt, e = 1 / (1 + x + .48 * x * x + .235 * x * x * x), d = Math.max(-.1, Math.min(.1, p - target)), k = (v + w * d) * dt; v = (v - w * k) * e; p = p - d + (d + k) * e; if (Math.abs(target - p) < 1e-5) { p = target; v = 0; }
+    }
+    const m = 1 - Math.exp(-dt * 2.6); mouse.x += (mouse.tx - mouse.x) * m; mouse.y += (mouse.ty - mouse.y) * m;
+
+    if (film) {
+      const f = intro < 1 ? Math.max(0, intro) * film.M.open : place(p); film.aim(cut ? place(target) : f, intro < 1 ? 1 : cut ? 0 : Math.abs(v) > 1e-4 ? v : 0, f);
+      // The camera breathes a little and leans after the mouse; the further the view, the wider.
+      const near = still ? 0 : film.M.near[Math.min(film.N - 1, Math.floor(f))], far = Math.max(3, Math.min(15, near * 5)), off = [(mouse.x * .036 + Math.sin(clock * .43) * .0045) * near, (-mouse.y * .018 + Math.sin(clock * .57 + 1) * .003) * near];
+      if (film.draw({f, off, fade: smooth(fade), grain: still ? 0 : Math.floor(clock * 24) % 97, far}) && film.ready(f)) { dirty = false; if (!visible()) view.classList.add("is-ready"); }
+      canvas.dataset.f = f.toFixed(2); canvas.dataset.fade = fade.toFixed(2); canvas.dataset.holds = film.holds;
+    } else {
+      const at = BOUNDS.findIndex(b => p < b), a = at ? BOUNDS[at - 1] : 0, b = Math.min(1, BOUNDS[at]), t = clamp01((p - a) / (b - a)); showSlide(at); showSlide(at + 1); if (at) showSlide(at - 1);
+      [...slides.children].forEach((el, i) => { const s = i === at ? 1 : i === at + 1 ? smooth(clamp01((t - .8) / .2)) : 0; el.style.zIndex = i; el.style.opacity = el.dataset.on === "2" ? s : 0; if (s) el.style.transform = `scale(${(1.02 + (i === at ? .06 * t : 0)).toFixed(4)})`; });
+      if (slides.children[at].dataset.on === "2") { dirty = false; if (!visible()) view.classList.add("is-ready"); }
+    }
+    view.dataset.p = p.toFixed(4); room = BOUNDS.findIndex(b => p < b); overlay();
   };
-
-  const load = async () => { const mine = villa; await mine.outside; ready = dirty = true; mine.inside.then(() => { if (mine === villa) { inside = dirty = true; warmAt = 0; } }, () => {}); };
-  canvas.addEventListener("webglcontextrestored", async () => { try { villa = await open(); fit(); await load(); } catch (e) { giveUp(); } });
-  requestAnimationFrame(frame); await load();
+  // Reloaded further down the page: start right there. The page loader has gone already (a slow line): the house is lit.
+  if (scrollP() > .003) { p = clamp01(scrollP() / TOUR_END); intro = 1; } else if (!covered()) intro = 1;
+  if (film) film.aim(intro < 1 ? 0 : place(p), 1); requestAnimationFrame(frame);
 }
 
-start().catch(err => { console.warn("3D tour unavailable:", err && err.message || err); giveUp(); });
+start().catch(err => { console.warn("Villa tour unavailable:", err && err.message || err); giveUp(); });

@@ -355,7 +355,8 @@
         const top = host.getBoundingClientRect().top;
         const start = Math.max(0, top + scrollY - innerHeight);
         const shown = Math.min(1, Math.max(0, (scrollY - start) / (innerHeight * 0.35)));
-        host.style.setProperty("--gx-o", shown.toFixed(3));
+        // While nothing of them shows, the stars stand still: twinkling out of sight costs time in every frame.
+        if (shown !== host.gxShown) { host.gxShown = shown; host.style.setProperty("--gx-o", shown.toFixed(3)); stars.style.display = shown ? "" : "none"; }
         if (still || top > innerHeight * 1.6 || top < -innerHeight * 1.2) continue;
         stars.style.setProperty("--p", ((innerHeight - top) / innerHeight).toFixed(3));
       }
@@ -421,7 +422,7 @@
     if (!document.querySelector('script[src^="/assets/hero-house.js"]')) {
       const villa = document.createElement("script");
       villa.type = "module";
-      villa.src = "/assets/hero-house.js?v=21";
+      villa.src = "/assets/hero-house.js?v=23";
       document.body.append(villa);
     }
     // 360° walkthrough before the footer (pano.js).

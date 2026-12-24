@@ -42,7 +42,7 @@ export async function launch({w = 1366, h = 768, dpr = 1, mobile = false, args =
     return r.result.value;
   };
   return {
-    cmd, evalJs, view, logs, proc,
+    cmd, evalJs, view, logs, proc, on: f => subs.push(f),
     goto: async u => { await cmd("Page.navigate", {url: u}); },
     until: async (expr, ms = 45000) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { try { if (await evalJs(expr)) return Date.now() - t0; } catch {} await sleep(150); } throw new Error("timeout: " + expr); },
     shot: async (file, q = 88) => { const r = await cmd("Page.captureScreenshot", {format: file.endsWith("png") ? "png" : "jpeg", ...(file.endsWith("png") ? {} : {quality: q})}); writeFileSync(file, Buffer.from(r.data, "base64")); return file; },

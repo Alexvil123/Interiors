@@ -9,9 +9,10 @@
 
   const css = `
 [class*="z-[200]"][class*="bg-[#2A2725]"]{visibility:hidden!important}
+html{scrollbar-gutter:stable}
 html:not(.gx-no-3d) main>section:first-child{background:#12171f!important}
-html:not(.gx-no-3d){--gx-villa:url(/assets/3d/villa/poster.webp?v=21);--gx-dim:linear-gradient(#0000,#0000)}
-@media(max-aspect-ratio:1/1){html:not(.gx-no-3d){--gx-villa:url(/assets/3d/villa/poster-tall.webp?v=21)}}
+html:not(.gx-no-3d){--gx-villa:url(/assets/3d/villa/poster.webp?v=23);--gx-dim:linear-gradient(#0000,#0000)}
+@media(max-aspect-ratio:1/1){html:not(.gx-no-3d){--gx-villa:url(/assets/3d/villa/poster-tall.webp?v=23)}}
 html.gx-3d-still{--gx-dim:linear-gradient(90deg,#12171fb8 0%,#12171f59 26%,#12171f00 52%)}
 html:not(.gx-no-3d) main>section:first-child .hero-image-wrap{background:var(--gx-dim),#12171f var(--gx-villa) center/cover!important}
 html:not(.gx-no-3d) main>section:first-child .hero-image-wrap>:not(.gx-3d-canvas):not(.gx-3d-shade),html:not(.gx-no-3d) main>section:first-child :is(.hero-meta,.hero-bottom){opacity:0!important;transition:none!important}
@@ -47,6 +48,9 @@ html:not(.gx-no-3d) main>section:first-child .hero-image-wrap>:not(.gx-3d-canvas
     '<div class="m-sub">Interiors</div>' +
     '<div class="m-label">Loading <b>0</b>%</div>';
   root.appendChild(loader);
+  // React may draw the whole page afresh while it starts up and takes the loader away with it: it stays until its work is done.
+  const guard = new MutationObserver(() => { if (!loader.isConnected) root.appendChild(loader); });
+  guard.observe(root, {childList: true});
 
   const letters = [...loader.querySelectorAll(".m-word span")];
   const prog = loader.querySelector(".m-prog");
@@ -58,44 +62,47 @@ html:not(.gx-no-3d) main>section:first-child .hero-image-wrap>:not(.gx-3d-canvas
   let pageLoaded = false, appReady = false;
   addEventListener("load", () => { pageLoaded = true; }, {once: true});
   addEventListener("bootloader:complete", () => { appReady = true; }, {once: true});
-  // The 3D hero replaces the old photo: wait for its first frame too. On a slow line a still
-  // picture of the villa (poster.webp) stands in until the tour is there.
-  const heroReady = () => !!document.querySelector(".gx-3d-canvas.is-ready") || root.classList.contains("gx-3d-still") || root.classList.contains("gx-no-3d");
-  const ready = () => pageLoaded && heroReady() && (appReady || (document.body && document.body.dataset.bootLoaderComplete === "true"));
+  // The villa tour fills the screen and has a long way to go before the rest of the page is needed: once its first picture
+  // stands there, this loader may leave. On a slow line a still picture of the villa (poster.webp) stands in for it.
+  const heroStill = () => root.classList.contains("gx-3d-still") || root.classList.contains("gx-no-3d");
+  const ready = () => !!document.querySelector(".gx-3d-canvas.is-ready") || heroStill() && pageLoaded && (appReady || (document.body && document.body.dataset.bootLoaderComplete === "true"));
 
-  // The villa in the hero starts loading at once, behind this loader.
-  for (const file of ["villa-engine", "villa-film", "villa-path"]) {
+  // The villa film in the hero starts loading at once, behind this loader. Phones get the upright one. Browsers that
+  // cannot play it, and visitors who save data, get finished pictures instead.
+  const film = `/assets/3d/villa/film/${innerWidth / innerHeight < 0.95 ? "tall" : "wide"}`;
+  const plays = "VideoDecoder" in window && !(navigator.connection && navigator.connection.saveData);
+  for (const file of ["/assets/villa-cine.js", ...(plays ? [`${film}.json`, `${film}-00.bin`] : [])]) {
     const link = document.createElement("link");
-    link.rel = "modulepreload";
-    link.href = `/assets/${file}.js?v=21`;
-    document.head.append(link);
-  }
-  for (const file of ["villa.json", "villa-a.dat"]) {
-    const link = document.createElement("link");
-    link.rel = "preload";
-    link.as = "fetch";
-    link.crossOrigin = "anonymous";
-    link.href = `/assets/3d/villa/${file}?v=21`;
+    link.rel = file.endsWith(".js") ? "modulepreload" : "preload";
+    if (link.rel === "preload") {
+      link.as = "fetch";
+      link.crossOrigin = "anonymous";
+    }
+    link.href = `${file}?v=23`;
     document.head.append(link);
   }
   // A request can get lost: ask for the tour again, a little later each time. If it never comes, the still picture stays.
   const villa = (n, before) => {
     const script = document.createElement("script");
     script.type = "module";
-    script.src = `/assets/hero-house.js?v=21${n ? "&n=" + n : ""}`;
+    script.src = `/assets/hero-house.js?v=23${n ? "&n=" + n : ""}`;
     script.onerror = () => { if (n < 6) setTimeout(villa, 300 * 2 ** n, n + 1, script); else root.classList.add("gx-3d-still"); };
     before ? before.replaceWith(script) : document.head.append(script);
   };
   villa(0);
 
   const start = performance.now();
-  const MIN = 1800, MAX = 6500;
-  let shown = 0;
+  const MIN = 1800, MAX = 8000;
+  let shown = 0, last = 0, calm = 0, since = 0;
   const tick = now => {
     const el = now - start;
     let target = Math.min(1, el / MIN);
-    if (!ready() && el < MAX) target = Math.min(target, 0.9);
-    shown += (target - shown) * 0.12;
+    // The page's own start keeps the browser busy for a moment longer. The house lights up once that has passed, without stumbling.
+    if (!since && ready()) since = now;
+    calm = since && now - last < 60 ? calm + 1 : 0;
+    last = now;
+    if (!(since && (calm > 4 || now - since > 900)) && el < MAX) target = Math.min(target, 0.9);
+    shown += (target - shown) * (target === 1 ? 0.2 : 0.12);
     if (target === 1 && 1 - shown < 0.004) shown = 1;
     num.textContent = Math.round(shown * 100);
     prog.style.strokeDashoffset = C * (1 - shown);
@@ -103,8 +110,8 @@ html:not(.gx-no-3d) main>section:first-child .hero-image-wrap>:not(.gx-3d-canvas
     if (shown < 1) requestAnimationFrame(tick);
     else {
       loader.classList.add("m-full");
-      setTimeout(() => loader.classList.add("m-done"), 450);
-      setTimeout(() => { loader.remove(); }, 1500);
+      setTimeout(() => loader.classList.add("m-done"), 260);
+      setTimeout(() => { guard.disconnect(); loader.remove(); }, 1310);
     }
   };
   requestAnimationFrame(tick);
