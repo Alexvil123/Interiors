@@ -3,9 +3,9 @@
    through the gate and the front door, around the living room, past the kitchen, up the stone stair,
    into the bedroom and out over the garden. The tour is a film that was calculated ahead of time with
    real light (scripts/villa-studio); villa-cine.js plays it, bound to the scroll. */
-import {createFilm} from "/assets/villa-cine.js?v=28";
+import {createFilm} from "/assets/villa-cine.js?v=32";
 
-const VER = "28", FILES = "/assets/3d/villa/film/", root = document.documentElement; let hero = null, wrap = null;
+const VER = "32", FILES = "/assets/3d/villa/film/", root = document.documentElement; let hero = null, wrap = null;
 const clamp01 = x => x < 0 ? 0 : x > 1 ? 1 : x, smooth = x => x * x * (3 - 2 * x);
 
 const ROOMS = [
@@ -19,7 +19,7 @@ const ROOMS = [
 const TOUR_END = .88;                            // the rest of the scroll holds the last view
 const OPENING = 5.2;                             // seconds until the house is lit
 
-const CSS = `
+const CSS = `.gx-build-hint.is-off span::after{animation:none}
 .gx-3d-canvas{background:#12171f}
 /* The page would enlarge this box by an eighth on the way down: that blurs the film. The photo behind it is never seen. */
 .gx-hero-3d main>section:first-child .hero-image-wrap{transform:none!important}
@@ -117,7 +117,7 @@ async function start() {
   // ---------- Film ----------
   const scrollP = () => SCREENS ? clamp01(scrollY / (SCREENS * innerHeight)) : 0, onScreen = () => scrollY < (SCREENS + 1) * innerHeight && !document.hidden;
   const mouse = {x: 0, y: 0, tx: 0, ty: 0, rx: 0, ry: 0}; addEventListener("pointermove", e => { if (e.pointerType === "mouse") { mouse.tx = e.clientX / innerWidth - .5; mouse.ty = e.clientY / innerHeight - .5; } }, {passive: true});
-  let p = 0, v = 0, fade = 1, cut = false, clock = 0, last = 0, rest = 0, room = -2, shown = -2, wait = false;
+  let p = 0, v = 0, fade = 1, cut = false, clock = 0, last = 0, even = 1 / 60, rest = 0, room = -2, shown = -2, wait = false;
   function covered() { const g = document.getElementById("g-loader"); return !!g && !g.classList.contains("m-done"); } // once the page loader has gone, the lit house is there and the opening has been missed
   const place = t => film.M.open + t * (film.M.n - 1); // picture of the film at place t of the tour
 
@@ -125,7 +125,7 @@ async function start() {
     const sp = scrollP(), t = clamp01((sp - .01) / .05), load = film ? Math.round(film.progress * 100) : 100, lit = intro < 1 ? smooth(clamp01((intro - .5) / .4)) : 1, key = [t.toFixed(2), lit.toFixed(2), room, intro > .6, sp < .03, sp > .995, wait ? load : -1].join(); if (key === old) return; old = key;
     if (title) { title.style.opacity = String((1 - t) * lit); title.style.transform = lit < 1 ? `translateY(${((1 - lit) * 22).toFixed(1)}px)` : ""; title.style.pointerEvents = t > .5 ? "none" : ""; } shade.style.opacity = String((1 - .92 * t) * (.2 + .8 * lit)); steps.style.opacity = lit < 1 ? String(lit) : ""; steps.style.pointerEvents = lit > .5 ? "" : "none"; foot.classList.toggle("is-on", t > .5); // title and buttons come once the house is lit
     [...steps.children].forEach((li, i) => { li.classList.toggle("is-on", i <= room); li.classList.toggle("is-now", i === Math.min(room, 4)); });
-    hint.style.opacity = intro > .6 && sp < .03 ? "1" : "0"; skip.classList.toggle("is-on", t > .5 && sp < .995);
+    const tip = intro > .6 && sp < .03; hint.style.opacity = tip ? "1" : "0"; hint.classList.toggle("is-off", !tip); skip.classList.toggle("is-on", t > .5 && sp < .995);
     pill.classList.toggle("is-on", wait && load < 100); if (wait) pill.textContent = `Furnishing the rooms ${load}%`;
     const want = t > .5 ? room : -1; if (want === shown) return; shown = want; cap.classList.remove("is-on"); if (want < 0) return;
     setTimeout(() => { if (shown !== want) return; const r = ROOMS[want]; cap.innerHTML = `<p>${want < 5 ? `0${want + 1} / 05` : "GALAXY INTERIORS"}</p><h2>${r[1].split(" ").map((w, i) => `<span style="--i:${i}">${w}</span>`).join(" ")}</h2><p>${r[2]}</p>`; void cap.offsetWidth; cap.classList.add("is-on"); }, 320);
@@ -137,7 +137,7 @@ async function start() {
     requestAnimationFrame(frame); stay(); if (parts.length && !(view.isConnected && root.classList.contains("gx-hero-3d"))) mount(); if (!film && !slides || !onScreen()) { last = 0; return; }
     const gap = last ? (now - last) / 1000 : 1 / 60, goal = clamp01(scrollP() / TOUR_END), calm = Math.abs(goal - p) < 2e-3 && v === 0 && !cut && fade === 1 && intro >= 1;
     if (still) { if (!dirty && visible()) return; } else { rest = calm ? rest + gap : 0; if (last && rest > 1.5 && gap < .03) return; } // while nothing moves, thirty pictures a second are plenty
-    const dt = Math.min(.1, gap); last = now; clock += dt;
+    even += (Math.min(.1, gap) - even) * .12; const dt = Math.min(.1, gap, even * 1.5 + .004); last = now; clock += dt; // a frame that comes late is a short hesitation, not a jump
     if (sized) { sized = false; fit(); }
     // Too slow for a while: fewer pixels. If that does not help, the card was not the reason, and the picture gets its sharpness back.
     if (!calm && film && gap < .2 && before < 2) { seen++; if (gap > .03) slow++; if (seen >= 100) { const share = slow / seen; seen = slow = 0;

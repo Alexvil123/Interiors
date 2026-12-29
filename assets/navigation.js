@@ -422,7 +422,7 @@
     if (!document.querySelector('script[src^="/assets/hero-house.js"]')) {
       const villa = document.createElement("script");
       villa.type = "module";
-      villa.src = "/assets/hero-house.js?v=28";
+      villa.src = "/assets/hero-house.js?v=32";
       document.body.append(villa);
     }
     // 360° walkthrough before the footer (pano.js).

@@ -4,10 +4,11 @@
      node cine.mjs film wide|tall [from] [to] [json] renders the film (or only some frames of it) in parts
      node cine.mjs points                           places of crystals, lamps and leaves (after a change to the villa)
      node cine.mjs cut wide|tall [crf] [preset] [folder] clean edges (cine_edges.py), then the film for the page: assets/3d/villa/film
+     node cine.mjs shape wide|tall [folder]         after cut: the exact shape of what the film shows (cine_shape.py), for the views between two pictures
      node cine.mjs stills [wide|tall] [folder]      pictures of the rooms and for the page loader
    Everything runs in headless Chrome on the real graphics card, one at a time.
    After a change to the villa: light 1536 36, film wide, film tall (delete output/villa-film/wide and tall first, finished
-   parts are kept otherwise), cut wide, cut tall, stills; then raise VER in assets/hero-house.js and the v= in
+   parts are kept otherwise), cut wide, cut tall, shape wide, shape tall, stills; then raise VER in assets/hero-house.js and the v= in
    galaxy-loader.js. On the machine this was made on (Intel HD 530) that takes about two and a half hours. */
 import {join, dirname, resolve} from "node:path"; import {fileURLToPath} from "node:url"; import {writeFileSync, readFileSync, mkdirSync, existsSync, renameSync, rmSync, readdirSync} from "node:fs"; import {spawn} from "node:child_process";
 import {serve} from "./studio.mjs"; import {launch, sleep} from "./cdp.mjs";
@@ -42,6 +43,11 @@ if (cmd === "film") { const [name, from, to, extra = "{}"] = arg, F = {...SIZES[
     console.log("film", name, secs(t0)); } catch (e) { console.error(String(e.stack || e).slice(0, 3000)); process.exitCode = 1; } finally { await P.close(); } }
 // Single frames of the finished parts as pictures: node cine.mjs grab wide out.png 100
 if (cmd === "grab") { const [name, out, i, extra = ""] = arg, V = JSON.parse(readFileSync(join(FILM, name, "survey.json"), "utf8")), j = +i + V.F.open, k = Math.floor(j / PART); await ff(["-i", join(FILM, name, partName(k)), "-vf", `select=eq(n\\,${j % PART})${extra ? "," + extra : ""}`, "-frames:v", "1", "-q:v", "2", resolve(out)]).end; console.log(out); }
+// The exact shape of what the film shows: which triangles its camera ever sees, and how far door, gate and window stand open in each picture.
+if (cmd === "shape") { const [name, out = ""] = arg, F = SIZES[name], t = Date.now(), {opening, shotAt} = await import("./cine-path.js"), r = v => +v.toFixed(5), asp = F.w / F.h;
+  writeFileSync(join(FILM, `moves-${name}.json`), JSON.stringify([...Array(F.n + F.open)].map((_, k) => { const i = k - F.open, d = (i < 0 ? opening(1 + i / F.open, asp) : shotAt(i / (F.n - 1), asp)).dyn; return [r(Math.atan2(d[1][8], d[1][0])), r(d[2][12]), r(d[3][12])]; })));
+  const P = await open("cine.html"); try { console.log(await P.job(`cine.seen(${JSON.stringify(F)})`), secs(t)); } catch (e) { console.error(String(e.stack || e).slice(0, 1800)); process.exitCode = 1; } finally { await P.close(); }
+  if (!process.exitCode) await new Promise((ok, no) => spawn("python", [join(ROOT, "scripts", "villa-studio", "cine_shape.py"), name, ...(out ? [resolve(out)] : [])], {stdio: "inherit"}).on("error", no).on("exit", c => c ? no(new Error("cine_shape.py failed")) : ok())); }
 // Still pictures out of the finished film: one for each room (browsers that cannot play it) and the picture behind the page loader.
 if (cmd === "stills") { const [only = "", dir = join(ROOT, "assets", "3d", "villa")] = arg, out = resolve(dir), marks = {}, look = grade(); mkdirSync(join(out, "film"), {recursive: true});
   for (const name of ["wide", "tall"]) { const V = JSON.parse(readFileSync(join(FILM, name, "survey.json"), "utf8")), m = marks[name] = V.marks; if (only && only !== name) continue; const from = await fine(name), take = (t, file, q) => { const j = Math.round(t * (V.F.n - 1)) + V.F.open; return ff(["-i", join(FILM, from, partName(Math.floor(j / PART))), "-vf", `select=eq(n\\,${j % PART}),crop=${V.F.w}:${V.F.h}:0:0,format=gbrp,${look}`, "-frames:v", "1", "-c:v", "libwebp", "-quality", String(q), "-compression_level", "6", join(out, file)]).end; };
