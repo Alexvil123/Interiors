@@ -11,8 +11,8 @@
 [class*="z-[200]"][class*="bg-[#2A2725]"]{visibility:hidden!important}
 html{scrollbar-gutter:stable}
 html:not(.gx-no-3d) main>section:first-child{background:#12171f!important}
-html:not(.gx-no-3d){--gx-villa:url(/assets/3d/villa/poster.webp?v=23);--gx-dim:linear-gradient(#0000,#0000)}
-@media(max-aspect-ratio:1/1){html:not(.gx-no-3d){--gx-villa:url(/assets/3d/villa/poster-tall.webp?v=23)}}
+html:not(.gx-no-3d){--gx-villa:url(/assets/3d/villa/poster.webp?v=28);--gx-dim:linear-gradient(#0000,#0000)}
+@media(max-aspect-ratio:1/1){html:not(.gx-no-3d){--gx-villa:url(/assets/3d/villa/poster-tall.webp?v=28)}}
 html.gx-3d-still{--gx-dim:linear-gradient(90deg,#12171fb8 0%,#12171f59 26%,#12171f00 52%)}
 html:not(.gx-no-3d) main>section:first-child .hero-image-wrap{background:var(--gx-dim),#12171f var(--gx-villa) center/cover!important}
 html:not(.gx-no-3d) main>section:first-child .hero-image-wrap>:not(.gx-3d-canvas):not(.gx-3d-shade),html:not(.gx-no-3d) main>section:first-child :is(.hero-meta,.hero-bottom){opacity:0!important;transition:none!important}
@@ -78,14 +78,14 @@ html:not(.gx-no-3d) main>section:first-child .hero-image-wrap>:not(.gx-3d-canvas
       link.as = "fetch";
       link.crossOrigin = "anonymous";
     }
-    link.href = `${file}?v=23`;
+    link.href = `${file}?v=28`;
     document.head.append(link);
   }
   // A request can get lost: ask for the tour again, a little later each time. If it never comes, the still picture stays.
   const villa = (n, before) => {
     const script = document.createElement("script");
     script.type = "module";
-    script.src = `/assets/hero-house.js?v=23${n ? "&n=" + n : ""}`;
+    script.src = `/assets/hero-house.js?v=28${n ? "&n=" + n : ""}`;
     script.onerror = () => { if (n < 6) setTimeout(villa, 300 * 2 ** n, n + 1, script); else root.classList.add("gx-3d-still"); };
     before ? before.replaceWith(script) : document.head.append(script);
   };

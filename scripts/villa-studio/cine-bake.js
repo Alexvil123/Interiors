@@ -23,7 +23,7 @@ function meshLight(m) {
 function instLight(I) { const O = W.out; if (I.s0 === undefined) return; I.L = new Uint32Array(I.list.length); I.S = new Uint32Array(I.list.length); I.list.forEach((l, j) => { const X = [0, 0, 0], Y = [0, 0, 0]; for (let k = 0; k < 3; k++) for (let s = 0; s < I.sides; s++) { const o = (I.s0 + j * I.sides + s) * 4; X[k] += (O.lamp[o + k] + O.ind[o + k]) / I.sides; Y[k] += O.sky[o + k] / I.sides; } const f = calm(lumi(X, 0)); I.L[j] = e5(X[0] * f, X[1] * f, X[2] * f); I.S[j] = e5(...Y); }); }
 
 // The film's own light: less glow from the ceilings, tighter pools below the spots, stronger lamps.
-const MOOD = {gf: {cove: [.36], down: [1.55, .7], ring: [.8], lamp: [2]}, f1: {cove: [.3], down: [1.05, .7], ring: [.7], lamp: [1.9]}, st: {down: [1.1, .72]}, ext: {wash: [1.25]}};
+const MOOD = {gf: {cove: [.3], down: [.95, .58], ring: [1.15], lamp: [2.3]}, f1: {cove: [.26], down: [.7, .6], ring: [1], lamp: [2.6]}, st: {down: [.75, .62]}, ext: {wash: [1.6], down: [.8, .7]}};
 function mood(B) { for (const l of B.lights) { const m = (MOOD[l.zone] || {})[l.k]; if (!m) continue; l.c = l.c.map(v => v * m[0]); if (m[1] && l.t === 1) { l.a = Math.cos(Math.acos(l.a) * m[1]); l.b = Math.cos(Math.acos(l.b) * m[1]); } } }
 export async function run({size = 1024, spp = 32, bounce = 5} = {}) {
   let t0 = now(); const T = s => { log(`${s}: ${((now() - t0) / 1000).toFixed(1)} s`); t0 = now(); }; W.film = 1; await V.prepare(); const B = W.B; distances(); W.insts = B.insts; mood(B);
@@ -48,4 +48,14 @@ async function pack(size, atlas) {
   const parts = {nodes: cat("nodes", Float32Array), tris: cat("tris", Float32Array), verts: cat("verts", Uint32Array), atlas, mats: new Float32Array(mats), lights: W.lit.lights, cells: W.lit.cells.data}, head = {size, names, tex, root, dyn: DYN, cells: {min: W.lit.cells.min, n: W.lit.cells.n, s: W.lit.cells.s, h: W.lit.cells.h}, parts: {}}; let off = 0; const blobs = []; for (const k in parts) { const a = parts[k]; head.parts[k] = [off, a.length, a instanceof Uint32Array ? "u" : "f"]; blobs.push(new Uint8Array(a.buffer, a.byteOffset, a.byteLength)); off += a.byteLength; }
   let js = JSON.stringify(head); while (new TextEncoder().encode(js).length & 3) js += " "; const b = new TextEncoder().encode(js); await save("scene.bin", new Blob([new Uint32Array([0x474c4358, b.length]), b, ...blobs])); log(`scene: ${at.t} triangles, ${at.v} corners, ${names.length} materials, ${tex.c.length} + ${tex.n.length} pictures, ${((off + b.length) / 1048576).toFixed(0)} MB`);
 }
-window.cineBake = run; window.ready = 1;
+// What stays alive on the page while the film stands still: where crystals hang, flames burn, lamps shine and leaves move.
+export async function points() {
+  W.film = 1; await V.prepare(); const B = W.B, r = v => +v.toFixed(3), out = {crystals: [], flames: [], lamps: [], leaves: []}, mid = g => { const p = g.attributes.position; let c = [0, 0, 0]; for (let i = 0; i < p.count; i++) { c[0] += p.getX(i); c[1] += p.getY(i); c[2] += p.getZ(i); } return c.map(v => v / p.count); };
+  for (const I of B.insts) {
+    if (I.mat === "crystal") { I.g.computeBoundingBox(); const b = I.g.boundingBox, h = b.max.y - b.min.y, y = (b.max.y + b.min.y) / 2; for (const l of I.list) out.crystals.push([r(l[0]), r(l[1] + y * l[7]), r(l[2]), r(h * l[7])]); }
+    if (["palm", "green", "greenD", "greenW"].includes(I.mat) && I.list.length) { const C = []; for (const l of I.list) { let c = C.find(c => Math.hypot(c.x / c.n - l[0], c.z / c.n - l[2]) < (I.mat === "palm" ? .5 : 2.2)); if (!c) C.push(c = {x: 0, y: 0, z: 0, n: 0, l: []}); c.x += l[0]; c.y += l[1]; c.z += l[2]; c.n++; c.l.push(l); } for (const c of C) { const x = c.x / c.n, y = c.y / c.n, z = c.z / c.n; out.leaves.push([r(x), r(y), r(z), r(I.mat === "palm" ? 2.9 : Math.max(...c.l.map(l => Math.hypot(l[0] - x, l[1] - y, l[2] - z))) + .15), I.mat, c.n]); } } }
+  for (const m of B.meshes) if (m.mat === "flame") out.flames.push(mid(m.g).map(r));
+  for (const l of B.lights) if (l.t < 2) out.lamps.push([...l.p.map(r), l.t, ...l.d.map(r), ...l.c.map(r), l.zone, l.k || ""]);
+  return JSON.stringify(out);
+}
+window.cinePoints = points; window.cineBake = run; window.ready = 1;

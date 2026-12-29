@@ -56,21 +56,62 @@ vec2 seek(sampler2D T, sampler2D R, vec3 D, vec3 P[3]) {
 const FIND = SEEK + `void main() { vec3 m = vec3(vP * uCrop, 1); o = vec4(uMix.x < .8 ? seek(uAd, uAr, uMA * m, uPA) : vec2(0), uMix.x > .2 ? seek(uBd, uBr, uMB * m, uPB) : vec2(0)); }`;
 // ... then every point takes what the grid found, looks whether it is true there, and searches itself where it is not.
 const FS = SEEK + `uniform sampler2D uA, uB, uG; uniform vec2 uTex; // pictures, the grid; size of the texture a picture lies in
+// What moves while the film stands still: clouds, leaves, water, the galaxy on the screen in the living room.
+uniform vec3 uE, uRX, uRY, uRZ; uniform float uTime, uOut; uniform int uLeaves; uniform vec4 uLeaf[6]; uniform vec2 uWind[6]; // eye and lines of sight; seconds (below 0: all stands still); 1 outdoors; crowns: place and size on screen, nearness; how far they bend
+vec2 go = vec2(0), go2 = vec2(0); float turn = 0., cloud = 0.;
+float h2(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float vnoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + 1.), f.x), f.y); }
+float found(vec2 q) { vec4 g = textureLod(uG, q / uCrop * .5 + .5, 0.); return uMix.x < .5 ? g.x : g.z; }
+vec2 sway(vec2 q) { vec2 o = vec2(0); float s = length(uRX) / length(uRY); for (int i = 0; i < 6; i++) { if (i >= uLeaves) break; vec4 L = uLeaf[i]; vec2 d = (q - L.xy) * vec2(s, 1) / L.z; float r = length(d); if (r > 1.) continue; float w = smoothstep(1., .62, r), k = L.w; for (int j = 0; j < 5; j++) w *= step(found(q + (j < 1 ? vec2(0) : vec2(j < 3 ? .035 : -.035, (j & 1) == 0 ? .05 : -.05))), k);
+    o += w * uWind[i] * vec2(sin(uTime * 1.15 + d.x * 2.3 + float(i) * 2.1) + .45 * sin(uTime * 2.6 + d.x * 6. + d.y * 4.), .7 * sin(uTime * 1.45 + d.x * 4.2 - d.y * 2. + float(i)) + .3 * sin(uTime * 3.1 + d.y * 7.)); } return o; }
+// Slope of the water: small waves, and now and then a drop from the trees.
+vec2 waves(vec2 x) { vec2 g = vec2(0); for (int i = 0; i < 4; i++) { float s = float(i), a = s * 2.1 + .4; vec2 d = vec2(cos(a), sin(a)); g += d * cos(dot(d, x) * (3.1 + s * 2.7) + uTime * (1.2 + s * .55) + s * 1.7); } g *= .0008 * (.35 + 1.3 * vnoise(x * .4 + uTime * .13));
+  vec2 c = floor(x / 1.3); float n = uTime * .2 + h2(c + 3.1) * 7., k = floor(n), t = fract(n) * 5.; if (h2(c + k * 1.7) > .5 && t < 2.2) { vec2 v = x - (c + .3 + .4 * vec2(h2(c + k * 2.3), h2(c - k * 1.9))) * 1.3; float r = length(v) + 1e-4, z = (r - t * .2) / .03; g += v / r * sin(z * 1.7) * exp(-z * z * .3 - t * 1.7) * .012 * smoothstep(0., .08, t); } return g; }
+void alive(vec2 q, float n) { vec3 d = uRZ + uRX * q.x + uRY * q.y; float lx = length(uRX), ly = length(uRY); if (n < .004) { cloud = uOut * (1. - smoothstep(.993, .9982, dot(normalize(d), vec3(-.5271, .3374, -.7801)))); return; } // the moon stays where it is
+  if (d.y < -.004) for (int i = 0; i < 3; i++) { float k = (uE.y - (i == 0 ? .012 : i == 1 ? .05 : .09)) / -d.y, w = 0.; if (abs(n * k - 1.) > .025) continue; vec2 x = uE.xz + d.xz * k;
+    if (i == 2) w = step(abs(x.x - 6.25), 2.9) * step(abs(x.y - 6.16), 1.5) * 1.6; else { float o = i == 0 ? step(abs(x.y - 14.75), 3.8) : step(abs(x.x + .6), 3.) * step(abs(x.y - 7.1), 2.36), a = i == 0 ? .4 : .43; if (o > 0.) w = smoothstep(a, a + .22, vnoise(x * vec2(.34, .8)) * .65 + vnoise(x * vec2(1.3, 2.7)) * .35) * smoothstep(40., 20., k); }
+    if (w > 0.) { vec2 g = waves(x) * w, f = normalize(d.xz); go = vec2(dot(g, vec2(-f.y, f.x)) * .35 / lx, dot(g, f) / ly) * 2.; } return; }
+  float k = (-7.674 - uE.x) / min(d.x, -1e-4); if (d.x < -.1 && k > 0. && abs(n * k - 1.) < .03) { vec3 P = uE + d * k; vec2 a = vec2(-1.181 - P.z, P.y - 1.85), e = vec2(.82, -.57), f = vec2(.57, .82); if (abs(a.x + .091) < .93 && abs(a.y) < .5) {
+    vec2 u = vec2(dot(a, e), dot(a, f) / .48); float r = length(u), p1 = fract(uTime * .09), p2 = fract(p1 + .5), s = .62 / (1. + r * 5.) * smoothstep(1.05, .7, r); for (int i = 0; i < 2; i++) { float t = ((i == 0 ? p1 : p2) - .5) * s; vec2 v = vec2(u.x * cos(t) - u.y * sin(t), u.x * sin(t) + u.y * cos(t)) - u, b = e * v.x + f * v.y * .48; vec3 D = vec3(0, b.y, -b.x); vec2 m = vec2(dot(D, uRX) / (lx * lx), dot(D, uRY) / (ly * ly)) / k; if (i == 0) go = m; else go2 = m; } turn = abs(p1 * 2. - 1.); } } }
 // Catmull-Rom: keeps the picture as sharp as it was rendered.
 vec3 pic(sampler2D T, vec2 m) {
   m = mix(m, sign(m) * 2. - m, step(1., abs(m))); vec2 s = uTex, p = clamp((vec2(m.x, -m.y) * .5 + .5) * uFilm, vec2(1.), uFilm - 1.), c = floor(p - .5) + .5, f = p - c, w0 = f * (-.5 + f * (1. - .5 * f)), w1 = 1. + f * f * (-2.5 + 1.5 * f), w2 = f * (.5 + f * (2. - 1.5 * f)), w3 = f * f * (-.5 + .5 * f), w12 = w1 + w2, a = (c - 1.) / s, b = (c + w2 / w12) / s, d = min(c + 2., uFilm - .5) / s;
   vec4 r = vec4(textureLod(T, b, 0.).rgb, 1) * w12.x * w12.y + vec4(textureLod(T, vec2(b.x, a.y), 0.).rgb, 1) * w12.x * w0.y + vec4(textureLod(T, vec2(a.x, b.y), 0.).rgb, 1) * w0.x * w12.y + vec4(textureLod(T, vec2(d.x, b.y), 0.).rgb, 1) * w3.x * w12.y + vec4(textureLod(T, vec2(b.x, d.y), 0.).rgb, 1) * w12.x * w3.y;
   return max(r.rgb / r.a, 0.); }
+vec3 plain(sampler2D T, vec2 m) { return textureLod(T, clamp((vec2(m.x, -m.y) * .5 + .5) * uFilm, vec2(1.), uFilm - 1.) / uTex, 0.).rgb; }
+// Clouds: two pictures of the sky slide along and take turns. Close to leaves and roofs, and around the moon, the sky keeps still.
+float drift(sampler2D R, vec2 q) { float w = 0.; if (cloud > .01) for (int i = 0; i < 8; i++) { float a = float(i) * .785398; w += step(textureLod(R, (q + vec2(cos(a), sin(a) * 1.7) * (i % 2 == 0 ? .022 : .05)) * vec2(.5, -.5) + .5, 0.).r, .002); } return w * .125 * cloud; }
 vec4 look(sampler2D S, sampler2D T, sampler2D R, vec3 D, vec3 P[3], vec2 G, float other, float share) {
   if (G.y < .02 && other > .98) return vec4(0); // hidden in this picture, in plain sight in the other one
-  float g, w = 1.; vec2 q = AT(G.x); if (G.y < .98 || abs(DEEP(q) - G.x) > .01 * P[2].x) { vec2 r = seek(T, R, D, P); q = AT(r.x); w = r.y; }
-  w *= share; return vec4(pic(S, q) * w, w); }
+  float g, w = 1.; vec2 q = AT(G.x); if (G.y < .98 || abs(DEEP(q) - G.x) > .01 * P[2].x) { vec2 r = seek(T, R, D, P); q = AT(r.x); w = r.y; G.x = r.x; }
+  w *= share; vec3 k; float s = G.x < .004 * P[2].x ? drift(R, q) : 0.; if (s > .01) { float a = fract(uTime * .05), b = fract(a + .5); vec2 v = vec2(.1, .01) * s; k = mix(plain(S, q + v * (a - .5)), plain(S, q + v * (b - .5)), abs(a * 2. - 1.)); } else { k = pic(S, q + go); if (turn > 0.) k = mix(k, pic(S, q + go2), turn); } return vec4(k * w, w); }
 void main() {
-  vec3 m = vec3(vP * uCrop, 1); vec4 G = textureLod(uG, vP * .5 + .5, 0.), c = vec4(0); float t = smoothstep(.2, .8, uMix.x);
+  vec3 m = vec3(vP * uCrop, 1); if (uTime >= 0. && uLeaves > 0) m.xy += sway(m.xy); vec4 G = textureLod(uG, m.xy / uCrop * .5 + .5, 0.), c = vec4(0); float t = smoothstep(.2, .8, uMix.x); if (uTime >= 0.) alive(m.xy, t < .5 ? G.x : G.z);
   if (t < 1.) c += look(uA, uAd, uAr, uMA * m, uPA, G.xy, t > 0. ? G.w : 0., 1. - t);
   if (t > 0.) c += look(uB, uBd, uBr, uMB * m, uPB, G.zw, t < 1. ? G.y : 0., t);
   c.rgb /= max(c.a, 1e-5); uvec2 g = uvec2(gl_FragCoord.xy) + uvec2(uMix.z * 7919., uMix.z * 6007.); g = 1103515245u * ((g >> 1u) ^ g.yx); uint h = 1103515245u * (g.x ^ (g.y >> 3u)); float n = float(h >> 8) / 16777216. - .5;
   o = vec4((c.rgb + n * mix(.022, .01, dot(c.rgb, vec3(.3)))) * uMix.y, 1); }`;
+
+// Light that lives: crystals flash as the camera passes, lamps glow through the haze, flames flicker, dust floats in the rooms.
+// Each is a small quad at its real place in the villa; the depth of the picture says whether anything stands in front of it.
+const GLINT_VS = `#version 300 es
+precision highp float; precision highp int; layout(location=0) in vec4 aP; layout(location=1) in vec4 aC; // place, seed; colour, kind (0 crystal, 1 lamp, 2 flame, 3 dust) + group of lamps / 10
+uniform vec3 uE, uU, uV, uW, uIn; uniform vec2 uHalf; uniform float uTime, uLamp[5]; uniform sampler2D uG; uniform vec3 uMix; out vec2 vQ; flat out vec4 vC; // eye, right, up, ahead; fade, how much indoors; half the size of the canvas
+float seen(vec2 n, float k) { float s = 0.; vec2 e = 4. / uHalf; for (int i = 0; i < 5; i++) { vec4 g = textureLod(uG, (n + (i < 1 ? vec2(0) : vec2(i < 3 ? e.x : -e.x, (i & 1) == 0 ? e.y : -e.y))) * .5 + .5, 0.); s += step(uMix.x < .5 ? g.x : g.z, k); } return s * .2; }
+void main() { int kind = int(aC.w), id = gl_VertexID; vec3 p = aP.xyz, c = aC.rgb; float s = aP.w, near = .05;
+  if (kind == 3) { vec3 L = vec3(4.6, 2.8, 4.6), o = uE + uW * 2.1; p = o + (fract(p + vec3(.011, .006 + .006 * s, .009) * uTime + .03 * sin(uTime * vec3(.31, .23, .27) + s * 40.) - o / L) - .5) * L; near = 0.; } else if (kind == 1) near = .14;
+  vec3 v = p - uE; float z = dot(v, uW); vec2 n = vec2(dot(v, uU), dot(v, uV)) / max(z, .01), R = vec2(0); float b = 0., px = uHalf.y / 540.; vQ = vec2(id & 1, id >> 1) * 2. - 1.; vC = vec4(0); gl_Position = vec4(2, 2, 2, 1); if (z < .22 || abs(n.x) > 1.12 || abs(n.y) > 1.12) return;
+  float size = dot(uV, uV) > 0. ? length(uV) * uHalf.y / z : 0.; // points of the canvas for one metre at this place
+  if (kind == 0) { vec3 d = normalize(v); float t = fract(dot(d, vec3(sin(s * 91.), cos(s * 57.), sin(s * 33. + 1.))) * 46. + uTime * (.05 + .09 * s) + s * 17.), f = exp(-pow((t - .5) * 18., 2.)); b = f * (.55 + 1.1 * s * s) * smoothstep(26., 6., z); R = vec2(clamp(size * (.03 + .045 * s * s), 4.5 * px, 30. * px) * (.5 + .5 * f)); c = mix(vec3(1, .93, .82), .55 + .45 * cos(6.283 * (s * 7. + dot(d, vec3(9)) + vec3(0, .33, .67))), .38); }
+  else if (kind == 1) { b = uLamp[int(fract(aC.w) * 10. + .5)] * .5 * (.96 + .04 * sin(uTime * 1.3 + s * 50.)) * smoothstep(.25, 1.4, z); float r = clamp(size * .26, 7. * px, 120. * px); R = vec2(r * 1.9, r); }
+  else if (kind == 2) { float f = .72 + .2 * sin(uTime * 9.1 + s * 50.) * sin(uTime * 5.3 + s * 20.) + .12 * sin(uTime * 17. + s * 70.); b = f * .6; R = vec2(clamp(size * .085, 5. * px, 90. * px)) * (.9 + .2 * f); }
+  else { float blur = abs(1. / z - .5) * 5.5; R = vec2((.9 + size * .0011 + blur) * px); b = uIn.y * (.3 + .5 * s) / (1. + blur * blur * .16) * smoothstep(.22, .6, z) * smoothstep(3.6, 2.4, z) * (.7 + .3 * sin(uTime * .6 + s * 60.)); }
+  if (b < .004) return; b *= seen(n, 1.04 / max(z - near, .05) + .004) * uIn.x; if (b < .004) return; vC = vec4(c * b, float(kind)); gl_Position = vec4(n + vQ * R / uHalf, 0, 1); }`;
+const GLINT_FS = `#version 300 es
+precision mediump float; in vec2 vQ; flat in vec4 vC; out vec4 o;
+void main() { vec2 q = abs(vQ); float r = length(vQ), a = 0.; int k = int(vC.w + .5);
+  if (k == 0) a = exp(-r * r * 26.) + (exp(-q.x * 30.) * max(0., 1. - q.y) + exp(-q.y * 30.) * max(0., 1. - q.x)) * .5 * max(0., 1. - r); else if (k == 1) { float h = max(0., 1. - length(vQ * vec2(1.9, 1.))); a = h * h * h * .8 + exp(-q.y * 46.) * pow(max(0., 1. - q.x), 3.) * .35; } else if (k == 2) { float h = max(0., 1. - r); a = h * h * h; } else a = smoothstep(1., .55, r);
+  o = vec4(min(vC.rgb * a, 1.), 1); }`;
 
 export async function createFilm(canvas, {name, ver, base = "/assets/3d/villa/film/", still = false, slots = 18, onLost = () => {}, onFail = () => {}}) {
   const q = "?v=" + ver;
@@ -83,10 +124,10 @@ export async function createFilm(canvas, {name, ver, base = "/assets/3d/villa/fi
   const able = VideoDecoder.isConfigSupported(config), gl = canvas.getContext("webgl2", {alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "high-performance"}); if (!gl) { if (early) early.cut.abort(); throw new Error("no WebGL 2"); }
 
   // ---------- Program and pictures on the card ----------
-  // The four programs are built side by side in the background; waiting for them at once would hold up the whole page for a second.
-  const side = gl.getExtension("KHR_parallel_shader_compile"), built = [UNPACK, ROUGH, FIND, FS].map(fs => { const p = gl.createProgram(); p.parts = [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, fs]].map(([t, s]) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); gl.attachShader(p, o); return o; }); gl.linkProgram(p); return p; });
+  // The programs are built side by side in the background; waiting for them at once would hold up the whole page for a second.
+  const side = gl.getExtension("KHR_parallel_shader_compile"), built = [UNPACK, ROUGH, FIND, FS, GLINT_FS].map((fs, i) => { const p = gl.createProgram(); p.parts = [[gl.VERTEX_SHADER, i > 3 ? GLINT_VS : VS], [gl.FRAGMENT_SHADER, fs]].map(([t, s]) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); gl.attachShader(p, o); return o; }); gl.linkProgram(p); return p; });
   const [unpack, rough] = built; let uS = null, uN = null, both = null; // see the end: there the programs are finished
-  gl.bindVertexArray(gl.createVertexArray()); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+  const bare = gl.createVertexArray(); gl.bindVertexArray(bare); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
   const DW = M.w / 2, DH = M.dh * 2, RW = Math.ceil(DW / 8), RH = Math.ceil(DH / 8), bind = (i, t) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); };
   const texture = (f, w, h, kind) => { const t = gl.createTexture(); bind(7, t); if (w) gl.texStorage2D(gl.TEXTURE_2D, 1, f, w, h); for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, kind); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); return t; };
   const target = t => { const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); return f; }, block = texture(gl.RG8, RW, RH, gl.NEAREST), blockF = target(block);
@@ -138,22 +179,23 @@ export async function createFilm(canvas, {name, ver, base = "/assets/3d/villa/fi
     const job = !i && early || request(data[i], i, i === pieceOf(at)); if (!i) early = null; asked.set(i, job); lines++;
     job.run.then(() => { if (!whole(i)) throw new Error("a piece of the film was cut short"); pump(); })
       .catch(async e => { if (closed || job.cut.signal.aborted) return; if (!have.size) { stop(); return onFail(e); } await sleep(4000); if (asked.get(i) === job) asked.delete(i); })
-      .finally(() => { lines--; fetchMore(); });
+      .finally(() => { lines--; if (!job.cut.signal.aborted) fetchMore(); });
   }
   function fetchMore() {
-    if (closed) return; const c = pieceOf(at);
-    // The visitor waits for this piece: it has the line to itself until his place in it is here. What is far from it steps aside.
-    if (!whole(c)) {
-      for (const [i, job] of asked) { const d = (i - c) * way; if (whole(i) || d >= 0 && d < 3) continue; asked.delete(i); job.cut.abort(); if (!i) document.querySelectorAll(`link[rel="preload"][href="${file(0)}"]`).forEach(l => l.remove()); }
+    if (closed) return; const c = pieceOf(at), stays = i => { const d = (i - c) * way; return d >= 0 && d < 3; }, waits = !whole(c);
+    // The visitor waits for this piece: it has the line to itself until his place in it is here. What is far from it steps aside,
+    // and is not asked for again until this piece is complete: asking and calling off in turn would never end.
+    if (waits) {
+      for (const [i, job] of asked) { if (whole(i) || stays(i)) continue; asked.delete(i); job.cut.abort(); if (!i) document.querySelectorAll(`link[rel="preload"][href="${file(0)}"]`).forEach(l => l.remove()); }
       if (!asked.has(c)) return ask(c); if (data[c].n < bytes[c] / 2 || !here(groupOf(at))) return;
     }
-    while (lines < 3 && asked.size < most) { let best = -1, bk = 1e9; for (let i = 0; i < M.pieces.length; i++) { if (asked.has(i) || over(i)) continue; const d = (i - c) * way, k = d >= 0 ? d : -d * 2.5; if (still && d) continue; if (k < bk) { bk = k; best = i; } } if (best < 0) return; ask(best); }
+    while (lines < 3 && asked.size < most) { let best = -1, bk = 1e9; for (let i = 0; i < M.pieces.length; i++) { if (asked.has(i) || over(i) || waits && !stays(i)) continue; const d = (i - c) * way, k = d >= 0 ? d : -d * 2.5; if (still && d) continue; if (k < bk) { bk = k; best = i; } } if (best < 0) return; ask(best); }
   }
   // How far the film can run from here without a gap, in the direction of b.
   const reach = (a, b) => { const s = b >= a ? 1 : -1, z = groupOf(b); let g = groupOf(a); if (!here(g)) return a; while (g !== z && here(g + s)) g += s; return g === z ? b : s > 0 ? Math.min(b, (g + 1) * G - 1.01) : Math.max(b, g * G); };
 
   // ---------- Showing ----------
-  const cams = M.cams, mixv = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t), dot = (a, b, i = 0) => a[i] * b[0] + a[i + 1] * b[1] + a[i + 2] * b[2]; let view = [1, 1];
+  const cams = M.cams, mixv = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t), dot = (a, b, i = 0) => a[i] * b[0] + a[i + 1] * b[1] + a[i + 2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; let view = [1, 1];
   const pick = f => { let a = -1, b = -1; for (const j of have.keys()) { if (j <= f && j > a) a = j; if (j > f && (b < 0 || j < b)) b = j; } return [a, b]; };
   const api = {M, N, w: 0, h: 0, reach, 
     // How much is here of the next pictures that are still on their way.
@@ -163,26 +205,37 @@ export async function createFilm(canvas, {name, ver, base = "/assets/3d/villa/fi
     // quiet: the page is still starting up, only the first piece is fetched. To be called with every frame.
     aim(f, dir = 0, show = -9, quiet = false) { held = Math.floor(show); at = Math.max(0, Math.min(N - 1, f)); if (dir) way = dir > 0 ? 1 : -1; if (!quiet) most = at > M.open + 1 ? 1e3 : Math.max(most, 6); beat(); pump(); fetchMore(); },
     ready(f) { f = Math.max(0, Math.min(N - 1, f)); return have.has(Math.floor(f)) && (f % 1 < .001 || have.has(Math.floor(f) + 1)); },
-    // Draws picture f (a fraction means: between two pictures). off: camera moved right and up, in metres.
-    draw({f, off = [0, 0], fade = 1, grain = 0, far = 5}) {
+    // Draws picture f (a fraction means: between two pictures). off: camera moved right and up, in metres; pan: turned a little
+    // to the right and up, in halves of the film's width and height (that needs no depth and leaves every edge as it was rendered).
+    // time: seconds for everything that lives in the picture (below 0: nothing does). indoors: 0 to 1, how much dust there is.
+    draw({f, off = [0, 0], pan = [0, 0], fade = 1, grain = 0, far = 5, time = -1, indoors = 0}) {
       f = Math.max(0, Math.min(N - 1, f)); let [a, b] = pick(f); if (closed || a < 0 && b < 0) return false;
       // Nothing near enough to bend into this view (a very fast scroll): the nearest picture, as it is.
       if (a < 0 || b < 0 || b - a > 4 || f - a < 1e-3) { a = b = a < 0 ? b : b < 0 || f - a < b - f ? a : b; if (Math.abs(a - f) > 2) f = a; }
       const i = Math.min(N - 2, Math.floor(f)), c = mixv(cams[i], cams[i + 1], f - i), t = a === b ? 0 : (f - a) / (b - a);
-      const lx = Math.hypot(c[3], c[4], c[5]), ly = Math.hypot(c[6], c[7], c[8]), X = [c[3] / lx, c[4] / lx, c[5] / lx], Y = [c[6] / ly, c[7] / ly, c[8] / ly]; for (let k = 0; k < 3; k++) { const m = X[k] * off[0] + Y[k] * off[1], z = c[9 + k]; c[k] += m; c[9 + k] = z - m / far; c[3 + k] += z * off[0] / far * lx; c[6 + k] += z * off[1] / far * ly; }
+      const lx = Math.hypot(c[3], c[4], c[5]), ly = Math.hypot(c[6], c[7], c[8]), X = [c[3] / lx, c[4] / lx, c[5] / lx], Y = [c[6] / ly, c[7] / ly, c[8] / ly]; for (let k = 0; k < 3; k++) { const m = X[k] * off[0] + Y[k] * off[1], z = c[9 + k]; c[k] += m; c[9 + k] = z - m / far; c[3 + k] += z * off[0] / far * lx; c[6 + k] += z * off[1] / far * ly; } for (let k = 0; k < 3; k++) c[9 + k] += c[3 + k] * pan[0] + c[6 + k] * pan[1];
       // For both pictures: how the new camera's lines of sight run through them.
       const E = c.slice(0, 3), Z = c.slice(9), way = [a, b].map(j => { const C = cams[j], n = M.near[j], o = [E[0] - C[0], E[1] - C[1], E[2] - C[2]], x = 1 / dot(C, C.slice(3, 6), 3), y = 1 / dot(C, C.slice(6, 9), 6), to = v => [dot(C, v, 3) * x, dot(C, v, 6) * y, dot(C, v, 9)]; return {m: [...to(c.slice(3, 6)), ...to(c.slice(6, 9)), ...to(Z)], q: [...to(o), dot(C, Z, 3) * n, dot(C, Z, 6) * n, dot(C, Z, 9) * n, 1.3 / n, -dot(o, Z), 0]}; });
       [a, b].forEach((j, i) => { const s = have.get(j); bind(i, s.tex); bind(i + 2, s.deep); bind(i + 4, s.round); });
-      for (const u of floats ? both : both.slice(1)) { const last = u === both[1]; gl.useProgram(u.p); gl.bindFramebuffer(gl.FRAMEBUFFER, last ? null : grid.f); gl.viewport(0, 0, last ? api.w : grid.w, last ? api.h : grid.h); bind(6, last ? grid.t : null); way.forEach((w, i) => { gl.uniformMatrix3fv(u.m[i], false, w.m); gl.uniform3fv(u.q[i], w.q); }); gl.uniform2f(u.crop, ...view); gl.uniform3f(u.mix, t, fade, grain); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+      if (!floats) time = -1; const LX = Math.hypot(c[3], c[4], c[5]), LY = Math.hypot(c[6], c[7], c[8]), right = c.slice(3, 6), up = c.slice(6, 9), leaves = [];
+      if (time >= 0 && M.leaves) for (const [i, l] of M.leaves.entries()) { const d = [l[0] - E[0], l[1] - E[1], l[2] - E[2]], z = dot(d, Z), R = l[3] * 1.25; if (z < R * 1.2) continue; const x = (dot(d, right) / z - dot(Z, right)) / (LX * LX), y = (dot(d, up) / z - dot(Z, up)) / (LY * LY), s = R / (LY * z); if (Math.abs(x) > 1 + s && Math.abs(x) - s * LY / LX > 1 || Math.abs(y) - s > 1) continue; const gust = .7 + .5 * Math.sin(time * .37 + i) * Math.sin(time * .23 + i * 2.3), a = l[4] * gust * (1 - indoors) / z; leaves.push([x, y, s, 1 / Math.max(.5, z - l[3] * 1.15), a / LX, a / LY]); }
+      leaves.sort((p, q) => q[2] - p[2]).splice(6);
+      for (const u of floats ? both : both.slice(1)) { const last = u === both[1]; gl.useProgram(u.p); if (last) { gl.uniform1f(u.time, time); if (time >= 0) { gl.uniform1f(u.out, 1 - indoors); gl.uniform3f(u.e, ...E); gl.uniform3f(u.x, ...right); gl.uniform3f(u.y, ...up); gl.uniform3f(u.z, ...Z); gl.uniform1i(u.nl, leaves.length); if (leaves.length) { gl.uniform4fv(u.leaf, leaves.flatMap(l => l.slice(0, 4))); gl.uniform2fv(u.wind, leaves.flatMap(l => l.slice(4))); } } } gl.bindFramebuffer(gl.FRAMEBUFFER, last ? null : grid.f); gl.viewport(0, 0, last ? api.w : grid.w, last ? api.h : grid.h); bind(6, last ? grid.t : null); way.forEach((w, i) => { gl.uniformMatrix3fv(u.m[i], false, w.m); gl.uniform3fv(u.q[i], w.q); }); gl.uniform2f(u.crop, ...view); gl.uniform3f(u.mix, t, fade, grain); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+      if (glint && time >= 0) { const g = glint, L = f < M.open && M.lamps ? mixv(M.lamps[Math.floor(f)], M.lamps[Math.min(M.open - 1, Math.floor(f) + 1)], f % 1) : [1, 1, 1, 1, 1]; gl.useProgram(g.p); gl.bindVertexArray(g.v); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_COLOR); bind(6, grid.t); const A = right.map(v => v * view[0]), B = up.map(v => v * view[1]), by = cross(B, Z), D = 1 / dot(A, by); gl.uniform3f(g.e, ...E); gl.uniform3f(g.x, ...by.map(v => v * D)); gl.uniform3f(g.y, ...cross(Z, A).map(v => v * D)); gl.uniform3f(g.z, ...cross(A, B).map(v => v * D)); gl.uniform3f(g.in, fade, indoors, 0); gl.uniform2f(g.half, api.w / 2, api.h / 2); gl.uniform1f(g.time, time); gl.uniform1fv(g.lamp, L); gl.uniform3f(g.mix, t, fade, 0); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, g.n); gl.disable(gl.BLEND); gl.bindVertexArray(bare); }
       return true; },
     close() { stop(); for (const r of ring) if (r.tex) { for (const t of [r.tex, r.deep, r.round]) gl.deleteTexture(t); for (const f of [r.deepF, r.roundF]) gl.deleteFramebuffer(f); r.tex = null; } gl.deleteTexture(block); gl.deleteFramebuffer(blockF); if (grid) { gl.deleteTexture(grid.t); gl.deleteFramebuffer(grid.f); } for (const p of built) gl.deleteProgram(p); }};
 
   // The first pictures are fetched and decoded while the programs are still being built.
   try {
     fetchMore(); if (!(await able).supported) throw new Error("no decoder for " + M.codec);
-    for (const p of built) { while (side && !gl.isContextLost() && !gl.getProgramParameter(p, side.COMPLETION_STATUS_KHR)) await sleep(12); if (lost || gl.isContextLost()) throw new Error("the graphics card was taken away"); if (closed) throw new Error("the film cannot be decoded here"); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(`${gl.getProgramInfoLog(p)} ${p.parts.map(o => gl.getShaderInfoLog(o)).join(" ")}`); }
+    for (const p of built) { while (side && !gl.isContextLost() && !gl.getProgramParameter(p, side.COMPLETION_STATUS_KHR)) await sleep(12); if (lost || gl.isContextLost()) throw new Error("the graphics card was taken away"); if (closed) throw new Error("the film cannot be decoded here"); if (p !== built[4] && !gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(`${gl.getProgramInfoLog(p)} ${p.parts.map(o => gl.getShaderInfoLog(o)).join(" ")}`); }
   } catch (e) { stop(); throw e; }
   uS = gl.getUniformLocation(unpack, "uS"); uN = gl.getUniformLocation(rough, "uN");
-  both = built.slice(2).map(p => { const U = n => gl.getUniformLocation(p, n); gl.useProgram(p); ["uA", "uB", "uAd", "uBd", "uAr", "uBr", "uG"].forEach((n, i) => gl.uniform1i(U(n), i)); gl.uniform2f(U("uFilm"), M.w, M.h); gl.uniform2f(U("uTex"), M.w, H); return {p, mix: U("uMix"), crop: U("uCrop"), m: [U("uMA"), U("uMB")], q: [U("uPA[0]"), U("uPB[0]")]}; });
+  // The living light. Should this program fail on some card, the film runs without it.
+  let glint = null; if (M.sparks && gl.getProgramParameter(built[4], gl.LINK_STATUS)) { const p = built[4], U = n => gl.getUniformLocation(p, n), D = M.sparks, all = []; let k = 0; const seed = () => { const x = Math.sin(++k * 12.9898) * 43758.5453; return x - Math.floor(x); };
+    for (let i = 0; i < D.crystals.length; i += 3) all.push(...D.crystals.slice(i, i + 3), seed(), 1, 1, 1, 0); for (const l of D.lamps) all.push(l[0], l[1], l[2], seed(), l[3], l[4], l[5], 1 + l[6] / 10); for (const l of D.flames) all.push(...l, seed(), 1, .62, .26, 2); for (let i = 0; i < 170; i++) all.push(seed(), seed(), seed(), seed(), 1, .84, .6, 3);
+    const v = gl.createVertexArray(), b = gl.createBuffer(); gl.bindVertexArray(v); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(all), gl.STATIC_DRAW); for (const i of [0, 1]) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 32, i * 16); gl.vertexAttribDivisor(i, 1); } gl.bindVertexArray(bare); gl.useProgram(p); gl.uniform1i(U("uG"), 6);
+    glint = {p, v, n: all.length / 8, e: U("uE"), x: U("uU"), y: U("uV"), z: U("uW"), in: U("uIn"), half: U("uHalf"), time: U("uTime"), lamp: U("uLamp[0]"), mix: U("uMix")}; }
+  both = built.slice(2, 4).map(p => { const U = n => gl.getUniformLocation(p, n); gl.useProgram(p); ["uA", "uB", "uAd", "uBd", "uAr", "uBr", "uG"].forEach((n, i) => gl.uniform1i(U(n), i)); gl.uniform2f(U("uFilm"), M.w, M.h); gl.uniform2f(U("uTex"), M.w, H); return {p, mix: U("uMix"), crop: U("uCrop"), m: [U("uMA"), U("uMB")], q: [U("uPA[0]"), U("uPB[0]")], time: U("uTime"), out: U("uOut"), e: U("uE"), x: U("uRX"), y: U("uRY"), z: U("uRZ"), nl: U("uLeaves"), leaf: U("uLeaf[0]"), wind: U("uWind[0]")}; });
   api.resize(canvas.width, canvas.height); beat(); return api;
 }

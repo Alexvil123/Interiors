@@ -35,10 +35,19 @@ def statuario():
         d, wd, on = family(ang, freq, sd, th, keep); halo = np.exp(-(d / (wd * 5 + .004)) ** 1.3) * on; core = np.exp(-(d / (wd + 6e-4)) ** 2) * np.clip(on * 1.6, 0, 1); lace = np.clip(F(sd + 5, beta=1.6, lo=5, hi=160) * .35 + .75, .1, 1.15); gm = np.clip(F(sd + 6, beta=2.4, hi=9) * .6 + g, 0, 1)
         out = mix(out, np.array([.74, .72, .70], np.float32), np.clip(halo * .5 * lace, 0, 1)); out = mix(out, mix(np.broadcast_to(grey, out.shape), gold, gm), np.clip(core * lace * .86, 0, 1))
     out = out + (F(7, beta=1., lo=30) * .006)[..., None]; im = cv2.resize(np.clip(out, 0, 1), (1024, 1024), interpolation=cv2.INTER_AREA); M.save("statuario", im, q=92)
-def onyxw():
-    """Honey onyx, light and creamy, to be lit from behind: the amber slab in paler tones."""
-    from PIL import Image
-    im = np.asarray(Image.open(os.path.join(M.KEEP, "onyx_c.webp")).convert("RGB"), np.float32) / 255; t = norm01(M.lum(im)); c = ramp(t, [(0, "#a8743a"), (.16, "#d3a566"), (.36, "#edd09a"), (.6, "#fae8c4"), (.85, "#fff7e6"), (1, "#fffaf0")]); M.save("onyxw", np.clip(c, 0, 1), q=92)
+def onyxw(S=1400):
+    """Honey onyx lit from behind, 1.55 x 2.36 m, squeezed into a square: two halves of one slab opened like a book, grown in bands, with clouds of milk and hairlines of rust."""
+    w, h = 768, 2340; y, x = np.mgrid[0:h, 0:w].astype(np.float32) / 991; F = lambda sd, **k: field(w, h, S + sd, **k)
+    t = .62 * y + .5 * x + F(1, beta=3.1, lo=.3, hi=2.2) * .23 + F(2, beta=2.8, lo=1, hi=9) * .034 + F(3, beta=2.2, lo=6, hi=60) * .006; t = t - t.min(); n = 16384; u = np.clip(t / (t.max() + 1e-6), 0, 1) * (n - 1); a = u.astype(np.int32); fr = u - a; b = np.minimum(a + 1, n - 1)
+    R = rng(S + 31); f = np.fft.rfft(R.standard_normal(n)); k = np.arange(len(f), dtype=np.float64); k[0] = 1; amp = k ** -.62; amp[k < 2] = 0; amp *= np.exp(-(k / 210) ** 2); g = np.fft.irfft(f * amp, n); g = (g - g.mean()) / g.std(); g = np.tanh(g * 1.1); g = (g - g.min()) / np.ptp(g) # the bands: years of growth, some broad, some thin as a hair
+    v = (g[a] * (1 - fr) + g[b] * fr).astype(np.float32); soft = np.clip(F(4, beta=2.6, lo=.6, hi=7) * .5 + .5, 0, 1); v = v * (.45 + .55 * soft) + (1 - soft) * .55 * .62 + F(5, beta=2.4, lo=1, hi=26) * .028
+    c = ramp(np.clip(v, 0, 1), [(0, "#7d4519"), (.13, "#ad6b2b"), (.3, "#d0954b"), (.47, "#e3b76f"), (.64, "#eecb8d"), (.82, "#f5dfb3"), (1, "#f8ead0")])
+    milk = np.clip(F(6, beta=2.7, lo=.8, hi=14) * .7 - .35, 0, 1) * np.clip(F(7, beta=1.8, lo=5, hi=90) * .3 + .8, 0, 1.2); c = mix(c, np.array([.965, .905, .80], np.float32), np.clip(milk * .8, 0, .85))
+    for ang, fq, sd, th, keep in ((.5, 2.1, 20, .0032, .28), (1.35, 3.1, 30, .0019, .2), (2.3, 2.7, 40, .0015, .16)):
+        q = ((x + F(sd, beta=2.7, lo=.5, hi=6) * .06) * np.cos(ang) + (y + F(sd + 1, beta=2.7, lo=.5, hi=6) * .06) * np.sin(ang) + F(sd + 2, beta=1.9, lo=8, hi=160) * .003) * fq; d = np.abs(q - np.round(q)) / fq; on = np.clip(F(sd + 3, beta=2.4, lo=.6, hi=9) * .6 + keep, 0, 1); wd = th * (.3 + on); vein = np.exp(-(d / wd) ** 1.5) * np.clip(on * 1.5, 0, 1); glow = np.exp(-(d / (wd * 7 + .006)) ** 1.2) * on
+        c = mix(c, np.array([.80, .53, .25], np.float32), np.clip(glow * .5, 0, 1)); c = mix(c, np.array([.40, .19, .075], np.float32), np.clip(vein * .78, 0, 1))
+    c = c * (1 + F(8, beta=1.2, lo=26, hi=420) * .022 + F(9, beta=2.4, lo=1, hi=5) * .035)[..., None]; c = np.concatenate([c[:, ::-1], c], 1); W = c.shape[1]; e = np.minimum(np.arange(W), W - 1 - np.arange(W)) / 991; e2 = np.minimum(np.arange(h), h - 1 - np.arange(h)) / 991
+    c = c * (.8 + .2 * np.clip(e / .16, 0, 1) ** .6)[None, :, None] * (.8 + .2 * np.clip(e2 / .18, 0, 1) ** .6)[:, None, None]; c[:, W // 2 - 1:W // 2 + 1] *= .72; M.save("onyxw", cv2.resize(np.clip(c, 0, 1).astype(np.float32), (1024, 1024), interpolation=cv2.INTER_AREA), q=94)
 def deco():
     """Cushion silk: ivory with fine gold fans."""
     n = 1024; k = 6; y, x = np.mgrid[0:n, 0:n].astype(np.float32) / n * k; c = np.ones((n, n, 3), np.float32) * np.array([.90, .86, .78], np.float32); val = np.zeros((n, n), np.float32)
@@ -61,18 +70,38 @@ def marblef():
         c = np.ones((m, m, 3), np.float32) * np.array([.905, .872, .815], np.float32) * (1 + (rng(k + 5).random() - .5) * .035); c = mix(c, np.array([.83, .79, .73], np.float32), np.clip(F(4, beta=2.5, hi=10) * .5 + .35, 0, 1) * .5); sg = 1 if k in (0, 3) else -1
         for ang, fr, sd, th, keep, g in ((.7 * sg, 1.1, 11, .016, .45, .7), (1.1 * sg, 2.4, 21, .006, .3, .5), (-.4 * sg, 3.6, 31, .003, .2, .4)):
             t = (x + wx) * np.cos(ang) + (y + wy) * np.sin(ang) + fine; q = t * fr + F(sd, beta=3, hi=3) * .25; d = np.abs(q - np.round(q)) / fr; on = np.clip(F(sd + 1, beta=2.4, hi=6) * .55 + keep, 0, 1); wd = th * (.4 + np.clip(F(sd + 2, beta=2.2, hi=12) * .5 + .5, 0, 1.5)) * on + 1e-5
-            c = mix(c, np.array([.76, .70, .62], np.float32), np.exp(-(d / (wd * 6 + .004)) ** 1.3) * on * .4); vein = mix(np.broadcast_to(np.array([.58, .55, .51], np.float32), c.shape), np.array([.72, .55, .31], np.float32), np.clip(F(sd + 6, beta=2.4, hi=8) * .6 + g, 0, 1)); c = mix(c, vein, np.exp(-(d / (wd + 8e-4)) ** 2) * np.clip(on * 1.5, 0, 1) * .72)
+            c = mix(c, np.array([.76, .70, .62], np.float32), np.exp(-(d / (wd * 6 + .004)) ** 1.3) * on * .4); vein = mix(np.broadcast_to(np.array([.63, .60, .56], np.float32), c.shape), np.array([.74, .62, .43], np.float32), np.clip(F(sd + 6, beta=2.4, hi=8) * .6 + g, 0, 1)); c = mix(c, vein, np.exp(-(d / (wd + 8e-4)) ** 2) * np.clip(on * 1.5, 0, 1) * .5)
         yy, xx = (k // 2) * m, (k % 2) * m; out[yy:yy + m, xx:xx + m] = c
     for e in (0, m):
         for o, f in ((-1, .82), (0, .7)): out[(e + o) % n, :] *= f; out[:, (e + o) % n] *= f
     M.save("marblef", np.clip(out, 0, 1), q=92)
+def ring(n, seed, beta=2.2, lo=.6, hi=None):
+    """Noise that repeats at the edges, so that slabs of any size can be cut from it. Zero mean, unit variance."""
+    f = np.fft.rfft2(rng(seed).standard_normal((n, n)).astype(np.float32)); fy = np.fft.fftfreq(n)[:, None] * n; fx = np.fft.rfftfreq(n)[None, :] * n; r = np.hypot(fx, fy); r[0, 0] = 1; amp = r ** (-beta / 2 - .5); amp[r < lo] = 0
+    if hi: amp *= np.exp(-(r / hi) ** 4)
+    amp[0, 0] = 0; a = np.fft.irfft2(f * amp, s=(n, n)); return ((a - a.mean()) / (a.std() + 1e-9)).astype(np.float32)
 def calac():
-    """White marble of worktops and tables: the grey veins turn to gold in places."""
-    c = old("calac"); n = c.shape[0]; l = M.lum(c); v = np.clip((.86 - l) / .5, 0, 1); g = np.clip(fbm(n, 77, 2.4, 1, 14) * .55 + .55, 0, 1); gold = np.array([.70, .51, .25], np.float32); c = mix(c, mix(np.broadcast_to(np.array([.42, .41, .40], np.float32), c.shape), gold, g), np.clip(v * 1.5, 0, 1) * .85); M.save("calac", np.clip(c * np.array([1, .995, .985], np.float32), 0, 1), q=92)
+    """Calacatta gold for worktops, splashback and tables: warm white, drifting grey clouds, a few bold veins that break up into gold and lace."""
+    n = 1536; y, x = np.mgrid[0:n, 0:n].astype(np.float32) / n; F = lambda sd, **k: ring(n, 700 + sd, **k)
+    wx, wy = F(1, beta=2.7, hi=7) * .075 + F(2, beta=2.2, lo=6, hi=40) * .012, F(3, beta=2.7, hi=7) * .075 + F(4, beta=2.2, lo=6, hi=40) * .012; fine = F(5, beta=1.9, lo=10, hi=160) * .0042
+    c = np.ones((n, n, 3), np.float32) * np.array([.955, .945, .925], np.float32); cl = np.clip(F(6, beta=2.9, hi=9) * .5 + .25, 0, 1); c = mix(c, np.array([.84, .835, .83], np.float32), cl * .55); c = mix(c, np.array([.93, .885, .80], np.float32), np.clip(F(7, beta=2.8, hi=6) * .55 - .25, 0, 1) * .5)
+    grey, gold, dark = (np.array(v, np.float32) for v in ([.56, .545, .53], [.735, .575, .335], [.40, .385, .37]))
+    for a, b, sd, th, keep, g in ((1, 1, 10, .021, .62, .35), (1, 2, 20, .0085, .42, .62), (2, -1, 30, .0045, .22, .5), (3, 4, 40, .0022, .2, .45), (5, 3, 50, .0014, .16, .2)):
+        L = np.hypot(a, b); q = a * (x + wx) + b * (y + wy) + fine * L + F(sd, beta=2.8, hi=4) * .16; d = np.abs(q - np.round(q)) / L; on = np.clip(F(sd + 1, beta=2.4, hi=9) * .6 + keep, 0, 1); wd = th * (.25 + 1.25 * np.clip(F(sd + 2, beta=2., hi=26) * .5 + .45, 0, 1.7)) * on + 1e-5
+        lace = np.clip(F(sd + 3, beta=1.5, lo=8, hi=220) * .38 + .72, .05, 1.1); side = np.exp(-(d / (wd * 4.2 + .006)) ** 1.15) * on; core = np.exp(-(d / (wd * .55 + 5e-4)) ** 1.6) * np.clip(on * 1.4, 0, 1); gm = np.clip(F(sd + 4, beta=2.4, hi=10) * .7 + g, 0, 1); c = mix(c, np.array([.80, .785, .765], np.float32), np.clip(side * .62 * lace, 0, 1)); c = mix(c, mix(np.broadcast_to(mix(np.broadcast_to(grey, c.shape), dark, np.clip(F(sd + 5, beta=2.2, hi=20) * .5 + .2, 0, 1)), c.shape), gold, gm), np.clip(core * lace * .8, 0, 1))
+    c = c + (F(8, beta=.9, lo=60) * .006)[..., None]; M.save("calac", cv2.resize(np.clip(c, 0, 1), (1024, 1024), interpolation=cv2.INTER_AREA), q=93)
+def plaster():
+    """Lime plaster: the trowel marks stay, the clouds in it become faint."""
+    c = old("plaster"); m = cv2.GaussianBlur(c, (0, 0), c.shape[0] / 40, borderType=cv2.BORDER_REFLECT); M.save("plaster", np.clip(c.mean((0, 1)) + (c - m) * .9 + (m - c.mean((0, 1))) * .28, 0, 1), q=90)
+    # The relief is painted here and kept without loss: the lamps on the walls graze it, and a squeezed one shows squares and worms.
+    n = 1024; R = rng(93); steep = lambda h, k: h * (k / np.hypot(np.roll(h, -1, 0) - h, np.roll(h, -1, 1) - h).std()); own = norm01(fbm(n, 94, 2.6, 1, 6)); hand = fbm(n, 95, 2.0, 3, 90, 1, 3.2) * own + fbm(n, 96, 2.0, 3, 90, 2.6, 1) * (1 - own)
+    hm = steep(fbm(n, 97, 3.0, 2, 14), .012) + steep(hand, .02) + steep(fbm(n, 98, 1.1, 24, 330), .034) * (.55 + .9 * norm01(fbm(n, 99, 2.2, 2, 20))); pit = np.zeros((n, n), np.float32)
+    for x, y, r in zip(R.integers(0, n, 420), R.integers(0, n, 420), R.gamma(2.2, .55, 420) + .7): q = np.mgrid[-6:7, -6:7].astype(np.float32); g = np.exp(-((q[0] * (1 + .5 * R.random())) ** 2 + q[1] ** 2) / (r * r)) * min(r, 2.4) * .2; pit[np.ix_((np.arange(-6, 7) + y) % n, (np.arange(-6, 7) + x) % n)] += g
+    v = normal(hm - pit, 1.); im = np.dstack([v[..., 0] * .5 + .5, v[..., 1] * .5 + .5, np.clip(.93 + own * .04 - .02, 0, 1)]); M.Image.fromarray((np.clip(im, 0, 1) * 255 + .5).astype(np.uint8)).save(os.path.join(M.OUT, "plaster_n.webp"), lossless=True)
 def ledge(): M.save("ledge", calm(old("ledge"), .5, (1.02, 1., .95), 1.02, .84), q=90)
 def walnut(): M.save("walnut", calm(old("walnut"), .84, (1., 1., 1.), .98, 1.03), q=92)
 def oak(): M.save("oak", calm(old("oak"), .62, (1.0, 1.0, .98), 1.0, 1.0), q=90)
 def teak(): M.save("teak", calm(old("teak"), .8, (1, 1, 1), .92, 1.), q=90)
-T = {f.__name__: f for f in (rock, polish, statuario, onyxw, deco, marblef, calac, ledge, walnut, teak, oak)}
+T = {f.__name__: f for f in (plaster, rock, polish, statuario, onyxw, deco, marblef, calac, ledge, walnut, teak, oak)}
 if __name__ == "__main__":
     for k in (sys.argv[1:] or T): T[k](); print(k, "ok", flush=True)

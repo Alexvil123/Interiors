@@ -33,12 +33,12 @@ const turn = (a, x, z) => { const c = Math.cos(a), s = Math.sin(a); return [c, 0
 export function shotAt(p, aspect) {
   const tall = aspect < 1, k = pathAt(p, tall), M = marks(tall), mix = (a, b, x, y) => ramp(p, M[a] + (x || 0) * (M[b] - M[a]), M[a] + (y ?? 1) * (M[b] - M[a])), out = 1 - mix("drive", "living", .5, .9) + mix("bed", "home", .3, .5), night = mix("bed", "home", .05, .55), sk = 1.05 + .55 * Math.min(1, out);
   const fov = tall ? Math.min(74, k[6] + 12 + (1 - aspect) * 10) : aspect < 1.5 ? k[6] + (1.5 - aspect) * 14 : k[6], g = Math.min(1, out), up = mix("hall", "bedroom", .3, .9) * (1 - mix("bed", "home", .2, .45));
-  return {eye: k.slice(0, 3), at: k.slice(3, 6), fov, night, skyc: [sk * (1 - .66 * night), sk * (1 - .57 * night), sk * (1 - .36 * night)], fogc: [.16 - .13 * night, .115 - .085 * night, .12 - .07 * night], fog: .0008 + .0022 * g, exposure: 1.4, bloom: .05 + .015 * g, vignette: .24,
-    wb: [.945 + .025 * g, 1, 1.45 - .37 * g + .05 * up], look: [1.4, 1.12, 0, .12], bias: 1.2 + .3 * (1 - g), dyn: [null, turn(1.5 * mix("drive", "door", .05, 1), 0, 1.9), move(-6.3 * mix("street", "gate", .1, .8)), move(-2.2 * mix("bedroom", "bed", 0, .8))]};
+  return {eye: k.slice(0, 3), at: k.slice(3, 6), fov, night, skyc: [sk * .66 * (1 - .66 * night), sk * .85 * (1 - .57 * night), sk * 1.08 * (1 - .36 * night)], fogc: [.16 - .13 * night, .115 - .085 * night, .12 - .07 * night], fog: .0008 + .0022 * g, exposure: 1.4, bloom: .06 + .03 * g, vignette: .42, air: [.024 - .013 * night, .005], lens: 5 - 2 * g, lamps: [1 + .25 * g, 1 + 1.1 * g, 1 + 1.1 * g, 1 + .2 * g, 1],
+    wb: [.95 + .05 * g, 1, 1.32 - .16 * g + .04 * up], look: [1.52 + .08 * g, 1.11 + .03 * g, 0, .22 + .02 * g], bias: 1.2 + .3 * (1 - g), dyn: [null, turn(1.5 * mix("drive", "door", .05, 1), 0, 1.9), move(-6.3 * mix("street", "gate", .1, .8)), move(-2.2 * mix("bedroom", "bed", 0, .8))]};
 }
-// The opening, t from 0 to 1: a glide down to the wet street while the house lights up, group by group.
+// The opening, t from 0 to 1: from a hand above the wet road, where the house lies in a puddle, back and up, while it lights up group by group.
 export function opening(t, aspect) {
-  const s = shotAt(0, aspect), k = smooth(smooth(clamp01(t)) * .5 + clamp01(t) * .5), tall = aspect < 1, from = tall ? [[.6, 3.4, 24.9], [1.6, 4.5, 0], 3] : [[-2.4, 4.5, 23.8], [-1.0, 3.3, 0], 4]; const m = (a, b) => a.map((v, i) => v + (b[i] - v) * k);
+  const s = shotAt(0, aspect), k = smooth(smooth(clamp01(t)) * .5 + clamp01(t) * .5), tall = aspect < 1, from = tall ? [[1.2, .26, 18.2], [-.4, 1.5, 6], 0] : [[1.6, .22, 17.6], [-1.2, .6, 8], 12]; const m = (a, b) => a.map((v, i) => v + (b[i] - v) * k);
   s.eye = m(from[0], s.eye); s.at = m(from[1], s.at); s.fov += from[2] * (1 - k); const on = (a, b) => { const x = clamp01((t - a) / (b - a)); return x * x * (3 - 2 * x); };
-  s.lamps = [.02 + .98 * on(.3, .62), .015 + .985 * on(.42, .74), .01 + .99 * on(.54, .86), .12 + .88 * on(.1, .34), .02 + .98 * on(.62, .88)]; return s;
+  s.lamps = [.04 + .96 * on(.07, .36), .02 + .98 * on(.2, .52), .015 + .985 * on(.32, .64), .14 + .86 * on(0, .2), .03 + .97 * on(.46, .74)].map((v, i) => v * s.lamps[i]); return s;
 }
