@@ -14,6 +14,9 @@
     function load() {
       if (loaded) return;
       loaded = true;
+      // The same picture as the image behind the film: phones got a lighter copy there.
+      const still = section.querySelector('.sf-picture img');
+      if (still) video.poster = still.currentSrc || still.src;
       // Prefer the attached original 1080p WebM, with no resize or re-encoding.
       video.src = video.canPlayType('video/webm') ? section.dataset.webm : section.dataset.mp4;
       video.load();

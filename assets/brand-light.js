@@ -3,7 +3,8 @@
   const home = Boolean(document.querySelector('script[src*="/_next/"]'));
   function mount() {
     const footer = document.querySelector('.studio-footer, main > footer#contact');
-    if (!footer || (home && !document.querySelector('.galaxy-nav')?.dataset.enhanced)) return false;
+    // On the home page React may still replace the footer until navigation.js has added its sections.
+    if (!footer || (home && !document.documentElement.dataset.gxHero)) return false;
     if (footer.querySelector('.gx-brand-light')) return true;
     const band = document.createElement('div');
     band.className = 'gx-brand-light';

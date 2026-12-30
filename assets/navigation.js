@@ -315,6 +315,18 @@
     if (active?.nav.isConnected) root.classList.add("nav-js");
   };
   const hydrated = element => element && Object.keys(element).some(key => key.startsWith("__reactFiber"));
+  // React marks the header long before it is through with the page. On a slow
+  // phone line it then draws the whole page once more, 10 to 20 seconds later,
+  // and everything added before that is gone. So ask React's root: once it is
+  // no longer waiting ("dehydrated"), the page stays as it is.
+  const reactIsDone = () => {
+    const header = document.querySelector(".galaxy-nav");
+    const key = header && Object.keys(header).find(name => name.startsWith("__reactFiber"));
+    let fiber = key && header[key];
+    while (fiber?.return) fiber = fiber.return;
+    const current = fiber?.stateNode?.current;
+    return Boolean(current?.child && current.memoizedState?.isDehydrated === false);
+  };
   // ---------- Home page: soft fade and galaxy stars ----------
   // Where the mist used to be (hero to About, cards to the residential collection), the next
   // section now rises out of a soft dark fade with a few twinkling stars in
@@ -422,7 +434,7 @@
     if (!document.querySelector('script[src^="/assets/hero-house.js"]')) {
       const villa = document.createElement("script");
       villa.type = "module";
-      villa.src = "/assets/hero-house.js?v=32";
+      villa.src = "/assets/hero-house.js?v=35";
       document.body.append(villa);
     }
     // 360° walkthrough before the footer (pano.js).
@@ -439,8 +451,6 @@
 
   const watch = () => {
     upgrade();
-    decorateHome();
-    refineHome();
     new MutationObserver(upgrade).observe(document.body, {childList: true});
     new MutationObserver(() => {
       if (active?.nav.isConnected && !root.classList.contains("nav-js")) root.classList.add("nav-js");
@@ -450,6 +460,7 @@
   if (!usesReact) { watch(); return; }
   const started = performance.now();
   const idle = window.requestIdleCallback || (callback => setTimeout(callback, 200));
+  // The header: its menu is needed early, and upgrade() repeats if React replaces it.
   (function waitForHydration() {
     const current = document.querySelector(".galaxy-nav");
     const anchors = current ? current.querySelectorAll("a") : [];
@@ -458,6 +469,17 @@
       idle(watch, {timeout: 1200});
     } else {
       setTimeout(waitForHydration, 80);
+    }
+  })();
+  // The sections: only once React is done with the page.
+  let complete = 0;
+  (function waitForReact() {
+    if (!complete && document.readyState === "complete") complete = performance.now();
+    // Eight seconds after everything has loaded, React is not coming any more.
+    if (reactIsDone() || (complete && performance.now() - complete > 8000)) {
+      idle(() => { upgrade(); decorateHome(); refineHome(); }, {timeout: 1200});
+    } else {
+      setTimeout(waitForReact, 80);
     }
   })();
 })();

@@ -1,0 +1,150 @@
+/* Phones and tablets: the corrections after the responsive audit of 29 December 2026.
+   Loaded last on every page. Desktop with a mouse stays as it was, unless a line says otherwise. */
+
+/* ---------- Page tops ----------
+   The top picture is drawn 14 % larger than its place, because it drifts while the page scrolls.
+   Where the text stands below it, the picture is kept inside its own frame: --py is the drift. */
+@media(max-width:780px) and (prefers-reduced-motion:no-preference){
+  .art-page:is(.art-hero-split,.art-hero-portrait,.art-hero-arch)>.cinema>img.m-px,.ed>.split>img.m-px{clip-path:inset(calc(6.14% - var(--py,0px)/1.14) 6.14% calc(6.14% + var(--py,0px)/1.14) round var(--top-round,0))}
+  .art-page.art-hero-arch>.cinema>img.m-px{--top-round:193px 193px 0 0}
+}
+@media(max-width:600px) and (prefers-reduced-motion:no-preference){
+  .art-page.art-hero-cover>.cinema>img.m-px{clip-path:inset(calc(6.14% - var(--py,0px)/1.14) 6.14% calc(6.14% + var(--py,0px)/1.14))}
+}
+
+/* ---------- Planning tables ----------
+   On a phone each row becomes a card, so that all three columns can be read without pushing the table sideways. */
+@media(max-width:680px){
+  .gx-table-scroll,.expansion-table{overflow:visible}
+  .gx-document .gx-table-scroll table,.expansion-table table{display:block;min-width:0}
+  :is(.gx-table-scroll,.expansion-table) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  :is(.gx-table-scroll,.expansion-table) :is(tbody,tr){display:block}
+  :is(.gx-table-scroll,.expansion-table) tbody :is(th,td){display:block;width:auto;padding:0;border:0}
+  :is(.gx-table-scroll,.expansion-table) tbody tr{padding:22px 0;border-bottom:1px solid #ffffff26}
+  .gx-table-scroll tbody tr{padding-inline:12px;border-color:#d3d0c4}
+  .gx-table-scroll tbody tr:first-child,.expansion-table tbody tr:first-child{border-top:1px solid #ffffff26}
+  .gx-table-scroll tbody tr:first-child{border-top-color:#c8c5b9}
+  .gx-document .gx-table-scroll td:first-child,.expansion-table tbody th{width:auto;font-size:18px;line-height:1.4}
+  :is(.gx-table-scroll,.expansion-table) td[data-label]{margin-top:14px}
+  :is(.gx-table-scroll,.expansion-table) td[data-label]::before{content:attr(data-label);display:block;margin-bottom:3px;font-size:12px;letter-spacing:.06em;color:#685f47}
+  .expansion-table td[data-label]::before{color:#fdd224}
+}
+
+/* Pale letters on cream paper: the planning pages and the cream demo cards (every size). */
+.ed .gx-workbook p.gx-eyebrow{color:#6d5932}
+.ed .gx-workbook .gx-document p.gx-note{color:#565d53}
+.art-page.art-gallery-notebook :is(.dg-card-top,.dg-copy .dg-materials strong),
+.art-page:is(.art-gallery-editorial,.art-gallery-play) .dg-card:first-child .dg-materials strong,.art-page.art-gallery-salon .dg-card:nth-child(2) .dg-materials strong{color:#5f6359}
+
+/* ---------- Letters: nothing that is meant to be read is smaller than 12 px on a phone or tablet ---------- */
+@media(max-width:1024px),(pointer:coarse){
+  .ed :is(.vs-eyebrow,.vs-chapter),.art-page>.art-focus,.art-page>.art-focus>:is(div,a),.art-page>:is(.cinema,.split,.category-mast,.mast) .kicker,.ed .kicker,.ed>.cinema .kicker,
+  .art-page .dg-card-top,.dg-card-top,.dg-materials strong,.dg-view-label,.art-page .dg-view-label,.dg-modal-top,.dg-modal-caption,.ed .dg-gallery .dg-disclaimer,
+  .ed :is(.feature-pair,.plate) figcaption,.ed figcaption,.art-guide-image figcaption,.ed .worksheet small,.gx-upgrade .gx-eyebrow,.gx-evidence-row article>span{font-size:12px}
+  .ed .dg-gallery .dg-eyebrow,.ed .gx-pano-view .gx-pano-label,.ed .gx-pano-view .gx-pano-label span,.art-page>.split:first-child .kicker,.ed dl dt,.gx-document th,.expansion-table thead th{font-size:12px}
+  .ed .cinema .concept-caption{font-size:12px!important}
+  .ed :is(.vs-eyebrow,.vs-chapter){letter-spacing:.16em}
+  .art-page .dg-card-top,.dg-card-top{letter-spacing:.06em}
+  .dg-materials strong{letter-spacing:.1em}
+  .ed :is(.feature-pair,.plate) figcaption{letter-spacing:.05em}
+  .scroll-film :is(.sf-kicker,.sf-caption,.sf-instruction),.scroll-film .sf-steps li{font-size:12px}
+  .scroll-film .sf-caption{letter-spacing:.06em}
+}
+/* The words in the drawn floor plans shrink with the drawing: about 11 px on a phone instead of 8. */
+@media(max-width:600px){.gx-plan-diagram text{font-size:15.5px}}
+
+/* ---------- Things to tap: at least 44 px high ----------
+   ::before makes the area for the finger larger; nothing moves on the screen. */
+@media(max-width:1024px),(pointer:coarse){
+  .dg-brief,.art-focus>a,.ed .action,.gx-choice>summary{position:relative}
+  :is(.dg-brief,.art-focus>a,.ed .action,.gx-choice>summary)::before{content:"";position:absolute;inset:-9px 0}
+  .art-focus>a::before{inset:-7px 0}
+  .ed .casebody .action{margin-block:4px}
+  .ed .action::before{inset:-5px 0}
+  .ed .indexlinks{gap:0 28px}
+  .ed .indexlinks a,.ed .timeline nav a,.studio-footer nav a{display:inline-flex;align-items:center;min-height:44px;padding-block:0}
+  .studio-footer nav .m-roll,.ed .indexlinks .m-roll{flex:none}
+}
+/* The button in the footer lost the room at its sides on small screens. */
+@media(max-width:780px){.studio-footer .gx-mini-nav a{padding:8px 16px}}
+
+/* ---------- Contact form: an iPhone enlarges the whole page when a field has letters under 16 px ---------- */
+@media(max-width:1024px),(pointer:coarse){.ed .worksheet :is(input,select,textarea){font-size:16px}}
+
+/* ---------- "Explore this idea": the line with the Close button stays while the text scrolls (every size) ---------- */
+.dg-modal-top{position:sticky;top:0;z-index:3;background:#12171f}
+
+/* ---------- Closing box: the button may use two lines on the narrowest phones, its arrow was cut off ---------- */
+@media(max-width:400px){.ed>.closing{padding-inline:24px}.ed>.closing .action{letter-spacing:.06em}}
+@media(max-width:340px){.ed>.closing .action{font-size:12px;letter-spacing:.02em}}
+
+/* ---------- Home: the line of rooms under the villa ---------- */
+@media(max-width:767px){html .gx-build li{font-size:clamp(10.5px,3vw,12px);letter-spacing:.04em}}
+/* On an upright tablet "Scroll to step inside" stands one line higher: it ran into the word "Bedroom". */
+@media(min-width:768px) and (max-width:1023px) and (min-height:501px){html .gx-build-hint{bottom:calc(clamp(30px,5vh,52px) + 54px)}}
+/* On a phone held sideways only the room of the moment has its name: the last name stood on the lit house sign. */
+@media(orientation:landscape) and (max-height:500px){html .gx-build{gap:14px}html .gx-build li:not(.is-now) button{gap:0;font-size:0}}
+
+/* ---------- Home: "Watch an empty hall become a room" ---------- */
+.at-room-top b{font-weight:inherit}
+.at-room-steps{align-items:start}
+@media(max-width:760px){
+  .at-room-top{padding-block:4px;font-size:clamp(10.5px,2.9vw,12px);letter-spacing:.06em;white-space:nowrap}
+  .at-room-top b{display:none}
+  .at-room-top>a{padding-block:12px;letter-spacing:.03em}
+  .at-room-concept{right:16px;font-size:11px;letter-spacing:.08em}
+  .at-room-enquire{min-height:44px;font-size:12px;letter-spacing:.05em}
+  .at-room-steps button span:last-child{overflow:visible;font-size:12px;line-height:1.25;white-space:normal}
+  .at-room-scroll-hint{font-size:12px;letter-spacing:.03em}
+}
+@media(max-width:360px){.at-room-steps{gap:6px}.at-room-steps button span:last-child{font-size:11px}.at-room-scroll-hint{font-size:11px}}
+@media(min-width:761px) and (max-width:1024px){.at-room-top,.at-room-concept,.at-room-scroll-hint,.at-room-steps button{font-size:12px}.at-room-top{letter-spacing:.08em}.at-room-top>a{margin-block:-8px;padding-block:14px}.at-room-enquire{min-height:44px;font-size:12px}}
+/* The stage never gets taller than the screen: on low screens its last lines were below the edge. */
+.at-room-stage{min-height:min(520px,calc(100svh - var(--room-header)))}
+/* A phone held sideways: the picture on the left, the words on the right. */
+@media(orientation:landscape) and (max-height:500px){
+  .at-room-stage{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1.25fr) minmax(0,1fr)}
+  .at-room-top{grid-column:1/-1;padding:2px 24px}
+  .at-room-bottom{display:flex;flex-direction:column;justify-content:center;padding:10px 24px;border-top:0;border-left:1px solid #f5f0e71a}
+  .at-room-caption{flex-wrap:wrap;gap:6px 14px}
+  .at-room-caption h2{font-size:22px}.at-room-caption p{font-size:12.5px;line-height:1.4}
+  .at-room-steps{gap:8px;margin-top:10px}.at-room-steps button span:last-child{display:block;font-size:11px;line-height:1.2}
+  .at-room-scroll-hint{display:none}
+}
+
+/* ---------- Home: "Three rooms, one home" ----------
+   The words have 28 % of the screen height. On phones under 760 px that was too little and their last line was cut. */
+@media(max-width:1023px){#residence-02 .ap-text>span{flex:none}}
+@media(max-width:767px) and (orientation:portrait) and (max-height:760px){
+  #residence-02 .ap-stage>div>div:has(>.ap-text){top:54.5%;bottom:15.5%}
+  #residence-02 .ap-text{gap:6px}
+  #residence-02 .ap-text>span:first-child p{line-height:1.25}
+  #residence-02 .ap-text h2{font-size:26px}
+  #residence-02 .ap-text p.text-xs{line-height:1.42}
+}
+@media(max-width:767px) and (orientation:portrait) and (max-height:600px){
+  #residence-02 .ap-text h2{font-size:23px}
+  #residence-02 .ap-text>span:last-child{display:none}
+}
+
+/* ---------- Home: letters and things to tap ---------- */
+@media(max-width:1023px){
+  main [class*="text-[10px]"]{font-size:12px}
+  main .rs-copy{font-size:12px}
+}
+@media(orientation:landscape) and (max-height:500px) and (max-width:1023px){
+  main .ap-text [class*="text-[10px]"]{font-size:11px;letter-spacing:.1em}
+  main .ap-text p.text-xs{font-size:12px}
+  /* The next room's small picture stands right under the words; the counter on the left stands beside the large one. */
+  #residence-02 .ap-text>span:last-child{display:none}
+  main .ap-label{flex-direction:column;align-items:flex-start;gap:3px;letter-spacing:.04em}
+}
+@media(max-width:1023px),(pointer:coarse){
+  .gx-build li button,.gx-tour-skip,.hero-actions a{position:relative}
+  .gx-tour-skip{position:absolute}
+  .gx-build li button::before{content:"";position:absolute;inset:-9px -5px}
+  .gx-tour-skip::before{content:"";position:absolute;inset:-7px 0}
+  .hero-actions a::before{content:"";position:absolute;inset:-8px 0}
+  main>footer#contact a.footer-reveal{display:flex;align-items:center;min-height:44px}
+}
+.gx-pano-hint{white-space:nowrap}

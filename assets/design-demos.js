@@ -59,7 +59,7 @@
   const item=items[index];
   modal.querySelector('.dg-modal-count').textContent=`Demo ${String(index+1).padStart(2,'0')} / ${String(items.length).padStart(2,'0')}`;
   modal.querySelector('#dg-modal-title').textContent=item.title;
-  const picture=modal.querySelector('.dg-modal-image');picture.src=item.image;picture.alt=item.alt;
+  const picture=modal.querySelector('.dg-modal-image');picture.sizes=item.sizes||'';picture.srcset=item.srcset||'';picture.src=item.image;picture.alt=item.alt;
   modal.querySelector('.dg-modal-description').textContent=item.description;
   modal.querySelector('.dg-materials span').textContent=item.materials;
   const list=modal.querySelector('ul');list.replaceChildren(...item.details.map(text=>{const li=document.createElement('li');li.textContent=text;return li;}));

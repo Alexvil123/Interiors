@@ -23,7 +23,7 @@
     const scenes = data.frames.map((item, index) => {
       const scene = make('article', 'vs-scene'); scene.id = 'vs-scene-' + index;
       if (item.image) {
-        const img = make('img', 'vs-image'); img.src = item.image; img.alt = item.alt;
+        const img = make('img', 'vs-image'); if (item.srcset) { img.sizes = item.sizes; img.srcset = item.srcset; } img.src = item.image; img.alt = item.alt;
         img.loading = 'lazy'; img.decoding = 'async'; img.width = item.width || 1600; img.height = item.height || 1000;
         if(item.position)img.style.objectPosition=item.position;
         scene.append(img);

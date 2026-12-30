@@ -6,6 +6,7 @@
       desc: "Natural daylight across bare timber floors—every transformation starts with spatial potential.",
       label: "Empty hall",
       img: "/assets/images/transformation/stage-01-empty.jpg",
+      width: 1672,
       alt: "Empty living room with bare walls and timber flooring"
     },
     {
@@ -14,6 +15,7 @@
       desc: "Honed travertine stone paneling framed by warm walnut timber pilasters.",
       label: "Wall finishes",
       img: "/assets/images/transformation/stage-02-walls.jpg",
+      width: 2000,
       alt: "Travertine stone wall paneling and walnut trim"
     },
     {
@@ -22,6 +24,7 @@
       desc: "Architectural cove false ceiling with warm indirect LED strips and recessed downlights.",
       label: "Ceiling & light",
       img: "/assets/images/transformation/stage-03-ceiling.jpg",
+      width: 2000,
       alt: "Architectural cove false ceiling with warm LED lighting"
     },
     {
@@ -30,6 +33,7 @@
       desc: "Sheer and linen drapery, a hand-woven wool rug, and a floating walnut media console.",
       label: "Joinery & drapes",
       img: "/assets/images/transformation/stage-04-joinery.jpg",
+      width: 2000,
       alt: "Sheer drapery, woven rug, floating walnut TV console and media wall"
     },
     {
@@ -38,6 +42,7 @@
       desc: "Curved bouclé seating, travertine coffee table, brushed brass arc lamp, and curated art.",
       label: "Finished room",
       img: "/assets/images/transformation/stage-05-complete.jpg",
+      width: 1672,
       alt: "Completed luxury living room with curved sofa, coffee table, brass arc lamp and decor"
     }
   ];
@@ -54,7 +59,16 @@
         return (
           '<img src="' +
           s.img +
-          '" alt="' +
+          // phones get a lighter copy with the same number of pixels (scripts/phone_pictures.py)
+          '" srcset="' +
+          s.img.replace("transformation/", "phone/").replace(".jpg", ".webp") +
+          " " +
+          s.width +
+          "w, " +
+          s.img +
+          ' 3000w" sizes="(max-width:600px) ' +
+          Math.floor(s.width / 3) +
+          'px, 3000px" alt="' +
           s.alt +
           '" loading="eager" decoding="async" style="opacity:' +
           (i === 0 ? "1" : "0") +
@@ -81,7 +95,7 @@
 
     sec.innerHTML =
       '<div class="at-room-stage">' +
-      '<div class="at-room-top"><span>GALAXY INTERIORS <i>/</i> THE MAKING OF A ROOM</span><a href="#residence-slides">Skip to collection <span aria-hidden="true">↓</span></a></div>' +
+      '<div class="at-room-top"><span><b>GALAXY INTERIORS <i>/</i> </b>THE MAKING OF A ROOM</span><a href="#residence-slides">Skip to collection <span aria-hidden="true">↓</span></a></div>' +
       '<div class="at-room-scene" role="img" aria-label="' +
       stages[0].title +
       " " +

@@ -6,7 +6,8 @@
  const make=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text)el.textContent=text;return el;};
  const link=(text,url)=>{const a=make('a','',text);a.href=url;return a;};
  function mount(){
-  if(home&&!document.querySelector('.galaxy-nav')?.dataset.enhanced){requestAnimationFrame(mount);return;}
+  // On the home page React may still replace the footer until navigation.js has added its sections.
+  if(home&&!document.documentElement.dataset.gxHero){requestAnimationFrame(mount);return;}
   if(document.documentElement.dataset.refinements)return;
   document.documentElement.dataset.refinements='ready';
   if(home){
@@ -17,7 +18,7 @@
       ['luxury-studio-living.jpg','Living, comfortably.','Ivory and walnut living room with a fluted TV wall','Seating, media storage and a clear route to the balcony.'],
       ['luxury-studio-bedroom.jpg','Slower mornings.','Dusty rose bedroom with fitted wardrobes','A restful bed wall, practical storage and soft bedside light.'],
       ['luxury-studio-kitchen.jpg','Room for the everyday.','Navy and white modular kitchen','Quartz worktops, fitted storage and considered task lighting.']
-    ].map(([image,title,alt,text])=>'<article class="gx-commercial-card"><img src="/assets/images/'+image+'" alt="'+alt+'" loading="lazy"><h3>'+title+'</h3><p>'+text+'</p></article>').join('')+'</div>';
+    ].map(([image,title,alt,text])=>'<article class="gx-commercial-card"><img src="/assets/images/'+image+'" srcset="/assets/images/phone/'+image.replace('.jpg','.webp')+' 1536w, /assets/images/'+image+' 3000w" sizes="(max-width:600px) 512px, 3000px" alt="'+alt+'" loading="lazy"><h3>'+title+'</h3><p>'+text+'</p></article>').join('')+'</div>';
     document.querySelector('main>section:first-child')?.after(collection);
    }
   }

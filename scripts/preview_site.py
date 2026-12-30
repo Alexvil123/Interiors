@@ -1,11 +1,21 @@
-"""Quiet local-only preview with enough capacity for the image-rich site."""
+"""Quiet preview with enough capacity for the image-rich site.
+
+    python scripts/preview_site.py              http://127.0.0.1:8010/, this computer only
+    python scripts/preview_site.py 5173 ::      every address of this computer, like python -m http.server
+"""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import contextlib
 import re
 import shutil
+import socket
+import sys
 
 class PreviewHandler(SimpleHTTPRequestHandler):
+    # Keeps the connection open between requests; every answer below states its length.
+    protocol_version = 'HTTP/1.1'
+
     def send_head(self):
         # Video scrubbing needs byte ranges, including on the local preview.
         # SimpleHTTPRequestHandler otherwise advertises a non-seekable stream.
@@ -59,8 +69,19 @@ class PreviewServer(ThreadingHTTPServer):
     request_queue_size = 128
     daemon_threads = True
 
+    def server_bind(self):
+        # "localhost" can mean ::1 or 127.0.0.1; an IPv6 socket answers to both.
+        if self.address_family == socket.AF_INET6:
+            with contextlib.suppress(OSError):
+                self.socket.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 0)
+        super().server_bind()
+
 if __name__ == '__main__':
     root = Path(__file__).resolve().parents[1]
     handler = partial(PreviewHandler, directory=str(root))
-    with PreviewServer(('127.0.0.1', 8010), handler) as server:
+    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8010
+    address = sys.argv[2] if len(sys.argv) > 2 else '127.0.0.1'
+    if ':' in address:
+        PreviewServer.address_family = socket.AF_INET6
+    with PreviewServer((address, port), handler) as server:
         server.serve_forever()
