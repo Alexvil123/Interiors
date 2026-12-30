@@ -3,9 +3,9 @@
    through the gate and the front door, around the living room, past the kitchen, up the stone stair,
    into the bedroom and out over the garden. The tour is a film that was calculated ahead of time with
    real light (scripts/villa-studio); villa-cine.js plays it, bound to the scroll. */
-import {createFilm} from "/assets/villa-cine.js?v=32";
+import {createFilm} from "/assets/villa-cine.js?v=35";
 
-const VER = "32", FILES = "/assets/3d/villa/film/", root = document.documentElement; let hero = null, wrap = null;
+const VER = "35", FILES = "/assets/3d/villa/film/", root = document.documentElement; let hero = null, wrap = null;
 const clamp01 = x => x < 0 ? 0 : x > 1 ? 1 : x, smooth = x => x * x * (3 - 2 * x);
 
 const ROOMS = [
@@ -25,9 +25,9 @@ const CSS = `.gx-build-hint.is-off span::after{animation:none}
 .gx-hero-3d main>section:first-child .hero-image-wrap{transform:none!important}
 .gx-hero-3d main>section:first-child .hero-image-wrap>:not(.gx-3d-canvas):not(.gx-3d-shade){display:none!important}
 .gx-3d-slides{overflow:hidden}.gx-3d-slides i{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;will-change:transform,opacity}
-.gx-3d-shade{background:linear-gradient(90deg,#12171fb8 0%,#12171f59 26%,#12171f00 52%),linear-gradient(0deg,#12171f8c 0%,#12171f00 26%)}
+.gx-3d-shade{background:radial-gradient(ellipse 42% 54% at 0 19%,#040609c2 0%,#04060985 42%,#04060900 100%),linear-gradient(0deg,#04060973 0%,#04060900 24%)}
 .gx-3d-bar{position:absolute;z-index:8;left:0;right:0;top:0;height:7svh;background:#05070a;pointer-events:none;transform:scaleY(0);transform-origin:50% 0;transition:transform 2.2s cubic-bezier(.65,0,.2,1)}.gx-3d-bar+.gx-3d-bar{top:auto;bottom:0;transform-origin:50% 100%}.gx-3d-bar.is-on{transform:none;transition:none}
-.gx-3d-foot{position:absolute;z-index:9;inset:auto 0 0;height:min(56svh,460px);pointer-events:none;opacity:0;transition:opacity .7s;background:radial-gradient(ellipse 74% 100% at 0 100%,#0d1118d9 0%,#0d111880 38%,#0d111800 72%),linear-gradient(0deg,#0d1118b8 0%,#0d111870 70px,#0d111800 170px)}
+.gx-3d-foot{position:absolute;z-index:9;inset:auto 0 0;height:min(56svh,460px);pointer-events:none;opacity:0;transition:opacity .7s;background:radial-gradient(ellipse 74% 100% at 0 100%,#040609c7 0%,#0406096e 38%,#04060900 70%),linear-gradient(0deg,#040609a6 0%,#04060961 70px,#04060900 160px)}
 .gx-3d-foot.is-on{opacity:1}
 .gx-tour-cap{text-shadow:0 1px 18px #0d1118b3;transform:none}
 .gx-tour-cap p:first-child::after{content:"";display:inline-block;vertical-align:middle;width:72px;height:1px;margin-left:14px;background:linear-gradient(90deg,#fdd224,#fdd22400);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.1s .1s cubic-bezier(.2,.7,.1,1)}
@@ -35,7 +35,7 @@ const CSS = `.gx-build-hint.is-off span::after{animation:none}
 .gx-tour-cap p:last-child{margin-top:4px;opacity:0;transition:opacity .9s .4s}
 .gx-tour-cap.is-on p:first-child::after,.gx-tour-cap.is-on h2 span{transform:none}.gx-tour-cap.is-on p:last-child{opacity:1}
 .gx-build li{color:#f5f0e7d9;text-shadow:0 1px 10px #0d1118cc}
-@media(max-width:767px){.gx-3d-shade{background:linear-gradient(180deg,#12171fa6 0%,#12171f4d 34%,#12171f00 56%),linear-gradient(0deg,#12171fa6 0%,#12171f00 24%)}.gx-3d-foot{height:44svh;background:linear-gradient(0deg,#0d1118e0 0%,#0d111899 45%,#0d111800 100%)}}`;
+@media(max-width:767px){.gx-3d-shade{background:linear-gradient(180deg,#04060994 0%,#04060942 34%,#04060900 56%),linear-gradient(0deg,#04060994 0%,#04060900 24%)}.gx-3d-foot{height:44svh;background:linear-gradient(0deg,#040609cf 0%,#04060985 45%,#04060900 100%)}}`;
 
 // The files cannot be had at all: the still picture of the villa stays (galaxy-loader.js shows it).
 const parts = [];
@@ -71,7 +71,7 @@ async function start() {
   await free; early = false;
   if (document.querySelector(".gx-3d-canvas")) { if (film) film.close(); return; } // another copy of this script was quicker
   const SCREENS = still ? 0 : 10, mid = (a, b, t = .5) => marks[a] + (marks[b] - marks[a]) * t;
-  const BOUNDS = [mid("door", "living", .75), mid("sofa", "dining"), mid("kitchen", "hall", .6), mid("stair", "bedroom", .6), mid("bed", "home", .42), 2]; // where each room ends along the tour
+  const BOUNDS = [mid("door", "living", .5), mid("sofa", "dining"), mid("kitchen", "hall", .6), mid("stair", "bedroom", .6), mid("bed", "home", .42), 2]; // where each room ends along the tour
   const ROOM_AT = [0, mid("door", "living", .85), marks.kitchen, marks.stair, marks.bed];                                                              // where the room buttons lead
 
   // ---------- Page ----------

@@ -11,9 +11,9 @@
 [class*="z-[200]"][class*="bg-[#2A2725]"]{visibility:hidden!important}
 html{scrollbar-gutter:stable}
 html:not(.gx-no-3d) main>section:first-child{background:#12171f!important}
-html:not(.gx-no-3d){--gx-villa:url(/assets/3d/villa/poster.webp?v=32);--gx-dim:linear-gradient(#0000,#0000)}
-@media(max-aspect-ratio:1/1){html:not(.gx-no-3d){--gx-villa:url(/assets/3d/villa/poster-tall.webp?v=32)}}
-html.gx-3d-still{--gx-dim:linear-gradient(90deg,#12171fb8 0%,#12171f59 26%,#12171f00 52%)}
+html:not(.gx-no-3d){--gx-villa:url(/assets/3d/villa/poster.webp?v=35);--gx-dim:linear-gradient(#0000,#0000)}
+@media(max-aspect-ratio:1/1){html:not(.gx-no-3d){--gx-villa:url(/assets/3d/villa/poster-tall.webp?v=35)}}
+html.gx-3d-still{--gx-dim:radial-gradient(ellipse 42% 54% at 0 19%,#040609c2 0%,#04060985 42%,#04060900 100%)}
 html:not(.gx-no-3d) main>section:first-child .hero-image-wrap{background:var(--gx-dim),#12171f var(--gx-villa) center/cover!important}
 html:not(.gx-no-3d) main>section:first-child .hero-image-wrap>:not(.gx-3d-canvas):not(.gx-3d-shade),html:not(.gx-no-3d) main>section:first-child :is(.hero-meta,.hero-bottom){opacity:0!important;transition:none!important}
 #g-loader{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:#12171f;color:#f5f0e7;font-family:"Familjen Grotesk",Arial,sans-serif;transition:transform .95s cubic-bezier(.76,0,.24,1)}
@@ -78,14 +78,14 @@ html:not(.gx-no-3d) main>section:first-child .hero-image-wrap>:not(.gx-3d-canvas
       link.as = "fetch";
       link.crossOrigin = "anonymous";
     }
-    link.href = `${file}?v=32`;
+    link.href = `${file}?v=35`;
     document.head.append(link);
   }
   // A request can get lost: ask for the tour again, a little later each time. If it never comes, the still picture stays.
   const villa = (n, before) => {
     const script = document.createElement("script");
     script.type = "module";
-    script.src = `/assets/hero-house.js?v=32${n ? "&n=" + n : ""}`;
+    script.src = `/assets/hero-house.js?v=35${n ? "&n=" + n : ""}`;
     script.onerror = () => { if (n < 6) setTimeout(villa, 300 * 2 ** n, n + 1, script); else root.classList.add("gx-3d-still"); };
     before ? before.replaceWith(script) : document.head.append(script);
   };

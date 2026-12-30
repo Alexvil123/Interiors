@@ -30,11 +30,12 @@ const SETS = [build(false), build(true)];
 export const marks = tall => SETS[tall ? 1 : 0].mark;
 export function pathAt(p, tall) { const S = SETS[tall ? 1 : 0].S, x = clamp01(p) * N, i = Math.min(N - 1, Math.floor(x)), t = x - i; return S[i].map((v, j) => v + (S[i + 1][j] - v) * t); }
 const turn = (a, x, z) => { const c = Math.cos(a), s = Math.sin(a); return [c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, x - x * c - z * s, 0, z + x * s - z * c, 1]; }, move = x => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, 0, 0, 1];
+// The air is clear: haze between the lamps and the eye (fog, air) lay over the picture like mist and took the black out of it.
 export function shotAt(p, aspect) {
   const tall = aspect < 1, k = pathAt(p, tall), M = marks(tall), mix = (a, b, x, y) => ramp(p, M[a] + (x || 0) * (M[b] - M[a]), M[a] + (y ?? 1) * (M[b] - M[a])), out = 1 - mix("drive", "living", .5, .9) + mix("bed", "home", .3, .5), night = mix("bed", "home", .05, .55), sk = 1.05 + .55 * Math.min(1, out);
   const fov = tall ? Math.min(74, k[6] + 12 + (1 - aspect) * 10) : aspect < 1.5 ? k[6] + (1.5 - aspect) * 14 : k[6], g = Math.min(1, out), up = mix("hall", "bedroom", .3, .9) * (1 - mix("bed", "home", .2, .45));
-  return {eye: k.slice(0, 3), at: k.slice(3, 6), fov, night, skyc: [sk * .66 * (1 - .66 * night), sk * .85 * (1 - .57 * night), sk * 1.08 * (1 - .36 * night)], fogc: [.16 - .13 * night, .115 - .085 * night, .12 - .07 * night], fog: .0008 + .0022 * g, exposure: 1.4, bloom: .06 + .03 * g, vignette: .42, air: [.024 - .013 * night, .005], lens: 5 - 2 * g, lamps: [1 + .25 * g, 1 + 1.1 * g, 1 + 1.1 * g, 1 + .2 * g, 1],
-    wb: [.95 + .05 * g, 1, 1.32 - .16 * g + .04 * up], look: [1.52 + .08 * g, 1.11 + .03 * g, 0, .22 + .02 * g], bias: 1.2 + .3 * (1 - g), dyn: [null, turn(1.5 * mix("drive", "door", .05, 1), 0, 1.9), move(-6.3 * mix("street", "gate", .1, .8)), move(-2.2 * mix("bedroom", "bed", 0, .8))]};
+  return {eye: k.slice(0, 3), at: k.slice(3, 6), fov, night, skyc: [sk * .66 * (1 - .66 * night), sk * .85 * (1 - .57 * night), sk * 1.08 * (1 - .36 * night)], fogc: [.16 - .13 * night, .115 - .085 * night, .12 - .07 * night], fog: 0, exposure: 1.4, bloom: .035 + .01 * g, vignette: .32, air: [0, 0], lens: 2.4 - g, lamps: [1 + .25 * g, 1 + 1.1 * g, 1 + 1.1 * g, 1 + .2 * g, 1],
+    wb: [.95 + .05 * g, 1, 1.32 - .16 * g + .04 * up], look: [1.52 - .05 * g, 1.13 + .04 * g, 0, .22 - .01 * g], bias: 1.44 + .14 * (1 - g), dyn: [null, turn(1.5 * mix("drive", "door", .05, 1), 0, 1.9), move(-6.3 * mix("street", "gate", .1, .8)), move(-2.2 * mix("bedroom", "bed", 0, .8))]};
 }
 // The opening, t from 0 to 1: from a hand above the wet road, where the house lies in a puddle, back and up, while it lights up group by group.
 export function opening(t, aspect) {
